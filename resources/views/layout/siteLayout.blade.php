@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{app()->getLocale()}}" dir="{{(app()->getLocale() == 'ar') ? 'rtl' : 'ltr'}}">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  
+
     @include('admin.layouts.head')
 <body>
     @php
@@ -21,8 +22,7 @@
    
    @include('admin.layouts.footer')
    @include('website.address.modal2')
-   @include('website.address.model')
-   @include('website.address.delete_model')
+ 
    
    
 
@@ -43,105 +43,41 @@
     <script>
         new WOW().init();
     </script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
-    <script type="text/javascript">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     
-        function applyCoupon(){
-          var name = $('#name').val();
-                  $.ajax({
-                      type: "POST",
-                      dataType: 'json',
-                      data: {name:name},
-                      url: "/coupon-apply",
-                      success:function(data){
-                          if (data.validity == true) {
-                            $('#couponField').hide();
-                          }
-                          const Toast = Swal.mixin({
-                  toast: true,
-                  position: 'top-end',
-                  showConfirmButton: false,
-                  timer: 3000 
-            })
-            if ($.isEmptyObject(data.error)) {
-                    
-                    Toast.fire({
-                    type: 'success',
-                    icon: 'success', 
-                    title: data.success, 
-                    })
+    <script>
+        @if(Session::has('message'))
+        var type = "{{ Session::get('alert-type','info') }}"
+        switch(type){
+           case 'info':
+           toastr.info(" {{ Session::get('message') }} ");
+           break;
+       
+           case 'success':
+           toastr.success(" {{ Session::get('message') }} ");
+           break;
+       
+           case 'warning':
+           toastr.warning(" {{ Session::get('message') }} ");
+           break;
+       
+           case 'error':
+           toastr.error(" {{ Session::get('message') }} ");
+           break; 
+        }
+        @endif 
+       </script>
 
-            }else{
-               
-           Toast.fire({
-                    type: 'error',
-                    icon: 'error', 
-                    title: data.error, 
-                    })
-                }
-                
-                      }
-                  })
-              }
-     function couponCalculation(){
-        $.ajax({
-            type: 'GET',
-            url: "/coupon-calculation",
-            dataType: 'json',
-            success:function(data){
-            if (data.total) {
-                $('#couponCalField').html(
-                    ` <div class="d-flex justify-content-between d-total">
-                        <p>Products Total</p>
-                        <p>${data.total} KWD</p>
-                    </div>
-                 
-                    <div class="d-flex justify-content-between d-total">
-                        <p>Discount</p>
-                        <p> 000KWD</p>
-                    </div>
-                    <div class="d-flex justify-content-between d-total">
-                        <p>Delivery Charges</p>
-                        <p>${data.total} KWD</p>
-                    </div>
-                    <div class="d-flex justify-content-between d-total total-crt">
-                        <strong>Total:</strong>
-                        <strong>${data.total}KWD</strong>
-                    </div>
-                    <div class="proceed-checkout">
-                        <a class="btn-site"><span>Place Order</span></a>
-                    </div>
-                ` ) 
-            }else{
-                $('#couponCalField').html(
-                    ` <div class="d-flex justify-content-between d-total">
-                        <p>Products Total</p>
-                        <p>${data.products_total} KWD</p>
-                    </div>
-                    <div class="d-flex justify-content-between d-total">
-                        <p>Discount</p>
-                        <p> ${data.discount_amount}KWD</p>
-                    </div>
-                    <div class="d-flex justify-content-between d-total">
-                        <p>Delivery Charges</p>
-                        <p>{{ @$address->city->price }} KWD</p>
-                    </div>
-                    <div class="d-flex justify-content-between d-total total-crt">
-                        <strong>Total:</strong>
-                        <strong>${data.total_amount} KWD</strong>
-                    </div>
-                    
-                     `
-                    ) 
-            } 
 
-            }
-        })
-     }  
-
-  couponCalculation();
-
-              </script>
+    
+    
+       
+   
    
     
 @yield('js')

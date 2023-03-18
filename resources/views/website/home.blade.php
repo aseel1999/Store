@@ -12,8 +12,8 @@
 
         <section class="section_home">
             <div class="owl-carousel" id="slide-home">
-                <div class="item" style="background: url(images/slide1.jpg)"></div>
-                <div class="item" style="background: url(images/slide2.jpg)"></div>
+                <div class="item" style="background: url({{ @$setting->slider1 }})"></div>
+                <div class="item" style="background: url({{ @$setting->slider2 }})"></div>
             </div>
         </section>
         
@@ -25,7 +25,7 @@
                     @foreach($categories as $category)
                     <div class="item">
                         <div class="item_categoris">
-                            <a href="products.html">
+                            <a href="#">
                                 <figure><img src="{{ $category->image }}" alt=""></figure>
                                 <p>{{ $category->name }}</p>
                             </a>
@@ -48,19 +48,22 @@
                      @php
         $first = \Carbon\Carbon::create($product->created_at);
         $second = \Carbon\Carbon::create($product->updated_at);
+
         $diff = now()->between($first, $second);
+        $amount = ($product->price * $product->discount)/100;
+            $sale_price = $product->price - $amount;
     @endphp
                     <div class="col-lg-4 col-6">
                         <div class="item-prod wow fadeInUp">
                             <figure><img src="{{ $product->image }}" alt="Image Product"></figure>
                             <div class="txt-prod">
-                                <h5>{{ $product->name }}</h5>
+                                <h5 >{{ $product->name }}</h5>
                                 <p>{{ @$product->brand->brand_name }}</p>
                                 <ul>
-                                    <li><strong>{{ (($product->price*$product->discount)/100-$product->price )}}</strong></li>
-                                    <li><del>{{ $product->price }}</del></li>
+                                    <li><strong>{{ $sale_price}}KWD</strong></li>
+                                    <li><del>{{ $product->price }}KWD</del></li>
                                 </ul>
-                                <a class="btn-site"><span>Add to Cart</span></a>
+                                <a  type="submit" class="btn-site"onclick="AddCart()"data-id={{ $product->id}} ><span>Add to Cart</span></a>
                             </div>
                         </div>
                     </div>
@@ -89,7 +92,57 @@
     <script>
         new WOW().init();
     </script>
+    <script type="text/javascript">
+        function AddCart(){
+        var product_id=$('#product_id').val();
+        
+        $.ajax({
+            headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                   },
+           type: "POST",
+           dataType : 'json',
+           data:{ product_id:product_id},
+           url: "/cart/data/store/product",
+           success:function(data){
+              alert('success');
+              
+               // console.log(data)
+        
+               // Start Message 
+        
+               const Toast = Swal.mixin({
+                     toast: true,
+                     position: 'top-end',
+                     icon: 'success', 
+                     showConfirmButton: false,
+                     timer: 3000 
+               })
+               if ($.isEmptyObject(data.error)) {
+                       
+                       Toast.fire({
+                       type: 'success',
+                       title: data.success, 
+                       })
+        
+               }else{
+                  
+              Toast.fire({
+                       type: 'error',
+                       title: data.error, 
+                       })
+                   }
+        
+                 // End Message  
+           } 
+        }) 
+        
+        } 
+        
+        </script>
+        
 
+    
 
 </body>
 

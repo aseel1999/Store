@@ -2,45 +2,46 @@
     <div class="container">
         <div class="hd-left">
             <div class="logo-site">
-                <a href="index.html">
-                    <h4>CollbeKW</h4>
+                <a href="{{ route('home')}}">
+                    <h4>{{ @$setting->title }}</h4>
                 </a>
             </div>
             <div class="deliver-hd">
                 <i class="fa-solid fa-location-dot"></i>
                 <a href="">
                     <span>Deliver to</span>
-                    Al salmia - Kuwait
+                   {{ @$setting->country }}
                 </a>
             </div>
             <div class="lang-site">
-                <a href="index.html" class="page-scroll">
+                <a href="{{ route('home')}}" class="page-scroll">
                     <i class="fa-solid fa-globe"></i>
                     العربية
                 </a>
             </div>
         </div>
         <div class="search-hd">
-            <form class="form-search">
+            <form  action="{{ route('search') }}"  class="form-search">
+                @csrf
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" class="form-control" placeholder="Search Here" />
+                <input type="text" class="form-control" name="name" placeholder="Search Here" />
             </form>
         </div>
         <ul class="main_menu clearfix">
             <li class="lang-site">
-                <a href="index.html" class="page-scroll">
+                <a href="{{ route('home')}}" class="page-scroll">
                     <i class="fa-solid fa-globe"></i>
                     العربية
                 </a>
             </li>
             <li>
-                <a class="page-scroll" href="sign.html">
+                <a class="page-scroll" href="{{ route('showSign')}}">
                     <i class="fa-regular fa-user"></i>
                     Login / Sign Up
                 </a>
             </li>
             <li>
-                <a class="page-scroll" href="sign.html">
+                <a class="page-scroll" href="{{ route('mycart') }}">
                     <i class="fa-solid fa-cart-shopping"></i>
                     Cart
                 </a>

@@ -5,7 +5,7 @@
         <div class="sec_head wow fadeInUp">
             <h2>Cart</h2>
         </div>
-        @if(Cart::count()!="0")
+        @if($numOfProductsCart!==0)
         <div class="content-cart wow fadeInUp">
             <div class="table-responsive-lg">
                 <table class="table">
@@ -22,7 +22,7 @@
                         @foreach ($carts as $item)
                         <tr>
                             <td>
-                                <div class="pdu-tb">
+                                <div class="pdu-tb"id="cart_page">
                                     <figure><img src="{{ @$item->product->image }}" alt="" /></figure>
                                     <div class="txt-pdu">
                                         <h5>{{ @$item->product->name }} ….</h5>
@@ -32,50 +32,65 @@
                                     </div>
                                 </div>
                             </td>
-                            <td><strong class="price-product">{{ @$item->price}}</strong></td>
+                            @php
+                            
+                 $amount = ($item->product->price * $item->product->discount)/100;
+                 $sale_price = $item->product->price - $amount;
+                            @endphp
+                            
+                            
+                                @if($item->product->discount!=Null)
+                                <td><strong class="price-product"id="price">{{ $sale_price}}</strong></td>
+                            @else
+                            <td><strong class="price-product" id="product_price">{{ @$item->price}}</strong></td>
+                            @endif
                             <td>
                                 <div class="quantity qty-cart">
-                                    <div class="btn button-count inc jsQuantityIncrease" id="${item.rowId}"onclick="cartIncrement(this.id)">
+                                    <div class="btn button-count inc jsQuantityIncrease" id="{{ $item->id }}" onclick="cartIncrement(this.id)">
                                         <i class="fa fa-plus" aria-hidden="true"></i>
                                     </div>
-                                    <input type="text" name="count-quat1" class="count-quat" value="1">
+                                    <input type="text" name="count-quat1" class="count-quat" value="{{ $item->quantity }}">
                                     <div class="btn button-count dec jsQuantityDecrease disabled" minimum="1">
                                         <i class="fa fa-minus" aria-hidden="true"></i>
                                     </div>
                                 </div>
                             </td>
                             <td>
+
                                 <div class="total-price">
-                                    <p>{{$item->price * $item->quantity}} KWD</p>
+                                    @if($item->product->discount!=Null)
+                                    <p>{{$sale_price*$item->quantity}} KWD</p>
+                                    @else
+                                    <p>{{$item->price*$item->quantity}} KWD</p>
+                                    @endif
                                 </div>
                             </td>
                             <td>
-                                <a class="remove-tb"><i class="fa-solid fa-trash-can"></i></a>
+                                <a type="submit" class="remove-tb" id="{{ $item->id }}" onclick="cartRemove(this.id)"><i class="fa-solid fa-trash-can"></i></a>
                             </td>
                         </tr>
-                        @endforeach
+					@endforeach
                     </tbody>
                 </table>
             </div>
-            @php
-           // $sub_total=App\Models\Cart::total();
-            @endphp
             <div class="tot-cart">
                 <div class="d-flex justify-content-between d-total">
                     <strong>Sub Total :</strong>
-                    <strong>KWD</strong>
+                    <strong>{{ $total}}KWD</strong>
+                    
+                    
                 </div>
                 <div class="proceed-checkout">
-                    <a href="proceed-checkout.html" class="btn-site"><span>Proceed To Checkout</span></a>
+                    <a href="{{ route('mycheckout') }}" class="btn-site"><span>Proceed To Checkout</span></a>
                 </div>
             </div>
         </div>
         @else
-        <div class="empty d-none wow fadeInUp">
+        <div class="wow fadeInUp">
             <div class="item-empty">
                 <p>No items in cart (Add items)</p>
                 <span>We Have Found No Items Added In Your Cart To Checkout</span>
-                <a class="btn-site"><span>Add Items</span></a>
+                <a href="#" onclick="addToCart()"class="btn-site"><span>Add Items</span></a>
             </div>
         </div>
         @endif
@@ -84,3 +99,64 @@
 
 @endsection
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+<script>
+    function cartRemove(id){ 
+        
+            $.ajax({
+                headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+           },
+                type: "POST",
+                dataType: 'json',
+                url: "/cart-remove/"+id,
+                success:function(data){
+                   
+
+            const Toast = Swal.mixin({
+                  toast: true,
+                  position: 'top-end',
+                  
+                  showConfirmButton: false,
+                  timer: 3000 
+            })
+            if ($.isEmptyObject(data.error)) {
+                    
+                    Toast.fire({
+                    type: 'success',
+                    icon: 'success', 
+                    title: data.success, 
+                    })
+
+            }else{
+               
+           Toast.fire({
+                    type: 'error',
+                    icon: 'error', 
+                    title: data.error, 
+                    })
+                }
+
+              // End Message  
+
+
+                }
+            })
+        }
+        function cartIncrement(id){
+            
+    $.ajax({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+           },
+        type: 'POST',
+        url: "/cart-increment/"+id,
+        dataType: 'json',
+        success:function(response){
+            
+            
+
+        }
+    });
+ }
+ 
+</script>

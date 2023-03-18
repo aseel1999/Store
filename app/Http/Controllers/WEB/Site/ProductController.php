@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\WEB\Site;
 use App\Models\Setting;
-
-
+use App\Models\Color;
+use App\Models\Size;
 use App\Models\User;
 use App\Models\Product;
 use Illuminate\Support\Facades\Auth;
@@ -30,9 +30,72 @@ class ProductController extends Controller
     public function ProductDetails($id){
         $products=Product::get();
         $product = Product::findOrFail($id);
-        return view('website.product.product_details',compact('products','product'));
+        $colors=Color::get();
+        $sizes=Size::get();
+        return view('website.product.product_details',compact('products','product','colors','sizes'));
     }
+    public function SearchProduct(Request $request){
 
+        $request->validate(['search' => "required"]);
+ 
+         $item = $request->search;
+         $products = Product::where('name','LIKE',"%$item%")->select('name','image','price','id')->limit(6)->get();
+ 
+         return view('website.product.search_product',compact('products'));
+ 
+      }
+   /* public function store(Request $request){
+        $data = $request->all();
+        echo "<pre>"; print_r($data); exit();
+            $validator = Validator($request->all(), [
+                'product_id' =>'required|numeric|exists:products,id',
+                'size_id'=>'required|numeric|exists:sizes,id',
+                'color_id'=>'required|numeric|exists:colors,id',
+                'price' => 'required',
+                'quantity' => 'required|integer',
+                
+    
+            ]);
+
+            if (!$validator->fails()) {
+                $Product = Product::find($request->product_id);
+                if (!is_null($Product)) {
+                    if (!$request->user()->carts()->where('product_id', $Product->id)->exists()) {
+                        $cart = new Cart();
+                        $cart->product_id= $request->product_id;
+                        $cart->user_id= $request->user()->id;
+                       $cart->price= $Product->price;
+                        $cart->quantity= $request->quantity;
+                        $cart->color_id= $request->color_id;
+                        $cart->size_id= $request->size_id;
+                       // $request->session()->put('quantity', $cart->quantity);
+                     //   $request->session()->put('price', $cart->price);
+                        
+                        $isSaved = $cart->save();
+                        if ($isSaved){
+                        $numOfProductsCart=Cart::where('user_id' , $request->user()->id)->count();
+                        
+                        return response()->json(['message' => 'Product cart added' ,'numOfProductsCart'=>$numOfProductsCart]);
+                    }
+                } 
+                else {
+    
+                    
+                    return response()->json(['message' => 'The product is already in the cart'] , Response::HTTP_BAD_REQUEST,);
+            }
+        }
+            else {
+                return response()->json(
+                    ['message' => $validator->getMessageBag()->first()],
+                    Response::HTTP_BAD_REQUEST,
+                );
+            
+            }
+        }
+            
+   
+    }
+*/
     
 
 }

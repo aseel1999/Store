@@ -166,7 +166,7 @@ return [
         Barryvdh\DomPDF\ServiceProvider::class,
         niklasravnsborg\LaravelPdf\PdfServiceProvider::class,
         Kreait\Laravel\Firebase\ServiceProvider::class,
-
+       // Gloudemans\Shoppingcart\ShoppingcartServiceProvider::class,
         /*
          * Package Service Providers...
          */
@@ -235,7 +235,8 @@ return [
         'Excel' => Maatwebsite\Excel\Facades\Excel::class,
         'DataTables' => Yajra\DataTables\Facades\DataTables::class,
 //        'PDF' => Barryvdh\DomPDF\Facade\Pdf::class,
-        'PDF' => niklasravnsborg\LaravelPdf\Facades\Pdf::class
+        'PDF' => niklasravnsborg\LaravelPdf\Facades\Pdf::class,
+        //'Cart' => Gloudemans\Shoppingcart\Facades\Cart::class
 
     ],
 

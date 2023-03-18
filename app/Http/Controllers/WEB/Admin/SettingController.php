@@ -72,8 +72,8 @@ class SettingController extends Controller
         $roles = [
             'login_image' => 'image|mimes:jpeg,jpg,png,svg',
             'app_logo'=>'image|mimes:jpeg,jpg,png,svg',
-            'ad'=>'image|mimes:jpeg,jpg,png,svg',
-            'banner_header'=>'image|mimes:jpeg,jpg,png,svg',
+            'slider1'=>'image|mimes:jpeg,jpg,png,svg',
+            'slider2'=>'image|mimes:jpeg,jpg,png,svg',
             'youtube'=>'required|url',
             'facebook'=>'required|url',
             'whatsapp'=>'required',
@@ -84,9 +84,9 @@ class SettingController extends Controller
             'paginateTotal' => 'required|numeric',
             'instagram' => 'required|url',
             'linked'=>'required|url',
-            'paper'=>'required|url',
+            'country'=>'required',
             'play'=>'required|url',
-            'about'=>'required',
+            'address'=>'required',
             'tiktok'=>'required|url',
 
         ];
@@ -104,21 +104,21 @@ class SettingController extends Controller
         $setting->title=trim($request->get('title'));
         $setting->whatsapp=trim($request->get('whatsapp'));
         $setting->linked=trim($request->get('linked'));
-        $setting->paper=trim($request->get('paper'));
+        $setting->country=trim($request->get('country'));
         $setting->play=trim($request->get('play'));
         $setting->tiktok=trim($request->get('tiktok'));
-        $setting->about=$request->get('about');
+        $setting->address=$request->get('address');
         if ($request->hasFile('login_image')) {
             $setting->login_image =  $this->storeImage( $request->file('login_image'), 'settings',$setting->getRawOriginal('login_image'),null,512);
         }
         if ($request->hasFile('app_logo')) {
             $setting->app_log =  $this->storeImage( $request->file('app_log'), 'settings',$setting->getRawOriginal('app_log'),null,512);
         }
-        if ($request->hasFile('ad')) {
-            $setting->ad =  $this->storeImage( $request->file('ad'), 'settings',$setting->getRawOriginal('ad'),null,512);
+        if ($request->hasFile('slider1')) {
+            $setting->slider1 =  $this->storeImage( $request->file('slider1'), 'settings',$setting->getRawOriginal('slider1'),null,512);
         }
-        if ($request->hasFile('banner_header')) {
-            $setting->banner_header =  $this->storeImage( $request->file('banner_header'), 'settings',$setting->getRawOriginal('banner_header'),null,512);
+        if ($request->hasFile('slider2')) {
+            $setting->slider2 =  $this->storeImage( $request->file('slider2'), 'settings',$setting->getRawOriginal('slider2'),null,512);
         }
 
         $setting->save();

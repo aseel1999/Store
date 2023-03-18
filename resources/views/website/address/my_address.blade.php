@@ -35,7 +35,7 @@
                                 <p>{{ $address->city->city_name }}</p>
                                 <p>{{ $address->building }}</p>
                                 <ul>
-                                    <li><a class="btnSt" data-toggle="modal" data-target="#modalDelete{{ $address->id }}"><i class="fa-solid fa-trash-can"></i></a></li>
+                                    <li><a class="btnSt" data-toggle="modal" data-target="#modalDelete"><i class="fa-solid fa-trash-can"></i></a></li>
                                     <li><a class="btnSt" data-toggle="modal" data-target="#modalEdit"><i class="fa-solid fa-pen"></i></a></li>
                                 </ul>
                             </div>
@@ -57,3 +57,8 @@
     
     
 @endsection    
+
+@section('model')
+    @include('website.address.model')
+    @include('website.address.delete_model')
+@endsection

@@ -54,10 +54,10 @@
                                         <div class="form-group">
                                             <label>{{__('cp.brand')}}</label>
                                             <select   class="form-control form-control-solid"
-                                                      name="brand_id" id="brand_id" required>
+                                                      name="brand_id" id="brand_id">
                                             <option value="">@lang('cp.select') </option>
                                             @foreach($brands as $brand)
-                                                    <option value="{{$brand->id}}" data-id="{{$brand->id}}" {{$product->brand_id==$brand->id ? 'selected':''}}> {{$brand->name}} </option>
+                                                    <option value="{{$brand->id}}" data-id="{{$brand->id}}" {{$brand->product_id==$product->id ? 'selected':''}}> {{$brand->name}} </option>
                                                 @endforeach
                                             </select>
                                         </div>

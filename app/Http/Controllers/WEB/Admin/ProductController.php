@@ -86,7 +86,7 @@ class ProductController extends Controller
         $categories=Category::get();
         $colors=Color::get();
         $sizes=Size::get();
-        $brands=Brand::latest()->get();
+        $brands=Brand::get();
         
         return view('admin.products.create', [
             'brands'=>$brands,
@@ -103,11 +103,11 @@ class ProductController extends Controller
         $roles = [
             'image' => 'image|mimes:jpeg,jpg,png,gif',
             'category_id'=>'required',
-            'brand_id'=>'required',
+            
             'price'=>'required',
             'discount'=>'required',
             'colors'=>'required',
-            'sizes'=>'required',
+            'sizes'=>'nullable',
         ];
         $locales = Language::all()->pluck('lang');
         foreach ($locales as $locale) {
@@ -117,7 +117,7 @@ class ProductController extends Controller
         $this->validate($request, $roles);
         $item= new Product();
         $item->category_id=$request->category_id;
-        $item->brand_id=$request->brand_id;
+       
         $item->price=$request->price;
         $item->discount=$request->discount;
         $item->image=$request->image;
@@ -201,7 +201,7 @@ class ProductController extends Controller
         $roles = [
             'image' => 'image|mimes:jpeg,jpg,png,gif',
             'category_id'=>'required',
-            'brand_id'=>'required',
+           
             'price'=>'required',
             'discount'=>'required',
             'colors'=>'required',
@@ -215,7 +215,7 @@ class ProductController extends Controller
         $this->validate($request, $roles);
         $item = Product::query()->findOrFail($id);
        $item->category_id=$request->category_id;
-       $item->brand_id=$request->brand_id;
+       
        $item->price=$request->price;
        $item->discount=$request->discount;
         foreach ($locales as $locale)

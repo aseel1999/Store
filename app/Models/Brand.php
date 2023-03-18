@@ -12,6 +12,7 @@ class Brand extends Model
 {
     use HasFactory,Translatable,SoftDeletes;
     protected $translatedAttributes=['brand_name'];
+    protected $guarded=[];
     protected $hidden = ['translations' ,'updated_at'];
     protected $table='brands';
     public function scopeFilter($query)

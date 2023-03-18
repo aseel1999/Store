@@ -36,8 +36,7 @@
             </div>
            
             <div class="col-lg-4">
-                @if(Session::has('promo_code'))
-                    @else
+               
                 <div class="cont-promo wow fadeInUp" id="couponField">
                     <h5>Promo Code</h5>
                     <p>Have a Promo Code? Use it here</p>
@@ -47,29 +46,187 @@
                             <button class="btn-site" onclick="applyCoupon()"><span>Apply</span></button>
                         </div>
                     </form>
+                    
                 </div>
-                @endif   
+                
                 <div class="payment-method wow fadeInUp">
                     <h5>Payment Method</h5>
+                    @foreach($payments as $payment)
                     <ul class="form-check">
                         <li>
-                            <input class="form-check-input" type="radio" name="flexRadioDefault" id="{{$order->payment_method=1 }}" checked="">
-                            <label class="form-check-label" for="{{$order->payment_method=1 }}">{{ __('cp.online') }}</label>
-                        </li>
+                            <input class="form-check-input"  id="payment_method1"type="radio" name="payment_id" value="{{$order->payment_id }}"  checked="">
+                            <label class="form-check-label" for="payment_method1">{{ ('cp.online') }}</label>
+                        </li> 
                         <li>
-                            <input class="form-check-input" type="radio" name="flexRadioDefault" id="{{$order->payment_method=2}}" checked="">
-                            <label class="form-check-label" for="{{$order->payment_method=2}}">{{ __('cp.cache_on_pickup') }}</label>
-                        </li>
+                            <input class="form-check-input"  id="payment_method2"type="radio" name="payment_id" value="{{$order->payment_id }}"  checked="">
+                            <label class="form-check-label" for="payment_method2">{{ ('cp.cache on pick') }}</label>
+                        </li> 
                     </ul>
+                    @endforeach
                 </div>
                 <div class="tot-cart wow fadeInUp" id="couponCalField">
 
-                   <div class="proceed-checkout">
-                        <a href= "#" class="btn-site"><span>Place Order</span></a>
-                    </div>
+                    
                 </div>
+                
             </div>
         </div>
     </div>
 </section>
 @endsection
+<script type="text/javascript">
+    
+    function applyCoupon(){
+       var name = $('#name').val();
+      
+               $.ajax({
+                headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+           },
+                   type: "POST",
+                   dataType: 'json',
+                   data: {name:name},
+                   url: "/coupon-apply",
+                   success:function(data){
+                    
+                    couponCalculation();
+                       
+             const Toast = Swal.mixin({
+               toast: true,
+               position: 'top-end',
+               showConfirmButton: false,
+               timer: 3000 
+         })
+         if ($.isEmptyObject(data.error)) {
+                 
+                 Toast.fire({
+                 type: 'success',
+                 icon: 'success', 
+                 title: data.success, 
+                 })
+
+         }else{
+            
+        Toast.fire({
+                 type: 'error',
+                 icon: 'error', 
+                 title: data.error, 
+                 })
+             }
+             
+                   }
+               })
+           }
+  function couponCalculation(){
+     $.ajax({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+           },
+         type: 'GET',
+         url: "/coupon-calculation",
+         dataType: 'json',
+         success:function(data){
+         if (data.total) {
+             $('#couponCalField').html(
+                 ` <div class="d-flex justify-content-between d-total">
+                     <p>Products Total</p>
+                     <p id="products_total">${data.total} KWD</p>
+                 </div>
+              
+                 <div class="d-flex justify-content-between d-total">
+                     <p>Discount</p>
+                     <p id="discount"> 000KWD</p>
+                 </div>
+                 <div class="d-flex justify-content-between d-total">
+                     <p>Delivery Charges</p>
+                     <p >${data.delivery} KWD</p>
+                 </div>
+                 <div class="d-flex justify-content-between d-total total-crt">
+                     <strong>Total:</strong>
+                     <strong id="total">${data.final_total}KWD</strong>
+                 </div>
+                 <div class="proceed-checkout">
+                    <a href= "#" onclick="PlaceOrder()" class="btn-site"><span>Place Order</span></a>
+                </div>
+                
+             ` ) 
+         }else{
+             $('#couponCalField').html(
+                 ` <div class="d-flex justify-content-between d-total">
+                     <p>Products Total</p>
+                     <p id="products_total">${data.products_total} KWD</p>
+                 </div>
+                 <div class="d-flex justify-content-between d-total">
+                     <p>Discount</p>
+                     <p id="discount"> ${data.discount_amount}KWD</p>
+                 </div>
+                 <div class="d-flex justify-content-between d-total">
+                     <p>Delivery Charges</p>
+                     <p>${data.delivery_charge}KWD</p>
+                 </div>
+                 <div class="d-flex justify-content-between d-total total-crt">
+                     <strong>Total:</strong>
+                     <strong id="total">${data.total_amount} KWD</strong>
+                 </div> 
+                 <div class="proceed-checkout">
+                    <a href= "#" onclick="PlaceOrder()" class="btn-site"><span>Place Order</span></a>
+                </div>
+                
+                 
+                  `
+                 ) 
+         } 
+
+         }
+     })
+  }  
+
+couponCalculation();
+
+</script>
+<script>
+   function PlaceOrder(){
+   
+   var discount=$('#discount').val();
+    var total=$('#total').val();
+    
+    $.ajax({
+                headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+           },
+                   type: "POST",
+                   dataType: 'json',
+                   data: {total:total,promo_code_amount:discount},
+                   url: "/checkout/store",
+                   success:function(data){
+                    console.log(data);
+                       
+             const Toast = Swal.mixin({
+               toast: true,
+               position: 'top-end',
+               showConfirmButton: false,
+               timer: 3000 
+         })
+         if ($.isEmptyObject(data.error)) {
+                 
+                 Toast.fire({
+                 type: 'success',
+                 icon: 'success', 
+                 title: data.success, 
+                 })
+
+         }else{
+            
+        Toast.fire({
+                 type: 'error',
+                 icon: 'error', 
+                 title: data.error, 
+                 })
+             }
+             
+                   }
+               })
+           }
+   
+
+</script>

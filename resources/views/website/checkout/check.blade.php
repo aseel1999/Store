@@ -7,7 +7,8 @@
         </div>
         <div class="row">
             <div class="col-lg-8">
-                <form class="form-checkout form-st" action="{{ route('storeUserCheckout') }}">
+                <form class="form-checkout form-st"  method="post"action="{{route('checkout.store') }}">
+                    @csrf
                     <div class="cont-checkout wow fadeInUp">
                         <h5>User Details</h5>
                         <div class="d-flex">
@@ -89,58 +90,214 @@
                                 <textarea class="form-control"  name="extra_directions" value="{{old('extra_directions',@$item->extra_directions)}}"placeholder="Please Enter"></textarea>
                             </div>
                         </div>
+                        <div class="d-flex">
+                        <div class="form-group selectBt">
+                            <label>City*</label>
+                            <select class="form-control form-control-solid"
+                                                    name="city_id" id="city_id" required>
+                                                <option value=""> @lang('cp.select')</option>
+                                                @foreach($cities as $city)
+                                                    <option value="{{$city->id}}"
+                                                            data-id="{{$city->id}}"> {{$city->city_name}} </option>
+                                                @endforeach
+                                            </select>
+                        </div>
+                    </div>
                     </div>
                 </form>
             </div>
             <div class="col-lg-4">
-                <div class="cont-promo wow fadeInUp">
+                @if(Session::has('promo_code'))
+                    @else
+                <div class="cont-promo wow fadeInUp" id="couponField">
                     <h5>Promo Code</h5>
                     <p>Have a Promo Code? Use it here</p>
-                    <form class="form-promo">
+                    <form class="form-promo" action="#">
                         <div class="form-group">
-                            <input type="text" name="promo_code_name" class="form-control" placeholder="Enter Here">
-                            <button class="btn-site"><span>Apply</span></button>
+                            <input type="text" class="form-control" id="name"  placeholder="Enter Here">
+                            <button class="btn-site" onclick="applyCoupon()"><span>Apply</span></button>
                         </div>
                     </form>
-                    <span class="promo-success">APPLIED SUCCESSFULLY!</span>
-                    <span class="promo-invalid d-none">Invalid Promo Code!</span>
+                   
                 </div>
+                @endif   
                 <div class="payment-method wow fadeInUp">
                     <h5>Payment Method</h5>
                     <ul class="form-check">
                         <li>
-                            <input class="form-check-input" type="radio" name="flexRadioDefault" id="1" checked="">
-                            <label class="form-check-label" for="1">{{ __('cp.online') }}</label>
-                        </li>
+                            <input class="form-check-input"  id="payment_method1"type="radio" name="payment_id" value={{ $order->payment_id }} checked="">
+                            <label class="form-check-label" for="payment_method1">{{ __('cp.online') }}</label>
+                        </li> 
                         <li>
-                            <input class="form-check-input" type="radio" name="flexRadioDefault" id="2" checked="">
-                            <label class="form-check-label" for="2">{{ __('cp.cache_on_pickup') }}</label>
+                            <input class="form-check-input" id="payment_method2"type="radio" name="payment_id" value={{ $order->payment_id }} checked="">
+                            <label class="form-check-label" for="payment_method2">{{ __('cp.cache_on_pickup') }}</label>
                         </li>
-                    </ul>             
+                    </ul>
                 </div>
-                <div class="tot-cart wow fadeInUp">
-                    <div class="d-flex justify-content-between d-total">
-                        <p>Products Total</p>
-                        <p>58.000 KWD</p>
-                    </div>
-                    <div class="d-flex justify-content-between d-total">
-                        <p>Discount</p>
-                        <p>0.000 KWD</p>
-                    </div>
-                    <div class="d-flex justify-content-between d-total">
-                        <p>Delivery Charges</p>
-                        <p>1.000 KWD</p>
-                    </div>
-                    <div class="d-flex justify-content-between d-total total-crt">
-                        <strong>Total:</strong>
-                        <strong>59.000 KWD</strong>
-                    </div>
-                    <div class="proceed-checkout">
-                        <a class="btn-site"><span>Place Order</span></a>
-                    </div>
+                <div class="tot-cart wow fadeInUp" id="couponCalField">
+
+                    
                 </div>
+                
             </div>
         </div>
     </div>
 </section>
 @endsection
+<script type="text/javascript">
+    
+    function applyCoupon(){
+       var name = $('#name').val();
+      
+               $.ajax({
+                headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+           },
+                   type: "POST",
+                   dataType: 'json',
+                   data: {name:name},
+                   url: "/coupon-apply",
+                   success:function(data){
+                    couponCalculation();
+                       
+             const Toast = Swal.mixin({
+               toast: true,
+               position: 'top-end',
+               showConfirmButton: false,
+               timer: 3000 
+         })
+         if ($.isEmptyObject(data.error)) {
+                 
+                 Toast.fire({
+                 type: 'success',
+                 icon: 'success', 
+                 title: data.success, 
+                 })
+
+         }else{
+            
+        Toast.fire({
+                 type: 'error',
+                 icon: 'error', 
+                 title: data.error, 
+                 })
+             }
+             
+                   }
+               })
+           }
+  function couponCalculation(){
+     $.ajax({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+           },
+         type: 'GET',
+         url: "/coupon-calculation",
+         dataType: 'json',
+         success:function(data){
+         if (data.total &&data.delivery &&data.final) {
+             $('#couponCalField').html(
+                 ` <div class="d-flex justify-content-between d-total">
+                     <p>Products Total</p>
+                     <p>${data.total} KWD</p>
+                 </div>
+              
+                 <div class="d-flex justify-content-between d-total">
+                     <p>Discount</p>
+                     <p> 000KWD</p>
+                 </div>
+                 <div class="d-flex justify-content-between d-total">
+                     <p>Delivery Charges</p>
+                     <p>${data.delivery} KWD</p>
+                 </div>
+                 <div class="d-flex justify-content-between d-total total-crt">
+                     <strong>Total:</strong>
+                     <strong id="total">${data.final}KWD</strong>
+                 </div>
+                 <div class="proceed-checkout">
+                    <a href= "#" onclick="PlaceOrder()" class="btn-site"><span>Place Order</span></a>
+                </div>
+                
+             ` ) 
+         }else{
+             $('#couponCalField').html(
+                 ` <div class="d-flex justify-content-between d-total">
+                     <p>Products Total</p>
+                     <p>${data.products_total} KWD</p>
+                 </div>
+                 <div class="d-flex justify-content-between d-total">
+                     <p>Discount</p>
+                     <p> ${data.discount_amount}KWD</p>
+                 </div>
+                 <div class="d-flex justify-content-between d-total">
+                     <p>Delivery Charges</p>
+                     <p>${data.delivery_charge}KWD</p>
+                 </div>
+                 <div class="d-flex justify-content-between d-total total-crt">
+                     <strong>Total:</strong>
+                     <strong id="total">${data.final_total} KWD</strong>
+                 </div> 
+                 <div class="proceed-checkout">
+                    <a href= "#" onclick="PlaceOrder()" class="btn-site"><span>Place Order</span></a>
+                </div>
+                
+                 
+                  `
+                 ) 
+         } 
+
+         }
+     })
+  }  
+
+couponCalculation();
+
+</script>
+<script>
+   function PlaceOrder(){
+    
+   // var address_id=$('#address_id').val();
+   // var payment_method=$('#payment_method').val();
+    var total=$('#total').val();
+    
+    
+    $.ajax({
+                headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+           },
+                   type: "POST",
+                   dataType: 'json',
+                   data: {total:total},
+                   url: "/checkout/store",
+                   success:function(data){
+                    console.log(data);
+                       
+             const Toast = Swal.mixin({
+               toast: true,
+               position: 'top-end',
+               showConfirmButton: false,
+               timer: 3000 
+         })
+         if ($.isEmptyObject(data.error)) {
+                 
+                 Toast.fire({
+                 type: 'success',
+                 icon: 'success', 
+                 title: data.success, 
+                 })
+
+         }else{
+            
+        Toast.fire({
+                 type: 'error',
+                 icon: 'error', 
+                 title: data.error, 
+                 })
+             }
+             
+                   }
+               })
+           }
+   
+
+</script>

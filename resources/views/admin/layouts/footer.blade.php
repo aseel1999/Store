@@ -5,7 +5,7 @@
                 <div class="col-lg-3">
                     <div class="cont-ft wow fadeInUp">
                         <figure class="logo-ft wow fadeInUp">
-                            <img src="images/logo.png" alt="Logo" class="img-fluid">
+                            <img src="{{ @$setting->app_logo }}" alt="Logo" class="img-fluid">
                         </figure>
                         <ul class="social-media">
                             <li><a href=""><i class="fa-brands fa-facebook-f"></i></a></li>
@@ -37,10 +37,10 @@
                     <div class="menu-ft">
                         <h5>Contact</h5>
                         <ul class="list-contact wow fadeInUp">
-                            <li><p>Al-Shuhada Street Near Al Hamra Business Tower 15452، Kuwait City</p></li>
+                            <li><p>{{ @$setting->address }}</p></li>
                             <li>
                                 <a href="mailto:info@collabekw.com">
-                                    info@collabekw.com
+                                    {{ @$setting->info_email }}
                                 </a>
                             </li>
                         </ul>

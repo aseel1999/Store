@@ -5,7 +5,8 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <title>Collab KW</title>
+    <title>{{ @$setting->title }}</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
     <!-- Stylesheets -->
     <link rel="icon" href="images/favicon.svg">
     <link href="{{ url('web/css/style.css') }}" rel="stylesheet">
@@ -15,4 +16,7 @@
     <!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
     <script src="{{ url('web/js/jquery-3.2.1.min.js') }}"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.css" >
+    <script src="https://js.stripe.com/v3/"></script>
+
 </head>

@@ -38,16 +38,22 @@ Route::group([
     Route::post('password/email', 'Auth\ForgotPasswordController@sendResetLinkEmail')->name('password.email');
     Route::post('password/reset', 'Auth\ResetPasswordController@reset')->name('password.new');
     Route::get('password/reset/{token}', 'Auth\ResetPasswordController@showResetForm')->name('password.reset');
-
+    Route::get('/home', 'WEB\Site\HomeController@index')->name('home');
 Route::post('coupon-apply','WEB\Site\OrderController@CouponApply')->name('applycoupon');
 Route::get('/coupon-calculation','WEB\Site\OrderController@CouponCalculation' );
-
-    Route::get('/checkPayment/{order_id}', 'API\v1\CartController@checkPayment')->name('checkPayment');
+Route::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')->name('product.details');
+   // Route::get('/checkPayment/{order_id}', 'API\v1\CartController@checkPayment')->name('checkPayment');
     Route::get('/mycheckout','WEB\Site\CheckoutController@showCheckout')->name('mycheckout');
-    Route::post('/checkout/store','WEB\Site\OrderController@CheckoutStore')->name('storeUserCheckout');
-
+    Route::post('/checkout/store','WEB\Site\OrderController@CheckoutStore')->name('checkout.store');
+    //Route::post('/store/order','WEB\Site\OrderController@PlaceOrder')->name('order.store');
+    Route::post('/cart/data/store', 'WEB\Site\CartController@storeCart')->name('cart.store');
+    Route::post('/cart/data/store/product', 'WEB\Site\CartController@AddCartDetails');
+    Route ::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')->name('product.details');
+   Route::get('/mycart' , 'WEB\Site\CartController@MyCart')->name('mycart');
+    Route::post('/cart-remove/{id}' , 'WEB\Site\CartController@CartRemove');
+    Route::post('/cart-increment/{id}' , 'WEB\Site\CartController@CartIncrement');
     Route::group(['middleware' => ['auth']], function () {
-        
+       // Route::get('/mycart' , 'WEB\Site\CartController@MyCart')->name('mycart');
         Route::get('/changeUserPassword', 'WEB\Site\UsersController@edit_password')->name('users.edit');
         Route::post('/updateUserPassword', 'WEB\Site\UsersController@changePassword')->name('users.edit_password');
         Route::patch('/users/account/edit/{id}', 'WEB\Site\UsersController@update')->name('users.edit_account');
@@ -58,9 +64,10 @@ Route::get('/coupon-calculation','WEB\Site\OrderController@CouponCalculation' );
     Route::get('/adresses/{id}/edit', 'WEB\Site\AddressController@edit')->name('addresses.edit');
     Route::patch('/addresses/{id}', 'WEB\Site\AddressController@update')->name('addresses.update');
     Route::delete('addresses/{id}', 'WEB\Site\AddressController@destroy')->name('addresses.destroy');
-    Route::post('/cart/data/store', 'WEB\Site\CartController@store')->name('cart.store');
-    Route::get('/home', 'WEB\Site\HomeController@index')->name('home');
-    Route::get('/mycart' , 'WEB\Site\CartController@MyCart')->name('mycart');
+    
+    
+    
+    
     Route::get('/myorder' , 'WEB\Site\OrderController@showOrders')->name('myorders');
     Route::get('/order/details/{id}','WEB\Site\OrderController@orderDetails')->name('orderdetails');
 
@@ -95,9 +102,9 @@ Route::get('/coupon-calculation','WEB\Site\OrderController@CouponCalculation' );
     });
 
     
-
+    Route::get('/search-product' , 'WEB\Site\ProductController@SearchProduct')->name('search'); 
     
-    Route::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')->name('product.details');
+   
     Route::group(['prefix' => 'user'], function () {
         Route::get('/', function () {
             return route('/login');

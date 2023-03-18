@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\WEB\Site;
 use App\Models\Setting;
 
-
+use Illuminate\Support\Facades\Session;
 use App\Models\Product;
 use App\Models\Cart;
 use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\Auth;
+
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -16,7 +16,9 @@ use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\DB;
 use Image;
 use App\Models\Language;
+use App\Models\PromoCode;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 
 
 class CartController extends Controller
@@ -30,73 +32,171 @@ class CartController extends Controller
 
        
     }
-    public function store(Request $request){
-        
-            $validator = Validator($request->all(), [
-                'product_id' =>'required|numeric|exists:products,id',
-                'size_id'=>'required|numeric|exists:sizes,id',
-                'color_id'=>'required|numeric|exists:colors,id',
-                'price' => 'required',
-                'quantity' => 'required|integer',
-                
-    
-            ]);
-
-            if (!$validator->fails()) {
-                $Product = Product::find($request->product_id);
-                if (!is_null($Product)) {
-                    if (!$request->user()->carts()->where('product_id', $Product->id)->exists()) {
-                        $cart = new Cart();
-                        $cart->product_id= $request->product_id;
-                        $cart->user_id= $request->user()->id;
-                        $cart->price= $request->price;
-                        $cart->quantity= $request->quantity;
-                        $cart->color_id= $request->color_id;
-                        $cart->size_id= $request->size_id;
-                        $request->session()->put('quantity', $cart->quantity);
-                        $request->session()->put('price', $cart->price);
-                        
-                        $isSaved = $cart->save();
-                        if ($isSaved){
-                        $numOfProductsCart=Cart::where('user_id' , $request->user()->id)->count();
-                        
-                        return response()->json(['message' => 'Product cart added' ,'numOfProductsCart'=>$numOfProductsCart]);
-                    }
-                } 
-                else {
-    
-                    
-                    return response()->json(['message' => 'The product is already in the cart'] , Response::HTTP_BAD_REQUEST,);
-            }
+    public function storeCart(Request $request){
+       
+        if (!$request->session()->has('sessionUser') || $request->session()->get('sessionUser') === '') {
+            $session_id = str_random(15) . "" . rand(1000000, 9999999) . "" . time() . "_" . rand(1000000, 9999999);
+            $request->session()->put('sessionUser',$session_id);
         }
-            else {
+       $validator = Validator($request->all(), [
+            'product_id' =>'required|numeric|exists:products,id',
+            'size_id'=>'nullable',
+            'color_id'=>'nullable',
+            'quantity' => 'required|integer',
+            
+
+        ]);
+        
+          $Product = Product::find($request->product_id);
+          
+          $amount = (@$Product->price * @$Product->discount)/100;
+            $sale_price = @$Product->price - @$amount;
+ $user=Auth()->user();
+ $check = Cart::where('product_id', $request->product_id)->where(function ($q) use ($request) {
+    $q->where('fcm_token',  $request->session()->get('sessionUser'))->orWhere('user_id', Auth::id());
+})->first();
+        if (!is_null($Product)) {
+            if (!$check) {
+                if ($Product->discount == NULL) {
+                $cart = new Cart();
+                        $cart->product_id=$request->product_id;
+                         $cart->fcm_token = $request->session()->get('sessionUser');
+                        $cart->price= $Product->price;
+                        $cart->quantity= '1';
+                        if (Auth::check()) {
+                            $cart->user_id = $user->id;
+                        }
+                        
+                       $cart->save();
+                }
+                else{
+                    $cart = new Cart();
+                        $cart->product_id=$request->product_id;
+                        
+                         $cart->fcm_token = $request->session()->get('sessionUser');
+                        $cart->price= $sale_price;
+                        $cart->quantity= '1';
+                        if (Auth::check()) {
+                            $cart->user_id = $user->id;
+                        }
+                       $cart->save();
+                }
+            }
+            else{
+                return response()->json(['message' => 'The product is already in the cart'] , Response::HTTP_BAD_REQUEST,);
+            }}
+            else{
                 return response()->json(
                     ['message' => $validator->getMessageBag()->first()],
                     Response::HTTP_BAD_REQUEST,
                 );
             
+        }
+    }
+           
+    public function AddCartDetails(Request $request){
+        if (!$request->session()->has('sessionUser') || $request->session()->get('sessionUser') === '') {
+           return $session_id = str_random(15) . "" . rand(1000000, 9999999) . "" . time() . "_" . rand(1000000, 9999999);
+            $request->session()->put('sessionUser',$session_id);
+        }
+        
+          $validator = Validator($request->all(), [
+            'product_id' =>'required|numeric|exists:products,id',
+            'size_id'=>'nullable',
+            'color_id'=>'nullable',
+            'quantity' => 'required',
+            
+            
+
+        ]);
+        
+        $Product = Product::find($request->product_id);
+         
+         $amount = (@$Product->price * @$Product->discount)/100;
+         $sale_price = @$Product->price - @$amount;
+         $user=Auth()->user();
+         $check = Cart::where('product_id', $request->product_id)->where(function ($q) use ($request) {
+            $q->where('fcm_token',  $request->session()->get('sessionUser'))->orWhere('user_id', Auth::id());
+        })->first();
+        if (!is_null($Product)) {
+            
+            if (!$check) {
+                if ($Product->discount == NULL) {
+                $cart = new Cart();
+                        $cart->product_id=$request->product_id;
+                         $cart->fcm_token = $request->session()->get('sessionUser');
+                        $cart->price= $Product->price;
+                        $cart->quantity= '1';
+                        if (Auth::check()) {
+                            $cart->user_id = $user->id;
+                        }
+                        
+                       $cart->save();
+                }
+                else{
+                    $cart = new Cart();
+                        $cart->product_id=$request->product_id;
+                         $cart->user_id=$user->id;
+                         $cart->fcm_token = $request->session()->get('sessionUser');
+                        $cart->price= $sale_price;
+                        $cart->quantity= '1';
+                        if (Auth::check()) {
+                            $cart->user_id = $user->id;
+                        }
+                       $cart->save();
+                }
+            }
+            else{
+                return response()->json(['message' => 'The product is already in the cart'] , Response::HTTP_BAD_REQUEST,);
+            }}
+            else{
+                return response()->json(
+                    ['message' => $validator->getMessageBag()->first()],
+                    Response::HTTP_BAD_REQUEST,
+                );
             }
         }
+    
+
             
+           
+                      
+    
    
-    }
+    
 
     public function MyCart(Request $request){
-        if(auth::check()){
-            $numOfProductsCart=Cart::where('user_id' , $request->user()->id)->count();
-            $carts=Cart::with('product')->where('user_id' ,'=' ,$request->user()->id)->get();
-            $total=Cart::where('user_id' ,'=' ,$request->user()->id)->sum(DB::raw('quantity * price'));
+         
+        
+        $carts = Cart::with('product')->where('fcm_token',$request->session()->get('sessionUser'))->get();
+             $numOfProductsCart=Cart::where('fcm_token',$request->session()->get('sessionUser'))->count();
+           
+           // $carts=Cart::with('product')->where('user_id' ,'=' ,$request->user()->id)->get();
+           $total=Cart::where('fcm_token',$request->session()->get('sessionUser'))->sum(DB::raw('quantity * price'));
+          
             
             return view('website.cart.my_cart',['carts'=>$carts,'total'=>$total ,'numOfProductsCart'=>$numOfProductsCart]);
 
-        }
+       
     }
-    public function CartIncrement($rowId){
+    public function CartIncrement($id){
 
-        $row = Cart::get($rowId);
-        Cart::update($rowId, $row->qty +1);
-
+        $row = Cart::findOrFail($id);
+        $row->update([
+            'quantity'=>$row->quantuity+1,
+        ]);
+        
         return response()->json('Increment');
 
-    }// End Method
+    }
+    public function CartRemove(Request $request,$id){
+      $item = Cart::where('id', $id)->where(function ($q) use ($request) {
+            $q->where('fcm_token',$request->session()->get('sessionUser') )->orWhere('user_id', Auth::id());
+        })->first();
+        if ($item) {
+            $item->delete();
+        return response()->json(['success' => 'Successfully Remove From Cart']);
+        
+    }
+}
 }

@@ -1,4 +1,5 @@
-<div class="modal fade" id="modalEdit" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
+<div class="modal fade" id="modalEdit" tabindex="-1" role="dialog" 
+aria-labelledby="editModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
           <div class="modal-header">
@@ -8,7 +9,7 @@
               </button>
           </div>
           <div class="modal-body">
-            <form id="modalEdit" class="form-st form-address" action="{{ route('addresses.update',$address->id)}}">
+            <form id="modalEdit" class="form-st form-address" action="">
              {{ csrf_field() }}
             {{ method_field('PATCH')}}
       
@@ -17,7 +18,7 @@
                 </div>
                 <div class="col-md-6">
                     <label for="address_name" class="form-label">Address Name*</label>
-                    <input type="text" id="address_name" name="address_name" class="form-control" placeholder="Name"value={{ $address->address_name }}>
+                    <input type="text" id="address_name" name="address_name" class="form-control" placeholder="Name"value={{ @$address->address_name }}>
                 </div>
       
                 <div class="col-md-6">
@@ -27,7 +28,7 @@
                                id="country_id" name="country_id" required>
                             <option value=""> @lang('cp.select') </option>
                         @foreach($countries as $country)
-                                <option value="{{$country->id}}" {{$address->country_id==$country->id ? 'selected':''}}> {{$country->country_name}} </option>
+                                <option value="{{$country->id}}" {{$address->country_id==$country->id ? 'selected':''}}> {{@$country->country_name}} </option>
                             @endforeach
                         </select>
                     </div>
@@ -40,14 +41,14 @@
                                 name="city_id" required>
                             <option value=""> @lang('cp.select') </option>
                         @foreach($cities as $city)
-                                <option value="{{$city->id}}" {{$address->city_id==$city->id ? 'selected':''}}> {{$city->city_name}} </option>
+                                <option value="{{$city->id}}" {{$address->city_id==$city->id ? 'selected':''}}> {{@$city->city_name}} </option>
                             @endforeach
                         </select>
                     </div>
                 </div>
               <div class="mb-3">
                   <label for="note" class="form-label">Notes(Optional)</label>
-                  <textarea name="note" class="form-control" id="note" value="{{ $address->note }}" ></textarea>
+                  <textarea name="note" class="form-control" id="note" value="{{ @$address->note }}" ></textarea>
               </div>
          
                 <div class="mb-3 text-center">

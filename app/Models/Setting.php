@@ -17,13 +17,13 @@ class Setting extends Model
     {
         return !is_null($logo)?url('uploads/images/settings/'.$logo):null;
     }
-    public function getBannerHeaderAttribute($logo)
+    public function getSlider2Attribute($logo)
     {
         return !is_null($logo)?url('uploads/images/settings/'.$logo):null;
     }
 
 
-    public function getAdAttribute($logo)
+    public function getSlider1Attribute($logo)
     {
         return !is_null($logo)?url('uploads/images/settings/'.$logo):null;
     }

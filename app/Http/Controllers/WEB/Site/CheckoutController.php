@@ -9,6 +9,8 @@ use App\Models\Order;
 use App\Models\Cart;
 use App\Models\Address;
 use App\Models\Country;
+use App\Models\City;
+use App\Models\Payment;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -30,21 +32,24 @@ class CheckoutController extends Controller
        
     }
     public function showCheckout(Request $request){
-        if(Auth::check()){
+        if(Auth::id()){
             $addresses = Address::with('city','country')->where('user_id' , Auth::id())->get();
             $user=User::where('id',Auth::id())->first();
             $order=Order::with('user')->where('user_id',Auth::id())->first();
             $products_total=Cart::where('user_id',Auth::id())->sum(DB::raw('quantity * price'));
+            $payments=Payment::all();
             return  view('website.checkout.checkout-user',[
                 'addresses'=>$addresses,
                 'order'=>$order,
                 'products_total'=>$products_total,
-            
+                'payments'=>$payments,
             ]);
         }
         else{
             $countries=Country::all();
-           return view('website.checkout.check',compact('countries'));
+            $cities=City::all();
+            $payments=Payment::all();
+           return view('website.checkout.check',compact('countries','cities','payments'));
         }
         
 

@@ -29,11 +29,11 @@ class CreateSettingsTable extends Migration
                 $table->string('linked');
                 $table->string('youtube');
                 $table->string('play');
-                $table->string('paper');
-                $table->text('about');
+                $table->string('country');
+                $table->text('address');
                 $table->text('whatsapp');
-                $table->string('ad');
-                $table->string('banner_header');
+                $table->string('slider1');
+                $table->string('slider2');
                 $table->enum('is_maintenance_mode',[0,1])->comment('0->off 1->on');
                 $table->enum('is_allow_register',[0,1])->comment('0->off 1->on');
                 $table->enum('is_allow_login',[0,1])->comment('0->off 1->on');

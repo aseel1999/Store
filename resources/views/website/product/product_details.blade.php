@@ -6,13 +6,13 @@
             <div class="col-lg-6">
                 <div class="block-product-slide">
                     <div class="slider slider-for clearfix">
-                        @foreach($products as $product)
                         <div class="pro-slide-item">
-                            <div class="pro--Thumb slider-for__item ex1" data-src="images/c1.png">
+                            <div class="pro--Thumb slider-for__item ex1" data-src="">
                                 <img src="{{ $product->image }}" alt="" />
                             </div>
+                           
                         </div>
-                        @endforeach
+                       
                     </div>
                     <div class="slider slider-nav clearfix">
                         @foreach($products as $product)
@@ -30,11 +30,12 @@
             @endphp
             <div class="col-lg-6">
                 <div class="data-product">
-                    <div class="name-product">
-                        <h5>{{ $product->name }} <br /> circle ….</h5>
+                        <input type="hidden" id="product_id"value="{{ $product->id }}" name="product_id">
+                     <div class="name-product">
+                        <h5 >{{ $product->name }} <br /> circle ….</h5>
                         <p>{{ @$product->brand->brand_name }}</p>
                         <ul>
-                            <li>@if($product->discount != NULL)<p>{{$sale_price }}KWD</p>@endif</li>
+                            <li><p>{{$sale_price }}KWD</p></li>
                             <li><del>{{ $product->price }}KWD</del></li>
                         </ul>
                     </div> 
@@ -44,8 +45,8 @@
                             <div class="color-choose">
                                 @foreach($product->colors as  $color)
                                 <div>
-                                    <input data-image="color1" type="radio" id="{{ $color->name_color }}" name="name-color" value="{{ $color->name_color }}">
-                                    <label for="{{ $color->name_color }}"><span style="background:{{ $color->name_color }}"></span></label>
+                                    <input data-image="color1" type="radio" id="color" name="color_id" value="{{ @$color->id }}">
+                                    <label for="color"><span style="background:{{ @$color->name_color }}"></span></label>
                                 </div>
                                 @endforeach
                             </div>
@@ -55,8 +56,8 @@
                             <div class="size-pro">
                                @foreach($product->sizes as $size)
                                 <div>
-                                    <input data-image="" type="radio" id="{{ $size->name_size }}" name="name_size" value="{{ $size->name_size }}">
-                                    <label for="{{ $size->name_size }}">
+                                    <input data-image="" type="radio" id="size" name="size_id" value="{{ $size->id }}">
+                                    <label for="size">
                                       <span>{{ $size->name_size }}</span>
                                     </label>
                                 </div>
@@ -66,11 +67,11 @@
                     </div>
                     <div class="opt-produ">
                         <div class="add-cart">
-                            <a href="{{ route('cart.store') }}" type="submit" class="button button-add-to-cart"><span><i class="icon-cart"></i>Add to cart</span></a>
+                            <a href="#" onclick="addToCart()" type="submit" class="button button-add-to-cart"><span><i class="icon-cart"></i>Add to cart</span></a>
                         </div>
                         <div class="quantity">
                             <div class="btn button-count dec jsQuantityDecrease disabled" minimum="1"><i class="fa fa-minus" aria-hidden="true"></i></div>
-                            <input type="number" name="num_product" class="count-quat" id="countIncrease" value="1">
+                            <input type="number" name="quantity" class="count-quat" id="countIncrease" value="1">
                             <div class="btn button-count inc jsQuantityIncrease"><i class="fa fa-plus" aria-hidden="true"></i></div>
                         </div>
                     </div>
@@ -78,7 +79,10 @@
                         <h5>Product Description</h5>
                         <p>{{ $product->description }}</p>
                     </div>
+                   <!-- <button class="button button-secondary">Add To Cart</button>-->
+
                 </div>
+            
             </div>
         </div>
     </div>
@@ -133,4 +137,56 @@
     $("#countIncrease").val(count);
 });
 });
+</script>
+<script type="text/javascript">
+function addToCart(){
+var product_id=$('#product_id').val();
+var size = $('#size').val();
+var color = $('#color').val();
+var quantity = $('#countIncrease').val();
+
+
+$.ajax({
+    headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+           },
+   type: "POST",
+   dataType : 'json',
+   data:{ product_id:product_id,size_id:size,color_id:color,quantity:quantity},
+   url: "/cart/data/store/",
+   success:function(data){
+      alert('success');
+      
+       // console.log(data)
+
+       // Start Message 
+
+       const Toast = Swal.mixin({
+             toast: true,
+             position: 'top-end',
+             icon: 'success', 
+             showConfirmButton: false,
+             timer: 3000 
+       })
+       if ($.isEmptyObject(data.error)) {
+               
+               Toast.fire({
+               type: 'success',
+               title: data.success, 
+               })
+
+       }else{
+          
+      Toast.fire({
+               type: 'error',
+               title: data.error, 
+               })
+           }
+
+         // End Message  
+   } 
+}) 
+
+} 
+
 </script>
