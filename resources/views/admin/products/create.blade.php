@@ -87,15 +87,6 @@
                                                    value="{{old('price')}}" required/>
                                         </div>
                                     </div>
-
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label>{{__('cp.discount')}}</label><span
-                                                style="color: #7b7878; font-size: 13px;">( @lang('cp.optional') )</span>
-                                            <input type="number" class="form-control form-control-solid"
-                                                   name="discount" value="{{old('discount')}}"/>
-                                        </div>
-                                    </div>
                                 </div>
 
                                 <div class="row">
@@ -123,7 +114,7 @@
                                         </div>
                                     </div>
                                 @endforeach
-                                <label class="form-group">Colors:</label>
+                                <label class="form-group">{{__('cp.colors')}}</label>
                                 @foreach ($colors as $color)
 
                                 <div class="form-group row">
@@ -132,8 +123,8 @@
                                         <div class="checkbox-list">
                                             <label class="checkbox">
                                                 <input type="checkbox" id="colors"
-                                                name="colors[]" value="{{$color->id}}"/> {{$color->name}}
-                                                <span></span>
+                                                name="colors[]" value="{{$color->id}}"/> {{ @$color->name_color }}
+                                                <span style="background:{{ @$color->name_color }}"></span>
                                             </label>
                                             
                                            
@@ -147,11 +138,11 @@
 
                                                 <label class="checkbox">
                                                     <input type="checkbox"  id="sizes"
-                                                    name="sizes_for_color_{{$color->id}}[]" value="{{$size->id}}"/> {{$size->name}}
+                                                    name="sizes_for_color_{{$color->id}}[]" value="{{$size->id}}"/> {{$size->name_size}}
                                                     <div class="col-12" >
                                                      <input type="number" name="quantities_for_color_{{$color->id}}_size_{{$size->id}}" class="col-12"  />
                                                     </div>
-                                                    <span></span>
+                                                    
                                                 </label>
                                                @endforeach
                                                 

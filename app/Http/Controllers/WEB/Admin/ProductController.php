@@ -30,7 +30,6 @@ class ProductController extends Controller
         $this->settings = Setting::query()->first();
         view()->share([
             'settings' => $this->settings,
-
         ]);
 
          $route=Route::currentRouteAction();
@@ -86,7 +85,7 @@ class ProductController extends Controller
         $categories=Category::get();
         $colors=Color::get();
         $sizes=Size::get();
-        $brands=Brand::get();
+       $brands=Brand::get();
         
         return view('admin.products.create', [
             'brands'=>$brands,
@@ -101,13 +100,10 @@ class ProductController extends Controller
     {
         
         $roles = [
-            'image' => 'image|mimes:jpeg,jpg,png,gif',
+           // 'image' => 'image|mimes:jpeg,jpg,png,gif',
             'category_id'=>'required',
-            
             'price'=>'required',
-            'discount'=>'required',
             'colors'=>'required',
-            'sizes'=>'nullable',
         ];
         $locales = Language::all()->pluck('lang');
         foreach ($locales as $locale) {
@@ -117,9 +113,7 @@ class ProductController extends Controller
         $this->validate($request, $roles);
         $item= new Product();
         $item->category_id=$request->category_id;
-       
         $item->price=$request->price;
-        $item->discount=$request->discount;
         $item->image=$request->image;
         foreach ($locales as $locale)
         {
@@ -144,7 +138,7 @@ class ProductController extends Controller
                     if (in_array($fileType, ['jpg','jpeg','png','pmb'])){
                         $newName = $name. ".jpg";
                         $attachType = 1;
-                        Image::make($one)->resize(800, null, function ($constraint) {$constraint->aspectRatio();})->save("uploads/images/news/$newName");
+                        Image::make($one)->resize(800, null, function ($constraint) {$constraint->aspectRatio();})->save("uploads/images/products/$newName");
                     }
                     $image=new ProductImage();
                     $image->product_id=$item->id;
@@ -197,15 +191,12 @@ class ProductController extends Controller
 
     public function update(Request $request, $id)
     {
-        
         $roles = [
             'image' => 'image|mimes:jpeg,jpg,png,gif',
             'category_id'=>'required',
-           
             'price'=>'required',
-            'discount'=>'required',
-            'colors'=>'required',
-            'sizes'=>'required',
+            //'colors'=>'nullable',
+            //'sizes'=>'required',
         ];
         $locales = Language::all()->pluck('lang');
         foreach ($locales as $locale) {
@@ -215,9 +206,8 @@ class ProductController extends Controller
         $this->validate($request, $roles);
         $item = Product::query()->findOrFail($id);
        $item->category_id=$request->category_id;
-       
        $item->price=$request->price;
-       $item->discount=$request->discount;
+     
         foreach ($locales as $locale)
         {
         $item->translateOrNew($locale)->name = $request->get('name_' . $locale);
@@ -244,7 +234,7 @@ class ProductController extends Controller
                     if (in_array($fileType, ['jpg','jpeg','png','pmb'])){
                         $newName = $name. ".jpg";
                         $attachType = 1;
-                        Image::make($one)->resize(800, null, function ($constraint) {$constraint->aspectRatio();})->save("uploads/images/news/$newName");
+                        Image::make($one)->resize(800, null, function ($constraint) {$constraint->aspectRatio();})->save("uploads/images/products/$newName");
                     }
                     $image=new ProductImage();
                     $image->product_id=$item->id;

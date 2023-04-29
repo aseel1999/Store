@@ -6,15 +6,15 @@
             <aside class="col-lg-4">
                 <div class="aside-account wow fadeInUp">
                     <div class="txt-aside-account">
-                        <h5>Full Name</h5>
-                        <p>ala@gmail.com</p>
-                        <p>0011223344</p>
+                        <h5>@lang('website.FullName')</h5>
+                        <p>{{ Auth::user() ->user_name}}</p>
+                        <p>{{ Auth::user()->email}}</p>
                     </div>
                     <ul class="menu-profile">
-                        <li class="active"><a href="my-order.html">My Orders</a></li>
-                        <li><a href="my-address.html">Address</a></li>
-                        <li><a href="edit-account.html">Edit Account</a></li>
-                        <li><a href="change-password.html">Change Password</a></li>
+                        <li class="active"><a href="{{ route('myorders') }}">My Orders</a></li>
+                        <li><a href="{{(url(app()->getLocale().'/addresses'))}} ">Address</a></li>
+                        <li><a href="{{ route('users.edit',Auth::id()) }}">Edit Account</a></li>
+                        <li ><a href="{{ route('users.update_password') }}">Change Password</a></li>
                         <li><a href="index.html">Logout</a></li>
                     </ul>
                 </div>
@@ -37,10 +37,10 @@
                         <tbody>
                             @forelse($orders as $order)
                             <tr>
-                                <td>{{ $order->date }}</td>
+                                <td>{{ $order->order_date }}</td>
                                 <td>{{ $order->id }}</td>
                                 <td class="text-center">{{ $order->items }}</td>
-                                <td>{{ $order->amount }}</td>
+                                <td>{{ $order->total }}</td>
                                 <td>
                                     <div class="status-order">
                                         <p>{{ $order->status }}</p>

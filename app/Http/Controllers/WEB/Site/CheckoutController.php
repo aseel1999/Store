@@ -32,6 +32,8 @@ class CheckoutController extends Controller
        
     }
     public function showCheckout(Request $request){
+        $total=$total=Cart::where('fcm_token',$request->session()->get('sessionUser'))->sum(DB::raw('quantity * price'));
+        $discount=0;
         if(Auth::id()){
             $addresses = Address::with('city','country')->where('user_id' , Auth::id())->get();
             $user=User::where('id',Auth::id())->first();
@@ -43,13 +45,16 @@ class CheckoutController extends Controller
                 'order'=>$order,
                 'products_total'=>$products_total,
                 'payments'=>$payments,
+                'total'=>$total,
+                'discount'=>$discount,
             ]);
         }
         else{
+            
             $countries=Country::all();
             $cities=City::all();
             $payments=Payment::all();
-           return view('website.checkout.check',compact('countries','cities','payments'));
+           return view('website.checkout.check',compact('countries','cities','payments','total'));
         }
         
 

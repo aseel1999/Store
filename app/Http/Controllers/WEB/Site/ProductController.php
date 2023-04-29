@@ -6,6 +6,7 @@ use App\Models\Color;
 use App\Models\Size;
 use App\Models\User;
 use App\Models\Product;
+use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -34,12 +35,12 @@ class ProductController extends Controller
         $sizes=Size::get();
         return view('website.product.product_details',compact('products','product','colors','sizes'));
     }
+    
     public function SearchProduct(Request $request){
 
-        $request->validate(['search' => "required"]);
- 
-         $item = $request->search;
-         $products = Product::where('name','LIKE',"%$item%")->select('name','image','price','id')->limit(6)->get();
+        $request->validate(['name' => "required"]);
+        $item = $request->name;
+         $products = Product::whereTranslationLike('name',  '%'.$item.'%')->limit(6)->get();
  
          return view('website.product.search_product',compact('products'));
  

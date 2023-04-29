@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Astrotomic\Translatable\Translatable;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Carbon\Carbon;
+use DateTime;
 class Product extends Model
 {
     public $quantity=1;
@@ -13,6 +15,7 @@ class Product extends Model
     protected $translatedAttributes=['name','description'];
     protected $hidden = ['translations' ,'updated_at'];
     protected $table='products';
+    protected $appends = ['has_offer','offer_price','start_date','end_date'];
     public function scopeFilter($query)
     {
         if (request()->has('name')) {
@@ -73,6 +76,65 @@ class Product extends Model
     public function brand(){
         return $this->belongsTo(Brand::class);
     }
+    public function offers()
+    {
+        return $this->hasMany(ProductOffer::class, 'product_id', 'id');
+    }
+    public function getHasOfferAttribute()
+    {
+        $currentDate = Carbon::now()->format('Y-m-d H:i:s');
+       
+
+        if ( $this->offers()->count() > 0){
+            $start_date = $this->offers()->first()->start_date;
+            $startDate = new DateTime($start_date);
+            $end_date = $this->offers()->first()->end_date;
+            $formattedStartDate = $startDate->format('Y-m-d H:i:s');
+            $endDate = new DateTime($end_date);
+            $formattedEndDate = $endDate->format('Y-m-d H:i:s');
+            if ($currentDate >= $formattedStartDate && $currentDate <= $formattedEndDate)
+           
+            return true;
+           
+        }
+        
+        else
+        return false;
+    }
+
+    public function getDiscountAttribute()
+    {
+        if ($this->offers()->count() > 0) {
+            return $this->offers()->first()->discount;
+        }
+        return null;
+    }
+    public function getOfferPriceAttribute()
+    {
+        if ($this->offers()->count() > 0) {
+            return $this->price - $this->offers()->first()->discount;
+        }
+        return null;
+    }
+    public function getStartDateAttribute()
+    {
+        if ($this->offers()->count() > 0) {
+            return $this->offers()->first()->start_date;
+
+        }
+        return null;
+
+    }
+    public function getEndDateAttribute()
+    {
+        if ($this->offers()->count() > 0) {
+            return $this->offers()->first()->end_date;
+
+        }
+        return null;
+
+    }
+    
 
     
     

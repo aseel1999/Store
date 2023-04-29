@@ -7,15 +7,15 @@
                 <div class="aside-account wow fadeInUp">
                     <div class="txt-aside-account">
                         <h5>Full Name</h5>
-                        <p></p>
-                        <p></p>
+                        <p>{{ Auth::user()->user_name }}</p>
+                        <p>{{ Auth::user()->email }}</p>
                     </div>
                     <ul class="menu-profile">
                         <li><a href="my-order.html">My Orders</a></li>
-                        <li class="active"><a href="my-address.html">Address</a></li>
-                        <li><a href="edit-account.html">Edit Account</a></li>
-                        <li><a href="change-password.html">Change Password</a></li>
-                        <li><a href="index.html">Logout</a></li>
+                        <li class="active"><a href="{{ route('addresses') }}">Address</a></li>
+                        <li><a href="{{ route('users.edit',Auth::id()) }}">Edit Account</a></li>
+                        <li><a href="{{ route('users.update_password') }}">Change Password</a></li>
+                        <li><a href="{{ route('user.logout') }}">Logout</a></li>
                     </ul>
                 </div>
             </aside>
@@ -35,12 +35,15 @@
                                 <p>{{ $address->city->city_name }}</p>
                                 <p>{{ $address->building }}</p>
                                 <ul>
-                                    <li><a class="btnSt" data-toggle="modal" data-target="#modalDelete"><i class="fa-solid fa-trash-can"></i></a></li>
-                                    <li><a class="btnSt" data-toggle="modal" data-target="#modalEdit"><i class="fa-solid fa-pen"></i></a></li>
+                                    
+                                    <li>     <a class=" btnSt" data-bs-toggle="modal" data-bs-target="#modalEdit{{ $address->id }}"><i class="fa-solid fa-pen"></i></a>
+                                    </li>
+                                    <li>     <a class="btnSt" data-bs-toggle="modal" data-bs-target="#modalDelete{{ $address->id }}"><i class="fa-solid fa-trash-can"></i></a>
+                                    </li>
+                                    
                                 </ul>
                             </div>
                            
-                            
                             @endforeach
 
                         </div>
@@ -53,12 +56,13 @@
 </section>
 
     
+@foreach($addresses as $address)
+    
+@include('website.address.edit')
+@include('website.address.delete')
 
-    
-    
+
+@endforeach
+
 @endsection    
 
-@section('model')
-    @include('website.address.model')
-    @include('website.address.delete_model')
-@endsection

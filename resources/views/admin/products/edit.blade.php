@@ -57,7 +57,7 @@
                                                       name="brand_id" id="brand_id">
                                             <option value="">@lang('cp.select') </option>
                                             @foreach($brands as $brand)
-                                                    <option value="{{$brand->id}}" data-id="{{$brand->id}}" {{$brand->product_id==$product->id ? 'selected':''}}> {{$brand->name}} </option>
+                                                    <option value="{{$brand->id}}" data-id="{{$brand->id}}" {{$brand->product_id==$product->id ? 'selected':''}}> {{$brand->brand_name}} </option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -100,13 +100,6 @@
                                             <input type="number" class="form-control form-control-solid" name="price" value="{{old('price',$product->price)}}" required />
                                         </div>
                                     </div>
-
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label>{{__('cp.discount')}}</label><span style="color: #7b7878; font-size: 13px;" >( @lang('cp.optional') )</span>
-                                            <input type="number" class="form-control form-control-solid" name="discount" value="{{old('discount',$product->discount)}}"/>
-                                        </div>
-                                    </div>
                                 </div>
 
                                 <div class="row">
@@ -120,7 +113,7 @@
                                     </div>
                                     @endforeach
                                 </div>
-                                <label class="form-group">Colors:</label>
+                                <label class="form-group">{{__('cp.colors')}}</label>
                                 @foreach ($colors as $color)
 
                                 <div class="form-group row">
@@ -134,7 +127,7 @@
                                                 {{old('colors') && in_array($color->id, $product->colors() ) ? 'checked' : ''}}
                                                  {{$product->colors->contains($color->id) ? 'checked' : ''}}
                                                 
-                                                /> {{$color->name}}
+                                                /> {{$color->name_color}}
                                                 <span></span>
                                             </label>
                                             
@@ -152,7 +145,7 @@
                                                     @if (in_array($size->id, old("sizes_for_color_{$color->id}", $product->sizesForColor($color->id)->pluck('id')->toArray())))
                                                       checked
                                                     @endif
-                                                    /> {{$size->name}}
+                                                    /> {{$size->name_size}}
                                                     <div class="col-12" >
                                                      <input type="number" name="quantities_for_color_{{$color->id}}_size_{{$size->id}}" 
                                                      value="{{ old("quantities_for_color_{$color->id}_size_{$size->id}") }}"

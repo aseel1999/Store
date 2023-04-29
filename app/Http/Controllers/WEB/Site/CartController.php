@@ -40,8 +40,8 @@ class CartController extends Controller
         }
        $validator = Validator($request->all(), [
             'product_id' =>'required|numeric|exists:products,id',
-            'size_id'=>'nullable',
-            'color_id'=>'nullable',
+            'size_id'=>'required',
+            'color_id'=>'required',
             'quantity' => 'required|integer',
             
 
@@ -57,28 +57,32 @@ class CartController extends Controller
 })->first();
         if (!is_null($Product)) {
             if (!$check) {
-                if ($Product->discount == NULL) {
-                $cart = new Cart();
-                        $cart->product_id=$request->product_id;
-                         $cart->fcm_token = $request->session()->get('sessionUser');
-                        $cart->price= $Product->price;
-                        $cart->quantity= '1';
-                        if (Auth::check()) {
-                            $cart->user_id = $user->id;
-                        }
-                        
-                       $cart->save();
+                if ($Product->has_offer) {
+                    $cart = new Cart();
+                    $cart->product_id=$request->product_id;
+                    
+                     $cart->fcm_token = $request->session()->get('sessionUser');
+                    $cart->price= $Product->offer_price;
+                    $cart->quantity= $request->quantity;
+                    $cart->size_id=$request->size_id;
+                    $cart->color_id=$request->color_id;
+                    if (Auth::check()) {
+                        $cart->user_id = $user->id;
+                    }
+                   $cart->save();
                 }
                 else{
                     $cart = new Cart();
                         $cart->product_id=$request->product_id;
-                        
                          $cart->fcm_token = $request->session()->get('sessionUser');
-                        $cart->price= $sale_price;
-                        $cart->quantity= '1';
+                        $cart->price= $Product->price;
+                        $cart->quantity= $request->quantity;
+                    $cart->size_id=$request->size_id;
+                    $cart->color_id=$request->color_id;
                         if (Auth::check()) {
                             $cart->user_id = $user->id;
                         }
+                        
                        $cart->save();
                 }
             }
@@ -111,9 +115,6 @@ class CartController extends Controller
         ]);
         
         $Product = Product::find($request->product_id);
-         
-         $amount = (@$Product->price * @$Product->discount)/100;
-         $sale_price = @$Product->price - @$amount;
          $user=Auth()->user();
          $check = Cart::where('product_id', $request->product_id)->where(function ($q) use ($request) {
             $q->where('fcm_token',  $request->session()->get('sessionUser'))->orWhere('user_id', Auth::id());
@@ -121,8 +122,20 @@ class CartController extends Controller
         if (!is_null($Product)) {
             
             if (!$check) {
-                if ($Product->discount == NULL) {
-                $cart = new Cart();
+                if ($Product->has_offer) {
+                    $cart = new Cart();
+                    $cart->product_id=$request->product_id;
+                     $cart->user_id=$user->id;
+                     $cart->fcm_token = $request->session()->get('sessionUser');
+                    $cart->price= $Product->offers->offer_price;
+                    $cart->quantity= '1';
+                    if (Auth::check()) {
+                        $cart->user_id = $user->id;
+                    }
+                   $cart->save();
+                }
+                else{
+                    $cart = new Cart();
                         $cart->product_id=$request->product_id;
                          $cart->fcm_token = $request->session()->get('sessionUser');
                         $cart->price= $Product->price;
@@ -131,18 +144,6 @@ class CartController extends Controller
                             $cart->user_id = $user->id;
                         }
                         
-                       $cart->save();
-                }
-                else{
-                    $cart = new Cart();
-                        $cart->product_id=$request->product_id;
-                         $cart->user_id=$user->id;
-                         $cart->fcm_token = $request->session()->get('sessionUser');
-                        $cart->price= $sale_price;
-                        $cart->quantity= '1';
-                        if (Auth::check()) {
-                            $cart->user_id = $user->id;
-                        }
                        $cart->save();
                 }
             }
@@ -171,22 +172,44 @@ class CartController extends Controller
         $carts = Cart::with('product')->where('fcm_token',$request->session()->get('sessionUser'))->get();
              $numOfProductsCart=Cart::where('fcm_token',$request->session()->get('sessionUser'))->count();
            
-           // $carts=Cart::with('product')->where('user_id' ,'=' ,$request->user()->id)->get();
+          
            $total=Cart::where('fcm_token',$request->session()->get('sessionUser'))->sum(DB::raw('quantity * price'));
           
             
-            return view('website.cart.my_cart',['carts'=>$carts,'total'=>$total ,'numOfProductsCart'=>$numOfProductsCart]);
+            return view('website.cart.my_cart1',['carts'=>$carts,'total'=>$total ,'numOfProductsCart'=>$numOfProductsCart]);
 
        
     }
+    
     public function CartIncrement($id){
 
         $row = Cart::findOrFail($id);
-        $row->update([
-            'quantity'=>$row->quantuity+1,
+      $row->update([
+            'quantity'=>$row->quantity+1,
+            
+        ]);
+       
+        return response()->json([
+            'quantity'=>$row->quantity,
+
+            
+        ]);
+    
+
+    }
+    public function CartDecrement($id){
+
+        $row = Cart::findOrFail($id);
+      $row->update([
+            'quantity'=>$row->quantity-1,
+            
         ]);
         
-        return response()->json('Increment');
+        return response()->json([
+            'quantity'=>$row->quantity,
+            
+        ]);
+    
 
     }
     public function CartRemove(Request $request,$id){
@@ -198,5 +221,17 @@ class CartController extends Controller
         return response()->json(['success' => 'Successfully Remove From Cart']);
         
     }
+}
+public function total(Request $request){
+   
+    $items = Cart::with('product')
+            ->where('fcm_token', $request->session()->get('sessionUser') );
+  $total=  $items->sum(DB::raw('quantity * price'));
+            return response()->json([
+                'total'=>$total,
+            ]);
+            
+                  
+            
 }
 }

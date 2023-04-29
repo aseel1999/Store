@@ -15,7 +15,7 @@ use App\Models\ArticleCategory;
 use App\Models\Product;
 use App\Models\Page;
 use App\Models\Project;
-
+use App\Models\ProductOffer;
 use App\Models\Setting;
 use App\Models\Opinion;
 use Illuminate\Http\Request;
@@ -50,8 +50,6 @@ class HomeController extends Controller
         
         return view('website.home',[
             'categories'=>$categories,
-           
-        
             'category1'=>$category1,
             'category2'=>$category2,
             'category3'=>$category3,

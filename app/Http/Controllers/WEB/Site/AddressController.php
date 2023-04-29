@@ -79,35 +79,28 @@ class AddressController extends Controller
             $roles = [
                 'city_id'=>'required',
                 'country_id'=>'required',
-             
+             'address_name'=>'nullable',
+            'building'=>'nullable',
+            'note'=>'nullable',
             ];
-            $locales = Language::all()->pluck('lang');
-            foreach ($locales as $locale) {
-                $roles['address_name_' . $locale] = 'required';
-                $roles['building_' . $locale] = 'required';
-                $roles['note_' . $locale] = 'nullable';
+            
                 
-            }
-           // $this->validate($request, $roles);
+          
+          $this->validate($request, $roles);
           //  return $request;
             $item= new Address();
             $item->city_id=$request->city_id;
             $item->country_id=$request->country_id;
+            $item->address_name=$request->address_name;
+            $item->building=$request->building;
+            $item->note=$request->note;
           
-            foreach ($locales as $locale)
-            {
-                $item->translateOrNew($locale)->address_name = $request->get('address_name_' . $locale);
-                $item->translateOrNew($locale)->building = $request->get('building_' . $locale);
-                $item->translateOrNew($locale)->note = $request->get('note_' . $locale);
-            }
+            
            // $item->save();
 
           $isSaved = $request->user()->addresses()->save($item);
             
-           return response()->json(
-               ['message' => $isSaved ? 'Saved successfully' : 'Save failed!' ,'id'=>$item->id],
-               $isSaved ? Response::HTTP_CREATED : Response::HTTP_BAD_REQUEST
-            );
+          return redirect()->back()->with('status', __('cp.add'));
     
 
     }
@@ -125,32 +118,26 @@ class AddressController extends Controller
     public function update(Request $request, $id)
     {
          $roles = [
-            'city_id'=>'required',
-            'country_id'=>'required',
+            'city_id'=>'nullable',
+            'country_id'=>'nullable',
+            'address_name'=>'nullable',
+            'building'=>'nullable',
+            'note'=>'nullable',
            
             
         ];
-        $locales = Language::all()->pluck('lang');
-        foreach ($locales as $locale) {
-                $roles['address_name_' . $locale] = 'required';
-                $roles['building_' . $locale] = 'required';
-                $roles['note_' . $locale] = 'nullable';
-          
-        }
+        
         $this->validate($request, $roles);
         $item = Address::query()->findOrFail($id);
-        foreach ($locales as $locale)
-        {
-            $item->translateOrNew($locale)->address_name = $request->get('address_name_' . $locale);
-            $item->translateOrNew($locale)->building = $request->get('building_' . $locale);
-            $item->translateOrNew($locale)->note = $request->get('note_' . $locale);
-        }
+        $item->city_id=$request->city_id;
+            $item->country_id=$request->country_id;
+        $item->address_name=$request->address_name;
+            $item->building=$request->building;
+            $item->note=$request->note;
+        
         $isSaved = $request->user()->addresses()->save($item);
 
-        return response()->json(
-            ['message' => $isSaved ? 'Saved successfully' : 'Save failed!' ,'id'=>$item->id],
-            $isSaved ? Response::HTTP_CREATED : Response::HTTP_BAD_REQUEST
-        );
+        return redirect()->back()->with('status', __('cp.update'));
     }
     public function destroy($id)
     {

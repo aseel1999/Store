@@ -26,7 +26,7 @@
                     <div class="item">
                         <div class="item_categoris">
                             <a href="#">
-                                <figure><img src="{{ $category->image }}" alt=""></figure>
+                                <figure><img src="{{ $category->image }}" alt=""onclick="showProducts()"></figure>
                                 <p>{{ $category->name }}</p>
                             </a>
                         </div>
@@ -45,23 +45,16 @@
                 </div>
                 <div class="row">
                     @foreach($products as $product)
-                     @php
-        $first = \Carbon\Carbon::create($product->created_at);
-        $second = \Carbon\Carbon::create($product->updated_at);
-
-        $diff = now()->between($first, $second);
-        $amount = ($product->price * $product->discount)/100;
-            $sale_price = $product->price - $amount;
-    @endphp
                     <div class="col-lg-4 col-6">
                         <div class="item-prod wow fadeInUp">
                             <figure><img src="{{ $product->image }}" alt="Image Product"></figure>
                             <div class="txt-prod">
                                 <h5 >{{ $product->name }}</h5>
                                 <p>{{ @$product->brand->brand_name }}</p>
-                                <ul>
-                                    <li><strong>{{ $sale_price}}KWD</strong></li>
+                                <ul>@if($product->has_offer)
+                                    <li><strong>{{ $product->offer_price}}KWD </strong></li>
                                     <li><del>{{ $product->price }}KWD</del></li>
+                                    @endif
                                 </ul>
                                 <a  type="submit" class="btn-site"onclick="AddCart()"data-id={{ $product->id}} ><span>Add to Cart</span></a>
                             </div>

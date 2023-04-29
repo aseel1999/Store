@@ -38,7 +38,6 @@
                                     <b>QTY : {{ $orderdetail->quantity }}</b>
                                 </div>
                             </div>
-                            <p><span>Add-out</span> Charger,Headphones</p>
                             <strong><span>Price</span>{{ $orderdetail->price }}</strong>
                         </div>
                         @endforeach
@@ -48,9 +47,9 @@
             <div class="col-lg-4">
                 <div class="cont-address wow fadeInUp ">
                     <h4>Delivery Address</h4>
-                    <strong>{{ $address->address_name }}</strong>
-                    <strong>{{ $address->building }}</strong>
-                    <p>{{  $address->city->city_name}}</p>
+                    <strong>{{ @$address->address_name }}</strong>
+                    <strong>{{ @$address->building }}</strong>
+                    <p>{{  @$address->city->city_name}}</p>
                 </div>
                 <div class="tot--cart wow fadeInUp">
                     <h5>Payment Details</h5>
@@ -68,7 +67,7 @@
                     </div>
                     <div class="d-flex justify-content-between d-total total-crt">
                         <strong>Total:</strong>
-                        <strong>{{$products_total + $address->city->price  }}KWD</strong>
+                        <strong>KWD</strong>
                     </div>
                 </div>
             </div>

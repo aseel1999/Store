@@ -73,7 +73,7 @@ class RegisterController extends Controller
      $user->confirm_password=bcrypt($request->confirm_password);
  
      $user->save();
-     return route('showSign');
+     return redirect('/user/login') ;
  }
     /**
      * Create a new user instance after a valid registration.

@@ -25,13 +25,7 @@ Route::group([
         'localeViewPath'
     ]
 ], function () {
-    Route::get('/failPayment', function () { return view('website.fail');})->name('failPayment');
-    Route::get('/successPayment', function () {
-        return view('website.success');
-    })->name('successPayment');
-    Route::get('/payment', function () {
-        return view('website.payment');
-    })->name('payment');
+   
     
     Route::get('forgot/password', 'Auth\ForgotPasswordController@forgotPasswordForm')->name('forgotPasswordForm');
     Route::post('sendResetLinkEmail', 'Auth\ForgotPasswordController@sendResetLinkEmail')->name('sendResetLinkEmail');
@@ -49,12 +43,19 @@ Route::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')-
     Route::post('/cart/data/store', 'WEB\Site\CartController@storeCart')->name('cart.store');
     Route::post('/cart/data/store/product', 'WEB\Site\CartController@AddCartDetails');
     Route ::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')->name('product.details');
+    Route::get('/get/total' , 'WEB\Site\OrderController@getTotal');
+    Route::get('/get/total' , 'WEB\Site\CartController@getTotal');
+    Route::get('/city/{id}' , 'WEB\Site\OrderController@getCity');
+    Route::post('/address/{address}' , 'WEB\Site\OrderController@postAddressCity')->name('address_city');
    Route::get('/mycart' , 'WEB\Site\CartController@MyCart')->name('mycart');
+   Route::get('/total' , 'WEB\Site\CartController@total');
     Route::post('/cart-remove/{id}' , 'WEB\Site\CartController@CartRemove');
-    Route::post('/cart-increment/{id}' , 'WEB\Site\CartController@CartIncrement');
+    Route::post('/update-quantity' , 'WEB\Site\CartController@updateQuantity');
+    Route::post('/cart-increment/{..id}' , 'WEB\Site\CartController@CartIncrement');
+    Route::post('/cart-decrement/{id}' , 'WEB\Site\CartController@CartDecrement');
     Route::group(['middleware' => ['auth']], function () {
        // Route::get('/mycart' , 'WEB\Site\CartController@MyCart')->name('mycart');
-        Route::get('/changeUserPassword', 'WEB\Site\UsersController@edit_password')->name('users.edit');
+        Route::get('/changeUserPassword', 'WEB\Site\UsersController@edit_password')->name('users.update_password');
         Route::post('/updateUserPassword', 'WEB\Site\UsersController@changePassword')->name('users.edit_password');
         Route::patch('/users/account/edit/{id}', 'WEB\Site\UsersController@update')->name('users.edit_account');
         Route::get('/users/account/edit/{id}', 'WEB\Site\UsersController@edit')->name('users.edit');
@@ -63,7 +64,7 @@ Route::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')-
     Route::get('/addresses/create', 'WEB\Site\AddressController@create')->name('addresses.create');
     Route::get('/adresses/{id}/edit', 'WEB\Site\AddressController@edit')->name('addresses.edit');
     Route::patch('/addresses/{id}', 'WEB\Site\AddressController@update')->name('addresses.update');
-    Route::delete('addresses/{id}', 'WEB\Site\AddressController@destroy')->name('addresses.destroy');
+    Route::delete('/delete/address/{id}', 'WEB\Site\AddressController@destroy')->name('addresses.destroy');
     
     
     
@@ -72,35 +73,6 @@ Route::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')-
     Route::get('/order/details/{id}','WEB\Site\OrderController@orderDetails')->name('orderdetails');
 
 });
-
-    Route::get('/sendMail', function (){
-//        dispatch(function () {
-            $settings = Setting::query()->first();
-            $email_data = array(
-                'from' => env('MAIL_FROM_ADDRESS'),
-                'fromName' => env('MAIL_FROM_NAME'),
-                'to' => ['mahmoud2122000ta@gmail.com']); //
-//            try {
-                $subject = 'شكرا لطلبك الجديد';
-                $blade_data = array(
-                    'subject' => $subject,
-                    'settings' => $settings,
-                    'order' => '$order',
-                );
-                    Mail::send(['html' => 'emails.order_to_user'], $blade_data, function ($message) use ($email_data, $subject) {
-                        $message->to(trim('mahmoud2122000ta@gmail.com'))
-                            ->subject($subject)
-                            ->replyTo(trim('support@linekwdemo3.com'), trim('hello'))
-                            ->from(trim('support@linekwdemo3.com'), trim('hello'));
-                    });
-
-//            } catch (Exception $e) {
-//                return $e->getMessage();
-//            }
-//        })->afterResponse();
-
-    });
-
     
     Route::get('/search-product' , 'WEB\Site\ProductController@SearchProduct')->name('search'); 
     
@@ -113,6 +85,7 @@ Route::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')-
         Route::get('/register', 'Auth\RegisterController@showRegister')->name('showRegister');
         Route::post('/register', 'Auth\RegisterController@store')->name('users.store');
         Route::post('/login', 'Auth\LoginController@login')->name('users.login');
+        Route::get('/logout', 'WEB\Site\UsersController@logout')->name('user.logout');
     });
     
     //ADMIN AUTH ///
@@ -151,42 +124,9 @@ Route::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')-
         Route::post('/updateProfile', 'WEB\Admin\AdminController@updateProfile')->name('admins.updateProfile');
         Route::get('/changeMyPassword', 'WEB\Admin\AdminController@changeMyPassword')->name('admins.changeMyPassword');
         Route::post('/updateMyPassword', 'WEB\Admin\AdminController@updateMyPassword')->name('admins.updateMyPassword');
-
-
-
-        //Route::get('/users', 'WEB\Admin\UsersController@index')->name('users.all');
-       // Route::post('/users', 'WEB\Admin\UsersController@store')->name('users.store');
-        //Route::get('/users/create', 'WEB\Admin\UsersController@create')->name('users.create');
-     //   Route::delete('users/{id}', 'WEB\Admin\UsersController@destroy')->name('users.destroy');
-      //  Route::get('/users/{id}/edit', 'WEB\Admin\UsersController@edit')->name('users.edit');
-      //  Route::get('/users/{id}/show', 'WEB\Admin\UsersController@show')->name('users.show');
-      //  Route::get('/users/{id}/orders', 'WEB\Admin\UsersController@orders')->name('users.orders');
-      //  Route::get('/users/{id}/{order_id}/editOrder', 'WEB\Admin\UsersController@editOrder')->name('users.editOrder');
-      //  Route::patch('/users/{id}', 'WEB\Admin\UsersController@update')->name('users.update');
-      //  Route::get('/users/{id}/edit_password', 'WEB\Admin\UsersController@edit_password')->name('users.edit_password');
-       // Route::post('/users/{id}/edit_password', 'WEB\Admin\UsersController@update_password')->name('users.edit_password');
-       // Route::get('/exportUsers', 'WEB\Admin\UsersController@exportUsers');
-       // Route::get('/pdfUsers', 'WEB\Admin\UsersController@pdfUsers');
-
-
-
-        
         
         Route::resource('/categories', 'WEB\Admin\CategoryController');
-
-
-
-        Route::get('/report/meals', 'WEB\Admin\MealController@report')->name('mealsReport');
-        Route::get('/export/excel/meals', 'WEB\Admin\MealController@exportExcel');
-        Route::get('/MealsReportForAdmin/excel/meals', 'WEB\Admin\MealController@MealsReportForAdmin');
-        Route::resource('/meals', 'WEB\Admin\MealController');
-        Route::get('/meals/{id}/options', 'WEB\Admin\MealController@options');
-        Route::get('/meals/{id}/createOption', 'WEB\Admin\MealController@createOption');
-        Route::post('/meals/{id}/storeOption', 'WEB\Admin\MealController@storeOption');
-        Route::get('/meals/{id}/editOption', 'WEB\Admin\MealController@editOption');
-        Route::post('/meals/{id}/updateOption', 'WEB\Admin\MealController@updateOption');
-        Route::delete('/meals/{id}/deleteOption', 'WEB\Admin\MealController@deleteOption');
-        Route::delete('/meals/{id}/deleteOffer', 'WEB\Admin\MealController@deleteOffer');
+        Route::resource('/product_offers', 'WEB\Admin\ProductOfferController');
 
 
         Route::resource('/cities', 'WEB\Admin\CityController');

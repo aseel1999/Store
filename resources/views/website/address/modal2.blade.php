@@ -8,6 +8,7 @@
               <h5>Add Address</h5>
               <form class="form-st form-address" action="{{ route('addresses.store') }}" method="post">
                 {{ csrf_field() }}
+                
                   <div class="form-group">
                     <label for="address_name" class="form-label">Address Name*</label>
                     <input type="text" id="address_name" name="address_name" class="form-control" placeholder="Name" required="">

@@ -54,8 +54,9 @@ class BrandController extends Controller
     }
     public function index()
     {
-       
-       $items = Brand::query()->orderBy('id', 'desc')->paginate($this->settings->paginateTotal);
+      
+        // $items = Brand::with('products')->orderBy('id', 'desc')->paginate($this->settings->paginateTotal);
+      $items = Brand::all();
       
         return view('admin.brands.home', [
             'items' =>$items,
@@ -66,9 +67,9 @@ class BrandController extends Controller
 
     public function create()
     {
-       
+       $products=Product::get();
         return view('admin.brands.create',[
-            
+            'products'=>$products,
         ]);
     }
 
@@ -76,12 +77,14 @@ class BrandController extends Controller
     public function store(Request $request)
     {
         $roles = [
+            'product_id' => 'required',
         ];
         $locales = Language::all()->pluck('lang');
         foreach ($locales as $locale) {
             $roles['brand_name_' . $locale] = 'required';
             
         }
+        
         $this->validate($request, $roles);
 
         $item= new Brand();
@@ -90,6 +93,7 @@ class BrandController extends Controller
             $item->translateOrNew($locale)->brand_name = $request->get('brand_name_' . $locale);
             
         } 
+        $item->product_id=$request->product_id;
         
         $item->save();
         activity()->causedBy(auth('admin')->user())->log(' إضافة  علامة تجارية جديد ');
@@ -101,10 +105,10 @@ class BrandController extends Controller
     {
        
         $item = Brand::where('id',$id)->first();
-        
+        $products=Product::get();
         return view('admin.brands.edit', [
             'item' => $item,
-            
+            'products'=>$products,
         ]);
     }
 
@@ -112,7 +116,7 @@ class BrandController extends Controller
     {
         $roles = [
             
-          
+            'product_id' => 'required',
             
         ];
         $locales = Language::all()->pluck('lang');
@@ -132,7 +136,7 @@ class BrandController extends Controller
         
 
         activity()->causedBy(auth('admin')->user())->log('تعديل  العلامة التجارية');
-
+        $item->product_id=$request->product_id;
         $item->save();
         return redirect()->back()->with('status', __('cp.update'));
     }

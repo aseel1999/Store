@@ -8,6 +8,7 @@
                     <div class="slider slider-for clearfix">
                         <div class="pro-slide-item">
                             <div class="pro--Thumb slider-for__item ex1" data-src="">
+                                <input type="hidden" id="product_id"value="{{ $product->id }}" name="product_id">
                                 <img src="{{ $product->image }}" alt="" />
                             </div>
                            
@@ -24,29 +25,32 @@
                 </div>
             </div>
             @php
-            $amount = ($product->price * $product->discount)/100;
-            $sale_price = $product->price - $amount;
+            
         
             @endphp
             <div class="col-lg-6">
                 <div class="data-product">
-                        <input type="hidden" id="product_id"value="{{ $product->id }}" name="product_id">
                      <div class="name-product">
                         <h5 >{{ $product->name }} <br /> circle ….</h5>
                         <p>{{ @$product->brand->brand_name }}</p>
                         <ul>
-                            <li><p>{{$sale_price }}KWD</p></li>
-                            <li><del>{{ $product->price }}KWD</del></li>
-                        </ul>
-                    </div> 
                     <div class="pdp--list">
+                        <ul>
+                            @if($product->has_offer)
+                        <li><p>{{$product->offer_price }}KWD</p> </li>
+                        </ul>
+                        @else
+                        <li>{{ $product->price }}KWD</li>
+                        @endif
+                    </div> 
                         <div class="pdp-ro">
                             <strong>Color </strong>
                             <div class="color-choose">
                                 @foreach($product->colors as  $color)
                                 <div>
-                                    <input data-image="color1" type="radio" id="color" name="color_id" value="{{ @$color->id }}">
-                                    <label for="color"><span style="background:{{ @$color->name_color }}"></span></label>
+                                    <input data-image="color1" type="radio" class="color"id="color-{{ @$color->id}}" name="color_id" 
+                                    value="{{ @$color->id }}"selected>
+                                    <label for="color-{{ @$color->id}}"><span style="background:{{ @$color->name_color }}"></span></label>
                                 </div>
                                 @endforeach
                             </div>
@@ -56,8 +60,8 @@
                             <div class="size-pro">
                                @foreach($product->sizes as $size)
                                 <div>
-                                    <input data-image="" type="radio" id="size" name="size_id" value="{{ $size->id }}">
-                                    <label for="size">
+                                    <input data-image="" type="radio"class="size" id="size-{{ @$size->id }}" name="size_id" value="{{ $size->id }}" selected>
+                                    <label for="size-{{ @$size->id }}">
                                       <span>{{ $size->name_size }}</span>
                                     </label>
                                 </div>
@@ -77,9 +81,9 @@
                     </div>
                     <div class="product-description">
                         <h5>Product Description</h5>
-                        <p>{{ $product->description }}</p>
+                        <p>{!! $product->description !!}</p>
                     </div>
-                   <!-- <button class="button button-secondary">Add To Cart</button>-->
+                 
 
                 </div>
             
@@ -141,8 +145,8 @@
 <script type="text/javascript">
 function addToCart(){
 var product_id=$('#product_id').val();
-var size = $('#size').val();
-var color = $('#color').val();
+var size = $('#size-{{ @$size->id }}').val();
+var color = $('#color-{{ @$color->id }}').val();
 var quantity = $('#countIncrease').val();
 
 

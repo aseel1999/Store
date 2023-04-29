@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddUserIdToAddressesTable extends Migration
+class AddIsOfferToProductsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,8 @@ class AddUserIdToAddressesTable extends Migration
      */
     public function up()
     {
-        Schema::table('addresses', function (Blueprint $table) {
-            $table->integer('user_id')->nullable();
+        Schema::table('products', function (Blueprint $table) {
+            $table->enum('is_offer',['0','1']);
         });
     }
 
@@ -25,8 +25,8 @@ class AddUserIdToAddressesTable extends Migration
      */
     public function down()
     {
-        Schema::table('addresses', function (Blueprint $table) {
-            $table->dropColumn('user_id');
+        Schema::table('products', function (Blueprint $table) {
+            $table->dropColumn('is_offer');
         });
     }
 }

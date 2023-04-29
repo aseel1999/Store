@@ -64,7 +64,21 @@
                                         </div>
                                     @endforeach
                                 </div>
-                                
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>{{__('cp.product')}}</label> 
+                                            <select class="form-control form-control-solid"
+                                                    id="product_id"
+                                                    name="product_id" required>
+                                                <option value=""> @lang('cp.select') </option>
+                                            @foreach($products as $product)
+                                                    <option value="{{$product->id}}" {{$item->product_id==$product->id ? 'selected':''}}> {{@$product->name}} </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
 
 
                             </div>

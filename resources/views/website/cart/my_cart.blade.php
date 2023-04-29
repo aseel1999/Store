@@ -26,30 +26,24 @@
                                     <figure><img src="{{ @$item->product->image }}" alt="" /></figure>
                                     <div class="txt-pdu">
                                         <h5>{{ @$item->product->name }} ….</h5>
-                                        <p>Color : {{ @$item->color->name_color }}</p>
-                                        <p>Size : {{ @$item->size->name_size }}</p>
+                                        <p>Color : </p>
+                                        <p>Size : </p>
                                         
                                     </div>
                                 </div>
                             </td>
-                            @php
-                            
-                 $amount = ($item->product->price * $item->product->discount)/100;
-                 $sale_price = $item->product->price - $amount;
-                            @endphp
-                            
-                            
-                                @if($item->product->discount!=Null)
-                                <td><strong class="price-product"id="price">{{ $sale_price}}</strong></td>
-                            @else
-                            <td><strong class="price-product" id="product_price">{{ @$item->price}}</strong></td>
-                            @endif
+                            <td><strong class="price-product" id="product_price">@if ($item->has_offer)
+                                {{$item->offer_price}}
+                                @else
+                                {{$item->price}}
+                            @endif</strong></td>
+                           
                             <td>
                                 <div class="quantity qty-cart">
-                                    <div class="btn button-count inc jsQuantityIncrease" id="{{ $item->id }}" onclick="cartIncrement(this.id)">
+                                    <div class="btn button-count inc jsQuantityIncrease" id="{{ $item->id }}" onclick="cartIncrement(this.id)" data-id="{{ $item->product->id }}">
                                         <i class="fa fa-plus" aria-hidden="true"></i>
                                     </div>
-                                    <input type="text" name="count-quat1" class="count-quat" value="{{ $item->quantity }}">
+                                    <input id="quantity-{{ $item->id }}"type="text" name="count-quat1" class="count-quat" value="{{ $item->quantity }}">
                                     <div class="btn button-count dec jsQuantityDecrease disabled" minimum="1">
                                         <i class="fa fa-minus" aria-hidden="true"></i>
                                     </div>
@@ -57,12 +51,17 @@
                             </td>
                             <td>
 
-                                <div class="total-price">
-                                    @if($item->product->discount!=Null)
-                                    <p>{{$sale_price*$item->quantity}} KWD</p>
-                                    @else
-                                    <p>{{$item->price*$item->quantity}} KWD</p>
-                                    @endif
+                                <div class="total-price"id="total_{{$item->product->id}}">
+                                    
+                                    <p>@if ($item->has_offer)
+                                        {{$item->offer_price* $item->quantity}}KWD
+                                        @else
+                                        {{$item->price * $item->quantity}} KWD
+                                        @endif
+                                    </p>
+                                    
+                                    
+                                    
                                 </div>
                             </td>
                             <td>
@@ -151,12 +150,17 @@
         type: 'POST',
         url: "/cart-increment/"+id,
         dataType: 'json',
-        success:function(response){
-            
-            
-
+        success:function(data){
+            $('#quantity-' + id).text(data.cart_quantity);
+           
         }
     });
  }
  
+</script>
+<script>
+    $(.'button-count inc jsQuantityIncrease').click(function() {
+        const formData=new FormData();
+        formData.appened()
+    })
 </script>

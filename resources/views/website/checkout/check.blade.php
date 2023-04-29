@@ -23,7 +23,7 @@
                         </div>
                         <div class="d-flex">
                             <div class="form-group">
-                                <label>Mobail Number*</label>
+                                <label>Mobile Number*</label>
                                 <input type="number" name="user_phone" value="{{old('user_phone',@$item->user_phone)}}" class="form-control" placeholder="Enter Here ">
                             </div>
                         </div>
@@ -81,7 +81,7 @@
                             </div>
                             <div class="form-group">
                                 <label>Delivery Mobile Number*</label>
-                                <input type="number" naame="delivery_mobile" value="{{old('delivery_mobile',@$item->delivery_mobile)}}" class="form-control" placeholder="Please Enter">
+                                <input type="number" name="delivery_mobile" value="{{old('delivery_mobile',@$item->delivery_mobile)}}" class="form-control" placeholder="Please Enter">
                             </div>
                         </div>
                         <div class="d-flex">
@@ -93,11 +93,11 @@
                         <div class="d-flex">
                         <div class="form-group selectBt">
                             <label>City*</label>
-                            <select class="form-control form-control-solid"
-                                                    name="city_id" id="city_id" required>
+                            <select class="form-control form-control-solid city_id_selected " id="city_id_change"
+                                                    name="city_id"  required>
                                                 <option value=""> @lang('cp.select')</option>
                                                 @foreach($cities as $city)
-                                                    <option value="{{$city->id}}"
+                                                    <option value="{{$city->id}}"  id="city_id_selected"
                                                             data-id="{{$city->id}}"> {{$city->city_name}} </option>
                                                 @endforeach
                                             </select>
@@ -107,8 +107,6 @@
                 </form>
             </div>
             <div class="col-lg-4">
-                @if(Session::has('promo_code'))
-                    @else
                 <div class="cont-promo wow fadeInUp" id="couponField">
                     <h5>Promo Code</h5>
                     <p>Have a Promo Code? Use it here</p>
@@ -120,21 +118,44 @@
                     </form>
                    
                 </div>
-                @endif   
+              
                 <div class="payment-method wow fadeInUp">
                     <h5>Payment Method</h5>
                     <ul class="form-check">
                         <li>
-                            <input class="form-check-input"  id="payment_method1"type="radio" name="payment_id" value={{ $order->payment_id }} checked="">
+                            <input class="form-check-input"  id="payment_method1"type="radio" name="payment_id" value={{ @$item->payment_id }} checked="">
                             <label class="form-check-label" for="payment_method1">{{ __('cp.online') }}</label>
                         </li> 
                         <li>
-                            <input class="form-check-input" id="payment_method2"type="radio" name="payment_id" value={{ $order->payment_id }} checked="">
+                            <input class="form-check-input" id="payment_method2"type="radio" name="payment_id" value={{ @$item->payment_id }} checked="">
                             <label class="form-check-label" for="payment_method2">{{ __('cp.cache_on_pickup') }}</label>
                         </li>
                     </ul>
                 </div>
                 <div class="tot-cart wow fadeInUp" id="couponCalField">
+                    <div class="d-flex justify-content-between d-total">
+                        <p>Products Total</p>
+                        <p id="total">{{ $total }} KWD</p>
+                    </div>
+                    <div class="d-flex justify-content-between d-total">
+                        <p>Discount</p>
+                        @if (session()->has('amount'))
+                        <p id="discount"></p>
+                        @else
+                        <p id="discount">0 KWD</p>
+                        @endif
+                    </div>
+                    <div class="d-flex justify-content-between d-total">
+                        <p>Delivery Charges</p>
+                        <p id="Delivery"> KWD</p>
+                    </div>
+                    <div class="d-flex justify-content-between d-total total-crt">
+                        <strong>Total:</strong>
+                        <strong id="final_total">KWD</strong>
+                    </div>
+                    <div class="proceed-checkout">
+                       <a href= "#" onclick="PlaceOrder()" class="btn-site"><span>Place Order</span></a>
+                   </div>
 
                     
                 </div>
@@ -144,11 +165,12 @@
     </div>
 </section>
 @endsection
-<script type="text/javascript">
-    
+
+@section('js')
+<script>
     function applyCoupon(){
        var name = $('#name').val();
-      
+       
                $.ajax({
                 headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -158,9 +180,26 @@
                    data: {name:name},
                    url: "/coupon-apply",
                    success:function(data){
-                    couponCalculation();
-                       
-             const Toast = Swal.mixin({
+                    var delivery=parseFloat($('#Delivery').html());
+                    var type=data.promo_code.discount_type;
+                   
+                            if(type === 1){
+                            totalPrice="{{ $total }}";                                                                                                                                                                                                                                                                                                                                                                                                                                
+                            $('#total').text(totalPrice);
+                            var discount=parseFloat(data.promo_code.amount);
+                            $('#discount').text(discount +' KWD');
+                            
+                           
+                           }
+                        else{
+                              totalPrice="{{ $total }}";
+                            $('#total').text(totalPrice+'KWD');
+                               $('#discount').text( discount+'KWD');
+                               
+                               
+                          }
+
+        const Toast = Swal.mixin({
                toast: true,
                position: 'top-end',
                showConfirmButton: false,
@@ -181,86 +220,26 @@
                  icon: 'error', 
                  title: data.error, 
                  })
+                 
              }
              
                    }
                })
            }
-  function couponCalculation(){
-     $.ajax({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-           },
-         type: 'GET',
-         url: "/coupon-calculation",
-         dataType: 'json',
-         success:function(data){
-         if (data.total &&data.delivery &&data.final) {
-             $('#couponCalField').html(
-                 ` <div class="d-flex justify-content-between d-total">
-                     <p>Products Total</p>
-                     <p>${data.total} KWD</p>
-                 </div>
-              
-                 <div class="d-flex justify-content-between d-total">
-                     <p>Discount</p>
-                     <p> 000KWD</p>
-                 </div>
-                 <div class="d-flex justify-content-between d-total">
-                     <p>Delivery Charges</p>
-                     <p>${data.delivery} KWD</p>
-                 </div>
-                 <div class="d-flex justify-content-between d-total total-crt">
-                     <strong>Total:</strong>
-                     <strong id="total">${data.final}KWD</strong>
-                 </div>
-                 <div class="proceed-checkout">
-                    <a href= "#" onclick="PlaceOrder()" class="btn-site"><span>Place Order</span></a>
-                </div>
-                
-             ` ) 
-         }else{
-             $('#couponCalField').html(
-                 ` <div class="d-flex justify-content-between d-total">
-                     <p>Products Total</p>
-                     <p>${data.products_total} KWD</p>
-                 </div>
-                 <div class="d-flex justify-content-between d-total">
-                     <p>Discount</p>
-                     <p> ${data.discount_amount}KWD</p>
-                 </div>
-                 <div class="d-flex justify-content-between d-total">
-                     <p>Delivery Charges</p>
-                     <p>${data.delivery_charge}KWD</p>
-                 </div>
-                 <div class="d-flex justify-content-between d-total total-crt">
-                     <strong>Total:</strong>
-                     <strong id="total">${data.final_total} KWD</strong>
-                 </div> 
-                 <div class="proceed-checkout">
-                    <a href= "#" onclick="PlaceOrder()" class="btn-site"><span>Place Order</span></a>
-                </div>
-                
-                 
-                  `
-                 ) 
-         } 
+                     
 
-         }
-     })
-  }  
 
-couponCalculation();
+             
+             
+     
 
-</script>
-<script>
    function PlaceOrder(){
     
    // var address_id=$('#address_id').val();
    // var payment_method=$('#payment_method').val();
-    var total=$('#total').val();
+    var total=
     
-    
+    $('#total').val();
     $.ajax({
                 headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -301,3 +280,58 @@ couponCalculation();
    
 
 </script>
+<script type="text/javascript">
+
+    $( document ).ready(function() {
+        $( ".city_id_selected" ).click(function() {
+            
+        var id= $('#city_id_selected').val();
+        
+
+       $.ajax({
+                headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+           },
+                   type: "GET",
+                   dataType: 'json',
+                   data: {id:id},
+                   url: "/city/{id}",
+                   success:function(response){
+                    $('#Delivery').empty();
+                    $('#Delivery').text(response.price+'KWD');
+                       totalPrice="{{ $total }}"
+                       var discount = parseFloat($('#discount').html());
+                       $All_total=parseFloat(totalPrice)+response.price -discount;
+                       $('#final_total').text($All_total+'KWD');
+
+             const Toast = Swal.mixin({
+               toast: true,
+               position: 'top-end',
+               showConfirmButton: false,
+               timer: 3000 
+         })
+         if ($.isEmptyObject(data.error)) {
+                 
+                 Toast.fire({
+                 type: 'success',
+                 icon: 'success', 
+                 title: data.success, 
+                 })
+
+         }else{
+            
+        Toast.fire({
+                 type: 'error',
+                 icon: 'error', 
+                 title: data.error, 
+                 })
+             }
+             
+                   }
+               })
+            });
+        });
+
+</script>
+
+@endsection

@@ -119,9 +119,9 @@
 
                                         <td class="v-align-middle wd-25p">{{@$one->id}}</td>
                                         <td class="v-align-middle wd-25p">{{@$one->user->user_name}}</td>
-                                        <td class="v-align-middle wd-25p">{{$one->user->mobile}}</td>
-                                        <td class="v-align-middle wd-25p">{{$one->user->email}}</td>
-                                        <td class="v-align-middle wd-25p">{{$one->total}}$</td>
+                                        <td class="v-align-middle wd-25p">{{@$one->user->mobile}}</td>
+                                        <td class="v-align-middle wd-25p">{{@$one->user->email}}</td>
+                                        <td class="v-align-middle wd-25p">{{@$one->total}}$</td>
                                         <td data-field="Status" aria-label="6" class="datatable-cell"><span
                                                 style="width: 108px;"><span
                                                     class="label font-weight-bold label-lg  label-light-{{$one->payment_method==1?'success':'warning'}} label-inline">{{$one->payment_method==1?__('cp.online'):__('cp.cache_on_pickup')}}</span></span>

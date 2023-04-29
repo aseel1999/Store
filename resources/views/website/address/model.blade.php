@@ -29,7 +29,7 @@ aria-labelledby="editModalLabel" aria-hidden="true">
                             <option value=""> @lang('cp.select') </option>
                         @foreach($countries as $country)
                                 <option value="{{$country->id}}" {{$address->country_id==$country->id ? 'selected':''}}> {{@$country->country_name}} </option>
-                            @endforeach
+                            @endforeach    
                         </select>
                     </div>
                 </div>

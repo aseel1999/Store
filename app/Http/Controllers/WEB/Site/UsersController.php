@@ -173,9 +173,9 @@ class UsersController extends Controller
     }
     public function logout(Request $request)
     {
-        Auth::guard('user')->logout();
+        Auth::logout();
 
-        return redirect('/user/sign');
+        return redirect('/user/register');
     }
 
 }

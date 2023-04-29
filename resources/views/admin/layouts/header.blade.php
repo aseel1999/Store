@@ -34,12 +34,15 @@
                     العربية
                 </a>
             </li>
+           @if(!Auth::id()){
             <li>
                 <a class="page-scroll" href="{{ route('showSign')}}">
                     <i class="fa-regular fa-user"></i>
                     Login / Sign Up
                 </a>
             </li>
+        }
+        @endif
             <li>
                 <a class="page-scroll" href="{{ route('mycart') }}">
                     <i class="fa-solid fa-cart-shopping"></i>

@@ -101,7 +101,7 @@
 
                                 </tbody>
                             </table>
-                            {{$items->appends($_GET)->links("pagination::bootstrap-4") }}
+                            {{-- {{$items->appends($_GET)->links("pagination::bootstrap-4") }} --}}
                         </div>
                     </div>
                 </div>

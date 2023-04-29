@@ -8,14 +8,14 @@
                         <div class="aside-account wow fadeInUp">
                             <div class="txt-aside-account">
                                 <h5>@lang('website.FullName')</h5>
-                                <p>{{ @$user->user_name }}</p>
-                                <p>{{ @$user->mobile }}</p>
+                                <p>{{ Auth::user() ->user_name}}</p>
+                                <p>{{ Auth::user()->email}}</p>
                             </div>
                             <ul class="menu-profile">
                                 <li><a href="my-order.html">My Orders</a></li>
                                 <li><a href="{{(url(app()->getLocale().'/addresses'))}} ">Address</a></li>
-                                <li><a href="edit-account.html">Edit Account</a></li>
-                                <li class="active"><a href="change-password.html">Change Password</a></li>
+                                <li><a href="{{ route('users.edit',Auth::id()) }}">Edit Account</a></li>
+                                <li class="active"><a href="{{ route('users.update_password') }}">Change Password</a></li>
                                 <li><a href="index.html">Logout</a></li>
                             </ul>
                         </div>
