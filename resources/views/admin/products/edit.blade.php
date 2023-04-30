@@ -138,6 +138,7 @@
                                     <label class="col-6">
                                         <div class="form-group">
                                             <div class="checkbox-inline">
+                                                @dd($sizes)
                                                 @foreach ($sizes as $size )
 
                                                 <label class="checkbox">
@@ -148,7 +149,7 @@
                                                     /> {{$size->name_size}}
                                                     <div class="col-12" >
                                                      <input type="number" name="quantities_for_color_{{$color->id}}_size_{{$size->id}}" 
-                                                     value="{{ old("quantities_for_color_{$color->id}_size_{$size->id}") }}"
+                                                     value="{{ old("quantity") }}"
                                                      class="col-12"  />
                                                     </div>
                                                     <span></span>

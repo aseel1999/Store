@@ -98,7 +98,6 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
-        
         $roles = [
            // 'image' => 'image|mimes:jpeg,jpg,png,gif',
             'category_id'=>'required',
@@ -172,7 +171,7 @@ class ProductController extends Controller
     public function edit($id)
         {
            
-        $product= Product::where('id',$id)->first();
+        $product= Product::with('sizes', 'colors')->where('id',$id)->first();
         $categories=Category::get();
         $brands=Brand::get();
         $colors=Color::get();
@@ -248,18 +247,18 @@ class ProductController extends Controller
 
             if ($request->colors != null) {
                 foreach ($request->colors as $color_id) {
-                  $color_sizes = $request->input("sizes_for_color_$color_id");
-                  if ($color_sizes != null) {
-                    foreach ($color_sizes as $size_id){
-                      $quantity = $request->input("quantities_for_color_$color_id" . "_size_" . "$size_id");
-                      $values[] = [
-                        'product_id' => $item->id,
-                        'color_id' => $color_id,
-                        'size_id' => $size_id,
-                        'quantity' => $quantity,
-                      ];
+                    $color_sizes = $request->input("sizes_for_color_$color_id");
+                    if ($color_sizes != null) {
+                        foreach ($color_sizes as $size_id){
+                            $quantity = $request->input("quantities_for_color_$color_id" . "_size_" . "$size_id");
+                            $values[] = [
+                                'product_id' => $item->id,
+                                'color_id' => $color_id,
+                                'size_id' => $size_id,
+                                'quantity' => $quantity,
+                            ];
+                        }
                     }
-                  }
                 }
                 ProductColorSize::insert($values);
               }

@@ -14,17 +14,17 @@
                         <div class="d-flex">
                             <div class="form-group">
                                 <label>Full Name*</label>
-                                <input type="text"  name="user_name"class="form-control" value="{{old('user_name',@$item->user_name)}}"  placeholder="Enter Here ">
+                                <input type="text" id="user_name" name="user_name"class="form-control" value="{{old('user_name',@$item->user_name)}}"  placeholder="Enter Here ">
                             </div>
                             <div class="form-group">
                                 <label>Email Address*</label>
-                                <input type="email" name="user_email"  value="{{old('user_email',@$item->user_email)}}"class="form-control" placeholder="Enter Here ">
+                                <input type="email" id="user_email" name="user_email"  value="{{old('user_email',@$item->user_email)}}"class="form-control" placeholder="Enter Here ">
                             </div>
                         </div>
                         <div class="d-flex">
                             <div class="form-group">
                                 <label>Mobile Number*</label>
-                                <input type="number" name="user_phone" value="{{old('user_phone',@$item->user_phone)}}" class="form-control" placeholder="Enter Here ">
+                                <input type="number" id="user_phone" name="user_phone" value="{{old('user_phone',@$item->user_phone)}}" class="form-control" placeholder="Enter Here ">
                             </div>
                         </div>
                     </div>
@@ -37,24 +37,24 @@
                                                     name="country_id" id="country_id" required>
                                                 <option value=""> @lang('cp.select')</option>
                                                 @foreach($countries as $country)
-                                                    <option value="{{$country->id}}"
+                                                    <option value="{{$country->id}}"id="country_id"
                                                             data-id="{{$country->id}}"> {{$country->country_name}} </option>
                                                 @endforeach
                                             </select>
                         </div>
                             <div class="form-group">
                                 <label>Block*</label>
-                                <input type="number"  name="block" value="{{old('block',@$item->block)}}"class="form-control" placeholder="Enter Block">
+                                <input type="number" id="block" name="block" value="{{old('block',@$item->block)}}"class="form-control" placeholder="Enter Block">
                             </div>
                         </div>
                         <div class="d-flex">
                             <div class="form-group">
                                 <label>Street*</label>
-                                <input type="number" name="street" value="{{old('street',@$item->street)}}"class="form-control" placeholder="Enter St">
+                                <input type="number" id="street" name="street" value="{{old('street',@$item->street)}}"class="form-control" placeholder="Enter St">
                             </div>
                             <div class="form-group selectBt">
                                 <label>Accommodation Type*</label>
-                                <select class="form-control" name="accomendation_type">
+                                <select class="form-control" name="accomendation_type"id="accomendation_type">
                                     <option
                                                     value="1" {{@$item->accomendation_type == '1'?'selected':''}}>
                                                    House
@@ -77,17 +77,18 @@
                         <div class="d-flex">
                             <div class="form-group">
                                 <label>House Number *</label>
-                                <input type="number" name="house_number" value="{{old('house_number',@$item->house_number)}}"class="form-control" placeholder="Please Enter">
+                                <input type="number"  id="house_number"name="house_number" value="{{old('house_number',@$item->house_number)}}"class="form-control" placeholder="Please Enter">
                             </div>
                             <div class="form-group">
                                 <label>Delivery Mobile Number*</label>
-                                <input type="number" name="delivery_mobile" value="{{old('delivery_mobile',@$item->delivery_mobile)}}" class="form-control" placeholder="Please Enter">
+                                <input type="number" id="delivery_mobile" name="delivery_mobile" value="{{old('delivery_mobile',@$item->delivery_mobile)}}" class="form-control" placeholder="Please Enter">
                             </div>
                         </div>
                         <div class="d-flex">
                             <div class="form-group">
                                 <label>Extra Directions</label>
-                                <textarea class="form-control"  name="extra_directions" value="{{old('extra_directions',@$item->extra_directions)}}"placeholder="Please Enter"></textarea>
+                                <textarea class="form-control" id="extra_directions
+                                " name="extra_directions" value="{{old('extra_directions',@$item->extra_directions)}}"placeholder="Please Enter"></textarea>
                             </div>
                         </div>
                         <div class="d-flex">
@@ -140,9 +141,9 @@
                     <div class="d-flex justify-content-between d-total">
                         <p>Discount</p>
                         @if (session()->has('amount'))
-                        <p id="discount"></p>
+                        <p name="discount"id="discount"></p>
                         @else
-                        <p id="discount">0 KWD</p>
+                        <p name="discount" id="discount">0 KWD</p>
                         @endif
                     </div>
                     <div class="d-flex justify-content-between d-total">
@@ -151,13 +152,11 @@
                     </div>
                     <div class="d-flex justify-content-between d-total total-crt">
                         <strong>Total:</strong>
-                        <strong id="final_total">KWD</strong>
+                        <strong name="final_total"id="final_total">KWD</strong>
                     </div>
                     <div class="proceed-checkout">
                        <a href= "#" onclick="PlaceOrder()" class="btn-site"><span>Place Order</span></a>
                    </div>
-
-                    
                 </div>
                 
             </div>
@@ -234,19 +233,36 @@
      
 
    function PlaceOrder(){
-    
-   // var address_id=$('#address_id').val();
-   // var payment_method=$('#payment_method').val();
-    var total=
-    
-    $('#total').val();
+    var final_total=$('#final_total').val();
+    var user_name= $('#user_name').val();
+    var user_email=$('#user_email').val();
+    var user_phone=$('#user_phone').val();
+    var street=$('#street').val();
+    var block=$('#block').val();
+    var house_number=$('#house_number').val();
+    var delivery_mobile=$('#delivery_mobile').val();
+    var promo_code_name=$('#name').val();
+    var payment = $("input[name='payment_id']:checked").val();
+    var accomendation_type=$("input[name='accomendation_type']:selected").val();
+    var city=$('#city_id_selected').val();
+    var country=$('#country_id').val();
+    var discount=$('#discount').val();
+
+
+
+
     $.ajax({
                 headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
            },
                    type: "POST",
                    dataType: 'json',
-                   data: {total:total},
+                   data: {total:final_total,user_name:user_name,
+                    user_email:user_email,user_phone:user_phone,
+                    street:street,block:block,house_number:house_number,
+                    delivery_mobile:delivery_mobile,
+                promo_code_name:name,accomendation_type:accomendation_type,
+                payment_id:payment,city_id:city,country_id:country,discount:discount},
                    url: "/checkout/store",
                    success:function(data){
                     console.log(data);

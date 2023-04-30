@@ -39,20 +39,9 @@ class HomeController extends Controller
     {
        $categories=Category::get();
        $products=Product::get();
-       //$poosts=Article::where('category_id',$categories->id)->take(5)->get();
-      
-        $category1=Category::where('id','1')->first();
-        $category2=Category::where('id','2')->first();
-        $category3=Category::where('id','3')->first();
-       
-       
-        
         
         return view('website.home',[
             'categories'=>$categories,
-            'category1'=>$category1,
-            'category2'=>$category2,
-            'category3'=>$category3,
            'products'=>$products,
             
             
@@ -84,8 +73,9 @@ class HomeController extends Controller
         return redirect()->back();
 
 }
-public function privacy(){
-    return view('website.privacy.index');
+public function allProducts(){
+    $products=Product::all();
+    
 }
 public function terms(){
     return view('website.term.index');

@@ -37,10 +37,10 @@
                     <div class="pdp--list">
                         <ul>
                             @if($product->has_offer)
-                        <li><p>{{$product->offer_price }}KWD</p> </li>
+                        <li><p>{{@$product->offer_price }}KWD</p> </li>
                         </ul>
                         @else
-                        <li>{{ $product->price }}KWD</li>
+                        <li>{{ @$product->price }}KWD</li>
                         @endif
                     </div> 
                         <div class="pdp-ro">

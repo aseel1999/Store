@@ -39,17 +39,19 @@ class OrderController extends Controller
     }
     public function showOrders(Request $request){
        
-        $orders=Order::where('fcm_token' ,'=' ,$request->session()->get('sessionUser'))->orWhere('user_id',Auth::user()->id)->get();
+        $orders=Order::where('fcm_token' ,'=' ,$request->session()->get('sessionUser'))->get();
+        $order=Order::where('fcm_token' ,'=' ,$request->session()->get('sessionUser'))->first();
         return view('website.order.my_order',[
-            'orders'=>$orders
+            'orders'=>$orders,
+            'order'=>$order,
         ]);
    
 }
-public function orderDetails($id){
-    $order=Order::with('user')->where('id',$id)->where('user_id',Auth::id())->first();
+public function orderDetails(Request $request,$id){
+    $order=Order::where('id',$id)->where('fcm_token',  $request->session()->get('sessionUser'))->first();
     $orderdetails=OrderProduct::with(['order' ,'product'])->where('order_id',$id)->orderBy('id','DESC')->get();
     $address=Address::where('id',$order->address_id)->first();
-    $products_total=Cart::where('user_id',Auth::id())->sum(DB::raw('quantity * price'));
+    $products_total=Cart::where('fcm_token',  $request->session()->get('sessionUser'))->sum(DB::raw('quantity * price'));
     return view('website.order.order_details',[
         'orderdetails'=>$orderdetails,
         'order'=>$order,
@@ -119,13 +121,15 @@ public function CheckoutStore(Request $request){
         'country_id'=>'required',
         'city_id'=>'required',
         'address_id'=>'nullable',
+        'promo_code_name'=>'nullable',
         'street'=>'required',
         'block'=>'required',
         'house_number'=>'required',
         'accomendation_type'=>'required',
         'delivery_mobile'=>'required',
         'extra_directions'=>'required',
-        'total'=>'required',
+        'discount'=>'required',
+        
         
         
         
@@ -148,8 +152,10 @@ public function CheckoutStore(Request $request){
     $item->accomendation_type=$request->accomendation_type;
     $item->extra_directions=$request->extra_directions;
     $item->promo_code_name=$request->name;
-    $item->total=$request->final_total;
+   $item->total=$request->final_total;
     $item->payment_id=$request->payment_id;
+    $item->discount=$request->discount;
+
     $isSaved =  $item->save();
         if($isSaved)
        { 
@@ -172,7 +178,7 @@ public function CheckoutStore(Request $request){
                 $order_product->order_id = $item->id;
                 $order_product->product_id = $cartproduct->product_id;
                 $order_product->quantity = $cartproduct->quantity;
-                $order_product->total = $cartproduct->quantity * $cartproduct->price;
+               // $order_product->total = $cartproduct->quantity * $cartproduct->price;
                 $isSaved = $order_product->save();
 
             }

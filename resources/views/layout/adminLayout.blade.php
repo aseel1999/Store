@@ -326,6 +326,23 @@
 
 
                                 @endif
+								@if(can(['product_offers-show' , 'product_offers-create' , 'product_offers-edit' , 'product_offers-delete']))
+                                    <li class="menu-item {{(explode("/", request()->url())[5] == "product_offers") ? "menu-item-here" : ''}}" aria-haspopup="true">
+                                        <a href="{{url(getLocal().'/admin/product_offers')}}" class="menu-link">
+										<span class="svg-icon menu-icon">
+										<!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo1/dist/../src/media/svg/icons/Design/Border.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                <rect x="0" y="0" width="24" height="24"/>
+                                                <path d="M7,6 C6.44771525,6 6,6.44771525 6,7 L6,17 C6,17.5522847 6.44771525,18 7,18 L17,18 C17.5522847,18 18,17.5522847 18,17 L18,7 C18,6.44771525 17.5522847,6 17,6 L7,6 Z M7,4 L17,4 C18.6568542,4 20,5.34314575 20,7 L20,17 C20,18.6568542 18.6568542,20 17,20 L7,20 C5.34314575,20 4,18.6568542 4,17 L4,7 C4,5.34314575 5.34314575,4 7,4 Z" fill="#000000" fill-rule="nonzero"/>
+                                            </g>
+                                        </svg>
+										</span>
+                                            <span class="menu-text">{{__('cp.product_offers')}}</span>
+                                        </a>
+                                    </li>
+
+
+                                @endif
 								@if(can(['brands-show' , 'brands-create' , 'brands-edit' , 'brands-delete']))
                                     <li class="menu-item {{(explode("/", request()->url())[5] == "brands") ? "menu-item-here" : ''}}" aria-haspopup="true">
                                         <a href="{{url(getLocal().'/admin/brands')}}" class="menu-link">
@@ -343,6 +360,7 @@
 
 
                                 @endif
+
 								@if(can(['cities-show' , 'cities-create' , 'cities-edit' , 'cities-delete']))
 								<li class="menu-item {{(explode("/", request()->url())[5] == "cities") ? "menu-item-here" : ''}}" aria-haspopup="true">
 									<a href="{{url(getLocal().'/admin/cities')}}" class="menu-link">

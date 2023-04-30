@@ -47,9 +47,11 @@
             <div class="col-lg-4">
                 <div class="cont-address wow fadeInUp ">
                     <h4>Delivery Address</h4>
+                    @if(Auth::id())
                     <strong>{{ @$address->address_name }}</strong>
                     <strong>{{ @$address->building }}</strong>
                     <p>{{  @$address->city->city_name}}</p>
+                    @endif
                 </div>
                 <div class="tot--cart wow fadeInUp">
                     <h5>Payment Details</h5>
@@ -59,7 +61,7 @@
                     </div>
                     <div class="d-flex justify-content-between d-total">
                         <p>Discount</p>
-                        <p>0.000 KWD</p>
+                        <p>{{ $order->discount }}KWD</p>
                     </div>
                     <div class="d-flex justify-content-between d-total">
                         <p>Delivery Charges</p>
@@ -67,7 +69,7 @@
                     </div>
                     <div class="d-flex justify-content-between d-total total-crt">
                         <strong>Total:</strong>
-                        <strong>KWD</strong>
+                        <strong>{{ $order->total }}KWD</strong>
                     </div>
                 </div>
             </div>

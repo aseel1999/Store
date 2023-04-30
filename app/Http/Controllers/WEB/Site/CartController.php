@@ -43,16 +43,15 @@ class CartController extends Controller
             'size_id'=>'required',
             'color_id'=>'required',
             'quantity' => 'required|integer',
-            
 
         ]);
         
           $Product = Product::find($request->product_id);
           
           $amount = (@$Product->price * @$Product->discount)/100;
-            $sale_price = @$Product->price - @$amount;
- $user=Auth()->user();
- $check = Cart::where('product_id', $request->product_id)->where(function ($q) use ($request) {
+          $sale_price = @$Product->price - @$amount;
+          $user=Auth()->user();
+          $check = Cart::where('product_id', $request->product_id)->where(function ($q) use ($request) {
     $q->where('fcm_token',  $request->session()->get('sessionUser'))->orWhere('user_id', Auth::id());
 })->first();
         if (!is_null($Product)) {
@@ -209,19 +208,39 @@ class CartController extends Controller
             'quantity'=>$row->quantity,
             
         ]);
-    
-
     }
+    // I make to remove from cart two methods 
     public function CartRemove(Request $request,$id){
       $item = Cart::where('id', $id)->where(function ($q) use ($request) {
             $q->where('fcm_token',$request->session()->get('sessionUser') )->orWhere('user_id', Auth::id());
         })->first();
         if ($item) {
             $item->delete();
-        return response()->json(['success' => 'Successfully Remove From Cart']);
+        return response()->json(['success' => 'Successfully Remove From Cart',
+        'item'=>$item,
+    ]);
         
     }
 }
+public function destroy(Request $request , Cart $cart)
+    {
+        $product = $cart->product;
+        if (!is_null($product)) {
+    $deleted = $request->user()->productscart()->detach($product);
+    $numOfProductsCart=Cart::where('fcm_token',  $request->session()->get('sessionUser'))->count();
+    return response()->json(
+        [
+            'title' => $deleted ? 'Deleted!' : 'Delete Failed!',
+            'text' => $deleted ? 'Category deleted successfully' : 'Category deleting failed!',
+            'icon' => $deleted ? 'success' : 'error',
+            'numOfProductsCart'=>$numOfProductsCart
+        ],
+        $deleted ? Response::HTTP_OK : Response::HTTP_BAD_REQUEST
+    
+    );  
+}
+}
+
 public function total(Request $request){
    
     $items = Cart::with('product')

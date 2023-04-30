@@ -6,7 +6,6 @@
 <body>
 
     <div class="main-wrapper">
-
         @include('admin.layouts.header')
         <!--header-->
 
@@ -26,7 +25,7 @@
                     <div class="item">
                         <div class="item_categoris">
                             <a href="#">
-                                <figure><img src="{{ $category->image }}" alt=""onclick="showProducts()"></figure>
+                                <figure><img src="{{ $category->image }}" alt=""></figure>
                                 <p>{{ $category->name }}</p>
                             </a>
                         </div>
@@ -50,9 +49,9 @@
                             <figure><img src="{{ $product->image }}" alt="Image Product"></figure>
                             <div class="txt-prod">
                                 <h5 >{{ $product->name }}</h5>
-                                <p>{{ @$product->brand->brand_name }}</p>
+                                <p>{{ @$product->brand->brand_name}}</p>
                                 <ul>@if($product->has_offer)
-                                    <li><strong>{{ $product->offer_price}}KWD </strong></li>
+                                    <li><strong>{{$product->offer_price}}KWD </strong></li>
                                     <li><del>{{ $product->price }}KWD</del></li>
                                     @endif
                                 </ul>
@@ -63,7 +62,7 @@
                     @endforeach
                 </div>
                 <div class="view-all">
-                    <i class="fa-solid fa-spinner"></i>
+                    <a href=""><i class="fa-solid fa-spinner"></i></a>
                 </div>
             </div>
         </section>
@@ -88,6 +87,7 @@
     <script type="text/javascript">
         function AddCart(){
         var product_id=$('#product_id').val();
+        
         
         $.ajax({
             headers: {
@@ -133,6 +133,8 @@
         } 
         
         </script>
+        
+
         
 
     

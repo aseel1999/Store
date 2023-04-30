@@ -33,9 +33,9 @@
                                 </div>
                             </td>
                             <td><strong class="price-product" id="product_price-{{ $item->id }}">@if ($item->product->has_offer)
-                                {{$item->product->offer_price}}
+                                {{$item->product->offer_price}} KWD
                                 @else
-                                {{$item->product->price}}
+                                {{$item->product->price}} KWD
                             @endif</strong></td>
                            
                             <td>
@@ -55,10 +55,11 @@
                                     
                                     <p>
                                         @if ($item->product->has_offer)
-                                {{$item->product->offer_price*$item->quantity}}
+                                {{$item->product->offer_price*$item->quantity}} KWD
                                 @else
-                                {{$item->product->price*$item->quantity}}
+                                {{$item->product->price*$item->quantity}} KWD
                                 @endif
+                              
                                     </p>
                                     
                                            
@@ -194,7 +195,7 @@
                 url: "/total",
                 dataType: 'json',
                 success:function(data){
-                    $('#sum-total').html(data.total);
+                    $('#sum-total').html(data.total+'KWD');
                    
                     
                 }

@@ -53,6 +53,8 @@ Route::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')-
     Route::post('/update-quantity' , 'WEB\Site\CartController@updateQuantity');
     Route::post('/cart-increment/{..id}' , 'WEB\Site\CartController@CartIncrement');
     Route::post('/cart-decrement/{id}' , 'WEB\Site\CartController@CartDecrement');
+    Route::get('/myorder' , 'WEB\Site\OrderController@showOrders')->name('myorders');
+    Route::get('/order/details/{id}','WEB\Site\OrderController@orderDetails')->name('orderdetails');
     Route::group(['middleware' => ['auth']], function () {
        // Route::get('/mycart' , 'WEB\Site\CartController@MyCart')->name('mycart');
         Route::get('/changeUserPassword', 'WEB\Site\UsersController@edit_password')->name('users.update_password');
@@ -69,8 +71,7 @@ Route::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')-
     
     
     
-    Route::get('/myorder' , 'WEB\Site\OrderController@showOrders')->name('myorders');
-    Route::get('/order/details/{id}','WEB\Site\OrderController@orderDetails')->name('orderdetails');
+  
 
 });
     

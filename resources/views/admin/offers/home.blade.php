@@ -32,22 +32,11 @@
                 <div>
                     <div class="btn-group mb-2 m-md-3 mt-md-0 ml-2 ">
                         
-                        <button type="button" class="btn btn-secondary" href="#activation" role="button"
-                                data-toggle="modal">
-                            <i class="icon-xl la la-check"></i>
-                            <span>{{__('cp.activation')}}</span>
-                        </button>
+                       
                         <button type="button" class="btn btn-secondary" href="#deleteAll" role="button" data-toggle="modal">
                             <i class="flaticon-delete"></i>
                             <span>{{__('cp.delete')}}</span>
                         </button>
-
-                        <button type="button" class="btn btn-secondary" href="#cancel_activation" role="button"
-                                data-toggle="modal">
-                            <i class="icon-xl la la-ban"></i>
-                            <span>{{__('cp.cancel_activation')}}</span>
-                        </button>
-
                     </div>
                     <a href="{{url(getLocal().'/admin/product_offers/create')}}" class="btn btn-secondary  mr-2 btn-success">
                         <i class="icon-xl la la-plus"></i>
@@ -103,8 +92,6 @@
                                             @endif
                                         </td>
                                         <td class="v-align-middle wd-5p">{{$one->id}}</td>
-
-
                                         <td class="v-align-middle wd-25p">{{@$one->product? @$one->product->name : __('cp.un_assigned')}}</td>
                                         <td class="v-align-middle wd-25p">{{@$one->discount}}</td>
                                        
