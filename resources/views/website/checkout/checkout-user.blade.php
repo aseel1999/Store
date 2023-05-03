@@ -177,7 +177,7 @@
            },
                    type: "POST",
                    dataType: 'json',
-                   data: {total:final_total,promo_code_amount:discount,addresss_id:address,payment_id:payment,promo_code_name:name},
+                   data: {total:final_total,discount:discount,addresss_id:address,payment_id:payment,promo_code_name:name},
                    url: "/checkout/store",
                    success:function(data){
                     console.log(data);

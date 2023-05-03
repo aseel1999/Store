@@ -20,7 +20,7 @@
                     </thead>
                     <tbody>
                         @foreach ($carts as $item)
-                        <tr>
+                        <tr id="cart-{{ $item->id }}">
                             <td>
                                 <div class="pdu-tb"id="cart_page">
                                     <figure><img src="{{ @$item->product->image }}" alt="" /></figure>
@@ -33,9 +33,9 @@
                                 </div>
                             </td>
                             <td><strong class="price-product" id="product_price-{{ $item->id }}">@if ($item->product->has_offer)
-                                {{$item->product->offer_price}} KWD
+                                {{$item->product->offer_price}} 
                                 @else
-                                {{$item->product->price}} KWD
+                                {{$item->product->price}} 
                             @endif</strong></td>
                            
                             <td>
@@ -55,9 +55,9 @@
                                     
                                     <p>
                                         @if ($item->product->has_offer)
-                                {{$item->product->offer_price*$item->quantity}} KWD
+                                {{$item->product->offer_price*$item->quantity}} 
                                 @else
-                                {{$item->product->price*$item->quantity}} KWD
+                                {{$item->product->price*$item->quantity}} 
                                 @endif
                               
                                     </p>
@@ -104,16 +104,20 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
 <script>
     function cartRemove(id){ 
-        
+          console.log(id);
+         
             $.ajax({
                 headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
            },
-                type: "POST",
+                type: "delete",
                 dataType: 'json',
                 url: "/cart-remove/"+id,
                 success:function(data){
-                   
+                    // // if (response.trim() === 'success') {
+                        $('#cart-' + id).hide();
+                        total();
+                    // }
 
             const Toast = Swal.mixin({
                   toast: true,
@@ -146,7 +150,7 @@
             })
         }
         function cartIncrement(id){
-            
+            console.log("Test");
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -158,7 +162,7 @@
                    
                    var qty= parseFloat(data.quantity);
                    var price = parseFloat($('#product_price-'+id).html());
-                   
+                   console.log("Test");
                    $('#total-'+id).html(qty*price);
                    total();
                 }

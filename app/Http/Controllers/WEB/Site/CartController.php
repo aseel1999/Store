@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\DB;
 use Image;
 use App\Models\Language;
 use App\Models\PromoCode;
+use App\Models\ProductColorSize;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 
@@ -40,31 +41,39 @@ class CartController extends Controller
         }
        $validator = Validator($request->all(), [
             'product_id' =>'required|numeric|exists:products,id',
-            'size_id'=>'required',
-            'color_id'=>'required',
+            'size_id'=>'nullable',
+            'color_id'=>'nullable',
             'quantity' => 'required|integer',
 
         ]);
         
           $Product = Product::find($request->product_id);
+
           
-          $amount = (@$Product->price * @$Product->discount)/100;
-          $sale_price = @$Product->price - @$amount;
           $user=Auth()->user();
           $check = Cart::where('product_id', $request->product_id)->where(function ($q) use ($request) {
     $q->where('fcm_token',  $request->session()->get('sessionUser'))->orWhere('user_id', Auth::id());
 })->first();
+//$has_extra=Product::where('id',$Product->id)->where('has_extra',1)->first();
+
         if (!is_null($Product)) {
+            if($Product->has_extra && !$request->color_id || !$request->size_id){
+                $error = \Illuminate\Validation\ValidationException::withMessages([
+                    'error' => ['you must provide size and color '],
+                 ]);
+                 throw $error;               
+            }
             if (!$check) {
                 if ($Product->has_offer) {
                     $cart = new Cart();
                     $cart->product_id=$request->product_id;
-                    
                      $cart->fcm_token = $request->session()->get('sessionUser');
                     $cart->price= $Product->offer_price;
                     $cart->quantity= $request->quantity;
-                    $cart->size_id=$request->size_id;
-                    $cart->color_id=$request->color_id;
+                    if($Product->has_extra){
+                        $cart->size_id=$request->size_id;
+                        $cart->color_id=$request->color_id;
+                    }
                     if (Auth::check()) {
                         $cart->user_id = $user->id;
                     }
@@ -87,7 +96,8 @@ class CartController extends Controller
             }
             else{
                 return response()->json(['message' => 'The product is already in the cart'] , Response::HTTP_BAD_REQUEST,);
-            }}
+            }
+        }
             else{
                 return response()->json(
                     ['message' => $validator->getMessageBag()->first()],
@@ -99,35 +109,44 @@ class CartController extends Controller
            
     public function AddCartDetails(Request $request){
         if (!$request->session()->has('sessionUser') || $request->session()->get('sessionUser') === '') {
-           return $session_id = str_random(15) . "" . rand(1000000, 9999999) . "" . time() . "_" . rand(1000000, 9999999);
+            $session_id = str_random(15) . "" . rand(1000000, 9999999) . "" . time() . "_" . rand(1000000, 9999999);
             $request->session()->put('sessionUser',$session_id);
         }
-        
-          $validator = Validator($request->all(), [
+       $validator = Validator($request->all(), [
             'product_id' =>'required|numeric|exists:products,id',
             'size_id'=>'nullable',
             'color_id'=>'nullable',
-            'quantity' => 'required',
-            
-            
+            'quantity' => 'required|integer',
 
         ]);
         
-        $Product = Product::find($request->product_id);
-         $user=Auth()->user();
-         $check = Cart::where('product_id', $request->product_id)->where(function ($q) use ($request) {
-            $q->where('fcm_token',  $request->session()->get('sessionUser'))->orWhere('user_id', Auth::id());
-        })->first();
+          $Product = Product::find($request->product_id);
+
+          
+          $user=Auth()->user();
+          $check = Cart::where('product_id', $request->product_id)->where(function ($q) use ($request) {
+    $q->where('fcm_token',  $request->session()->get('sessionUser'))->orWhere('user_id', Auth::id());
+})->first();
+//$has_extra=Product::where('id',$Product->id)->where('has_extra',1)->first();
+
         if (!is_null($Product)) {
-            
+            if($Product->has_extra && !$request->color_id || !$request->size_id){
+                $error = \Illuminate\Validation\ValidationException::withMessages([
+                    'error' => ['you must provide size and color '],
+                 ]);
+                 throw $error;               
+            }
             if (!$check) {
                 if ($Product->has_offer) {
                     $cart = new Cart();
                     $cart->product_id=$request->product_id;
-                     $cart->user_id=$user->id;
                      $cart->fcm_token = $request->session()->get('sessionUser');
-                    $cart->price= $Product->offers->offer_price;
-                    $cart->quantity= '1';
+                    $cart->price= $Product->offer_price;
+                    $cart->quantity= $request->quantity;
+                    if($Product->has_extra){
+                        $cart->size_id=$request->size_id;
+                        $cart->color_id=$request->color_id;
+                    }
                     if (Auth::check()) {
                         $cart->user_id = $user->id;
                     }
@@ -138,7 +157,9 @@ class CartController extends Controller
                         $cart->product_id=$request->product_id;
                          $cart->fcm_token = $request->session()->get('sessionUser');
                         $cart->price= $Product->price;
-                        $cart->quantity= '1';
+                        $cart->quantity= $request->quantity;
+                    $cart->size_id=$request->size_id;
+                    $cart->color_id=$request->color_id;
                         if (Auth::check()) {
                             $cart->user_id = $user->id;
                         }
@@ -148,22 +169,17 @@ class CartController extends Controller
             }
             else{
                 return response()->json(['message' => 'The product is already in the cart'] , Response::HTTP_BAD_REQUEST,);
-            }}
+            }
+        }
             else{
                 return response()->json(
                     ['message' => $validator->getMessageBag()->first()],
                     Response::HTTP_BAD_REQUEST,
                 );
-            }
-        }
-    
-
             
-           
-                      
-    
-   
-    
+        }
+          
+        }
 
     public function MyCart(Request $request){
          
@@ -211,6 +227,7 @@ class CartController extends Controller
     }
     // I make to remove from cart two methods 
     public function CartRemove(Request $request,$id){
+        //Cart::findOrFail($id)->delete();
       $item = Cart::where('id', $id)->where(function ($q) use ($request) {
             $q->where('fcm_token',$request->session()->get('sessionUser') )->orWhere('user_id', Auth::id());
         })->first();

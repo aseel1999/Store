@@ -48,6 +48,7 @@
                         <div class="item-prod wow fadeInUp">
                             <figure><img src="{{ $product->image }}" alt="Image Product"></figure>
                             <div class="txt-prod">
+                                
                                 <h5 >{{ $product->name }}</h5>
                                 <p>{{ @$product->brand->brand_name}}</p>
                                 <ul>@if($product->has_offer)
@@ -55,7 +56,7 @@
                                     <li><del>{{ $product->price }}KWD</del></li>
                                     @endif
                                 </ul>
-                                <a  type="submit" class="btn-site"onclick="AddCart()"data-id={{ $product->id}} ><span>Add to Cart</span></a>
+                                <a  type="submit" class="btn-site"onclick="AddCart()"data-id={{ $product->id}} data-quantity='1' ><span>Add to Cart</span></a>
                             </div>
                         </div>
                     </div>
@@ -86,8 +87,10 @@
     </script>
     <script type="text/javascript">
         function AddCart(){
-        var product_id=$('#product_id').val();
+            
+        var product_id=$(this).attr("data-id");
         
+        var quantity=$(this).attr("data-quantity");
         
         $.ajax({
             headers: {
@@ -95,8 +98,8 @@
                    },
            type: "POST",
            dataType : 'json',
-           data:{ product_id:product_id},
-           url: "/cart/data/store/product",
+           data:{ product_id:product_id,quantity:quantity},
+           url: "/cart/data/store/",
            success:function(data){
               alert('success');
               

@@ -138,9 +138,8 @@
                                     <label class="col-6">
                                         <div class="form-group">
                                             <div class="checkbox-inline">
-                                                @dd($sizes)
+                                                
                                                 @foreach ($sizes as $size )
-
                                                 <label class="checkbox">
                                                     <input type="checkbox"  id="sizes" name="sizes_for_color_{{$color->id}}[]" value="{{$size->id}}"
                                                     @if (in_array($size->id, old("sizes_for_color_{$color->id}", $product->sizesForColor($color->id)->pluck('id')->toArray())))
@@ -149,7 +148,7 @@
                                                     /> {{$size->name_size}}
                                                     <div class="col-12" >
                                                      <input type="number" name="quantities_for_color_{{$color->id}}_size_{{$size->id}}" 
-                                                     value="{{ old("quantity") }}"
+                                                     value="{{ old("quantities_for_color_{$color->id}_size_{$size->id}") }}"
                                                      class="col-12"  />
                                                     </div>
                                                     <span></span>

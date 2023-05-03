@@ -9,52 +9,36 @@
             </button>
               <ul class="md-log">
                   <li><a class="btn-not"href="{{ route('addresses') }}"><span>NO</span></a></li>
-                  <li><a class="btn-site"id="{{ $address->id }}" onclick="destroy(this.id)"><span>YES</span></a></li>
+                  <li><a class="btn-site" onclick="delete_address('{{$address->id}}','{{$address->id}}',event)"><span>YES</span></a></li>
               </ul>
           </div>
       </div>
   </div>
 </div>
 <script>
-    function destroy(id){
-        
-    $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                   },
-                type: 'DELETE',
-                url: "/delete/address/"+id,
-                dataType: 'json',
-                success:function(data){
-                    
-                    const Toast = Swal.mixin({
-                  toast: true,
-                  position: 'top-end',
-                  
-                  showConfirmButton: false,
-                  timer: 3000 
-            })
-            if ($.isEmptyObject(data.error)) {
-                    
-                    Toast.fire({
-                    type: 'success',
-                    icon: 'success', 
-                    title: data.success, 
-                    })
+    function delete_address(id, iss_id, e) {
+           
+            e.preventDefault();
+            var csrf_token = '{{csrf_token()}}';
+            $.ajax({
+                type: 'delete',
+                headers: {'X-CSRF-TOKEN': csrf_token},
+                url: "delete/address/"+id,
+                data: {_method: 'delete'},
+                success: function (response) {
+                    console.log(response);
+                    if (response.trim() === 'success') {
+                        $('#address-' + id).hide(500);
+                        $('#modalDelete' + id).modal('toggle');
 
-            }else{
-               
-           Toast.fire({
-                    type: 'error',
-                    icon: 'error', 
-                    title: data.error, 
-                    })
-                }
-
-              // End Message  
-
+                    } else {
+                        swal('Error', {icon: "error"});
+                    }
+                },
+                error: function (e) {
 
                 }
-            })
+            });
+
         }
 </script>

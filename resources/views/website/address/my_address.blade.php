@@ -29,7 +29,7 @@
                        
                         <div class="col-lg-6">
                              @foreach($addresses as $address)
-                            <div class="item-addres wow fadeInUp">
+                            <div class="item-addres wow fadeInUp" id="address-{{$address->id}}">
                                 <h6>{{ $address->address_name }}</h6>
                                 <p>{{ $address->country->country_name }}</p>
                                 <p>{{ $address->city->city_name }}</p>

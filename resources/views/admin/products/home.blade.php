@@ -69,8 +69,8 @@
                                     <th class="wd-10p"> {{ucwords(__('cp.category'))}}</th>
                                     <th class="wd-10p"> {{ucwords(__('cp.brand'))}}</th>
                                     <th class="wd-10p"> {{ucwords(__('cp.price'))}}</th>
-                                    <th class="wd-10p"> {{ucwords(__('cp.discount'))}}</th>
                                     <th class="wd-10p"> {{ucwords(__('cp.price_after_discount'))}}</th>
+                                    <th class="wd-10p"> {{ucwords(__('cp.discount'))}}</th>
                                     <th class="wd-25p"> {{ucwords(__('cp.description'))}}</th>
                                     <th class="wd-10p"> {{ucwords(__('cp.created'))}}</th>
                                     <th class="wd-15p"> {{ucwords(__('cp.action'))}}</th>
@@ -102,9 +102,9 @@
                                             @if($currentDate->between($one->offers()->first()->start_date , $one->offers()->first()->end_date))
                                             
                                             {{@$one->offer_price }}
-                                            @else{{'0'}}
+                                            @else{{@$one->price}}
                                             @endif
-                                            @else{{'0'}}
+                                            @else{{@$one->price}}
                                             @endif
                                         </td>
                                         <td class="v-align-middle wd-25p">
@@ -112,9 +112,9 @@
                                             @if($currentDate->between($one->offers()->first()->start_date , $one->offers()->first()->end_date))
 
                                             {{@$one->price-@$one->offer_price??  @$one->price}}
-                                            @else{{@$one->price}}
+                                            @else{{'0'}}
                                             @endif
-                                            @else{{@$one->price}}
+                                            @else{{'0'}}
                                             @endif
                                         </td>
 

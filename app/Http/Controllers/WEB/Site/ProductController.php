@@ -5,6 +5,7 @@ use App\Models\Setting;
 use App\Models\Color;
 use App\Models\Size;
 use App\Models\User;
+use App\Models\ProductColorSize;
 use App\Models\Product;
 use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
@@ -29,11 +30,27 @@ class ProductController extends Controller
        
     }
     public function ProductDetails($id){
-        $products=Product::get();
-        $product = Product::findOrFail($id);
+        $products =Product::get();
+        $item = Product::findOrFail($id);
+        $uniqueColors = ProductColorSize::where('product_id', $item->id)
+                ->pluck('color_id')
+                ->unique()
+                ->map(function ($colorId) {
+                    return Color::find($colorId);
+                });
+        $sizes=$item->sizesForColor(1);
+        
+      
+
         $colors=Color::get();
-        $sizes=Size::get();
-        return view('website.product.product_details',compact('products','product','colors','sizes'));
+        
+        return view('website.product.product_details',compact('products','item','colors','sizes','uniqueColors'));
+    }
+    public function getsizes($color_id,$product_id)
+    {  
+        $sizes = ProductColorSize::with('size')->where('color_id', $color_id)->where('product_id',$product_id)
+    ->get();
+        return response()->json(['message'=> 'ok', 'data'=>$sizes]);
     }
     
     public function SearchProduct(Request $request){

@@ -8,19 +8,20 @@
                     <div class="slider slider-for clearfix">
                         <div class="pro-slide-item">
                             <div class="pro--Thumb slider-for__item ex1" data-src="">
-                                <input type="hidden" id="product_id"value="{{ $product->id }}" name="product_id">
-                                <img src="{{ $product->image }}" alt="" />
+                                <input type="hidden" id="product_id"value="{{ $item->id }}" name="product_id">
+                                <img src="{{ $item->image }}" alt="" />
                             </div>
                            
                         </div>
                        
                     </div>
                     <div class="slider slider-nav clearfix">
-                        @foreach($products as $product)
                         <div class="sp-nav">
-                            <img src="{{ $product->image }}" alt="" class="img-responsive">
+                            @foreach($products as $product)
+                            <img src="{{ $product->image }}" alt=""class="img-responsive">
+                            @endforeach
                         </div>
-                        @endforeach
+                        
                     </div>
                 </div>
             </div>
@@ -31,43 +32,61 @@
             <div class="col-lg-6">
                 <div class="data-product">
                      <div class="name-product">
-                        <h5 >{{ $product->name }} <br /> circle ….</h5>
-                        <p>{{ @$product->brand->brand_name }}</p>
+                        <h5 >{{ $item->name }} <br /> circle ….</h5>
+                        <p>{{ @$item->brand->brand_name }}</p>
                         <ul>
                     <div class="pdp--list">
                         <ul>
-                            @if($product->has_offer)
-                        <li><p>{{@$product->offer_price }}KWD</p> </li>
+                            @if($item->has_offer)
+                        <li><p>{{@$item->offer_price }}KWD</p> </li>
                         </ul>
                         @else
-                        <li>{{ @$product->price }}KWD</li>
+                        <li>{{ @$item->price }}KWD</li>
                         @endif
                     </div> 
                         <div class="pdp-ro">
                             <strong>Color </strong>
                             <div class="color-choose">
-                                @foreach($product->colors as  $color)
+                              {{-- {{  $item->colors}}  --}}
+                                @foreach($uniqueColors as  $color)
                                 <div>
-                                    <input data-image="color1" type="radio" class="color"id="color-{{ @$color->id}}" name="color_id" 
-                                    value="{{ @$color->id }}"selected>
-                                    <label for="color-{{ @$color->id}}"><span style="background:{{ @$color->name_color }}"></span></label>
+
+                                    <input data-image="" type="radio" class="color"id="color-{{ @$color->id}}" name="color_id" 
+                                    value="{{ $color->id }}"selected>
+                                    <label for="color-{{ @$color->id}}"><span style="background:{{ @$color->name_color}}"></span></label>
                                 </div>
-                                @endforeach
-                            </div>
-                        </div>
-                        <div class="pdp-ro">
-                            <strong>Size</strong>
-                            <div class="size-pro">
-                               @foreach($product->sizes as $size)
+                                <div class="pdp-ro">
+                                    <strong>Size</strong>
+                                    <div class="size-pro">
+                                @foreach($item->sizesForColor($color->id) as  $size)
+                               
                                 <div>
                                     <input data-image="" type="radio"class="size" id="size-{{ @$size->id }}" name="size_id" value="{{ $size->id }}" selected>
                                     <label for="size-{{ @$size->id }}">
                                       <span>{{ $size->name_size }}</span>
                                     </label>
-                                </div>
+                                </div> 
+                                @endforeach 
+                            </div> 
+                        </div> 
+                            
                                 @endforeach
                             </div>
                         </div>
+                         {{-- <div class="pdp-ro">
+                            <strong>Size</strong>
+                            <div class="size-pro">
+                                
+                               @foreach($sizes as $size)
+                                <div>
+                                    <input data-image="" type="radio"class="size" id="size-{{ @$size->id }}" name="size_id" value="{{ $size->id }}" selected>
+                                    <label for="size-{{ @$size->id }}">
+                                      <span>{{ $size->name_size }}</span>
+                                    </label>
+                                </div> 
+                                @endforeach
+                            </div>
+                        </div>   --}}
                     </div>
                     <div class="opt-produ">
                         <div class="add-cart">
@@ -81,7 +100,7 @@
                     </div>
                     <div class="product-description">
                         <h5>Product Description</h5>
-                        <p>{!! $product->description !!}</p>
+                        <p>{!! $item->description !!}</p>
                     </div>
                  
 
@@ -131,7 +150,7 @@
     });
 </script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
-<script>
+ <script>
     $(document).ready(function(){
     var count = 1;
 
@@ -140,9 +159,9 @@
     alert(count);
     $("#countIncrease").val(count);
 });
-});
+}); 
 </script>
-<script type="text/javascript">
+ <script type="text/javascript">
 function addToCart(){
 var product_id=$('#product_id').val();
 var size = $('#size-{{ @$size->id }}').val();
@@ -194,3 +213,5 @@ $.ajax({
 } 
 
 </script>
+ 
+

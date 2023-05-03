@@ -100,6 +100,7 @@ class ProductController extends Controller
     {
         $roles = [
            // 'image' => 'image|mimes:jpeg,jpg,png,gif',
+           'brand_id'=>'required',
             'category_id'=>'required',
             'price'=>'required',
             'colors'=>'required',
@@ -111,6 +112,7 @@ class ProductController extends Controller
         }
         $this->validate($request, $roles);
         $item= new Product();
+        $item->brand_id=$request->brand_id;
         $item->category_id=$request->category_id;
         $item->price=$request->price;
         $item->image=$request->image;
@@ -172,6 +174,7 @@ class ProductController extends Controller
         {
            
         $product= Product::with('sizes', 'colors')->where('id',$id)->first();
+        
         $categories=Category::get();
         $brands=Brand::get();
         $colors=Color::get();
@@ -193,6 +196,7 @@ class ProductController extends Controller
         $roles = [
             'image' => 'image|mimes:jpeg,jpg,png,gif',
             'category_id'=>'required',
+            'brand_id'=>'required',
             'price'=>'required',
             //'colors'=>'nullable',
             //'sizes'=>'required',
@@ -204,7 +208,8 @@ class ProductController extends Controller
         }
         $this->validate($request, $roles);
         $item = Product::query()->findOrFail($id);
-       $item->category_id=$request->category_id;
+        $item->category_id=$request->category_id;
+       $item->brand_id=$request->brand_id;
        $item->price=$request->price;
      
         foreach ($locales as $locale)

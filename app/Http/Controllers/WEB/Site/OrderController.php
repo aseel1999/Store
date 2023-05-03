@@ -152,7 +152,7 @@ public function CheckoutStore(Request $request){
     $item->accomendation_type=$request->accomendation_type;
     $item->extra_directions=$request->extra_directions;
     $item->promo_code_name=$request->name;
-   $item->total=$request->final_total;
+    $item->total=$request->final_total;
     $item->payment_id=$request->payment_id;
     $item->discount=$request->discount;
 
@@ -205,22 +205,55 @@ public function CheckoutStore(Request $request){
         $item->order_date = Carbon::now()->format('Y-m-d');
          $item->promo_code_name=$request->name;
          $item->address_id=$request->address;
-         $item->payment_id=$request->payment_id;
-         $item->total=$request->final_total;
-        $isSaved = $request->user()->orders()->save($item);
+         $item->promo_code_name=$request->name;
+        $item->total=$request->final_total;
+        $item->payment_id=$request->payment_id;
+        $item->discount=$request->discount;
+        $isSaved =  $item->save();
         if($isSaved)
-       { return response()->json(['message' => 'Order added' ,]);
+       { 
+        $request->session()->forget('name');
         }
-        else{
-            return response()->json(
-                ['message' => $validator->getMessageBag()->first()],
-                Response::HTTP_BAD_REQUEST,
-            );
+        $cartproducts=Cart::where('fcm_token' ,'=' ,$request->session()->get('sessionUser'))->get();
+        foreach($cartproducts as $cartproduct){
+            $order_product = new OrderProduct();
+            $product_id = $cartproduct->product_id;
+            $color_id = $cartproduct->color_id;
+            $size_id = $cartproduct->size_id;
+            $quantity = $cartproduct->quantity;
+            $productColorSize = ProductColorSize::where('product_id', $product_id)
+            ->where('color_id', $color_id)
+            ->where('size_id', $size_id)
+            ->first();
+            if($productColorSize && @$productColorSize->quantity >= $quantity){
+                $productColorSize->quantity -= $quantity;
+                $productColorSize->save();
+                $order_product->order_id = $item->id;
+                $order_product->product_id = $cartproduct->product_id;
+                $order_product->quantity = $cartproduct->quantity;
+               // $order_product->total = $cartproduct->quantity * $cartproduct->price;
+                $isSaved = $order_product->save();
+
+            }
+            else {
+                return response()->json(
+                    ['message' => 'Product quantity is not sufficient.',
+                'productcolorSize'=>$productColorSize],
+                    Response::HTTP_BAD_REQUEST,
+                );
+            }
         }
+        Cart::destroy($cartproducts);
+        return response()->json(
+            ['message' => $isSaved ? 'Order Saved successfully' : 'Order Save failed!'],
+            $isSaved ? Response::HTTP_CREATED : Response::HTTP_BAD_REQUEST
+        );
+    }
+        
     }
     
 
-}
+
 public function CheckoutCreate($id){
     
     $countries=Country::get();

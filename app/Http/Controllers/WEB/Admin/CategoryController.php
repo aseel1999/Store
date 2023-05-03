@@ -77,7 +77,7 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $roles = [
-            'image'=>'image|mimes:jpeg,jpg,png,gif',
+           // 'image'=>'image|mimes:jpeg,jpg,png,gif',
             
         ];
         $locales = Language::all()->pluck('lang');
@@ -115,7 +115,7 @@ class CategoryController extends Controller
     public function update(Request $request, $id)
     {
         $roles = [
-            'image'=>'image|mimes:jpeg,jpg,png,gif',
+           // 'image'=>'image|mimes:jpeg,jpg,png,gif',
             
         ];
         $locales = Language::all()->pluck('lang');

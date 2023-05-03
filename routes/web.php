@@ -47,11 +47,12 @@ Route::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')-
     Route::get('/get/total' , 'WEB\Site\CartController@getTotal');
     Route::get('/city/{id}' , 'WEB\Site\OrderController@getCity');
     Route::post('/address/{address}' , 'WEB\Site\OrderController@postAddressCity')->name('address_city');
+    Route::get('/sizes/{color_id}/{product_id}', 'WEB\Site\ProductController@getsizes');
    Route::get('/mycart' , 'WEB\Site\CartController@MyCart')->name('mycart');
    Route::get('/total' , 'WEB\Site\CartController@total');
-    Route::post('/cart-remove/{id}' , 'WEB\Site\CartController@CartRemove');
+    Route::delete('/cart-remove/{id}' , 'WEB\Site\CartController@CartRemove');
     Route::post('/update-quantity' , 'WEB\Site\CartController@updateQuantity');
-    Route::post('/cart-increment/{..id}' , 'WEB\Site\CartController@CartIncrement');
+    Route::post('/cart-increment/{id}' , 'WEB\Site\CartController@CartIncrement');
     Route::post('/cart-decrement/{id}' , 'WEB\Site\CartController@CartDecrement');
     Route::get('/myorder' , 'WEB\Site\OrderController@showOrders')->name('myorders');
     Route::get('/order/details/{id}','WEB\Site\OrderController@orderDetails')->name('orderdetails');
@@ -61,12 +62,7 @@ Route::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')-
         Route::post('/updateUserPassword', 'WEB\Site\UsersController@changePassword')->name('users.edit_password');
         Route::patch('/users/account/edit/{id}', 'WEB\Site\UsersController@update')->name('users.edit_account');
         Route::get('/users/account/edit/{id}', 'WEB\Site\UsersController@edit')->name('users.edit');
-        Route::get('/addresses', 'WEB\Site\AddressController@index')->name('addresses');
-    Route::post('/addresses/store', 'WEB\Site\AddressController@store')->name('addresses.store');
-    Route::get('/addresses/create', 'WEB\Site\AddressController@create')->name('addresses.create');
-    Route::get('/adresses/{id}/edit', 'WEB\Site\AddressController@edit')->name('addresses.edit');
-    Route::patch('/addresses/{id}', 'WEB\Site\AddressController@update')->name('addresses.update');
-    Route::delete('/delete/address/{id}', 'WEB\Site\AddressController@destroy')->name('addresses.destroy');
+        
     
     
     
@@ -74,6 +70,12 @@ Route::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')-
   
 
 });
+Route::get('/addresses', 'WEB\Site\AddressController@index')->name('addresses');
+    Route::post('/addresses/store', 'WEB\Site\AddressController@store')->name('addresses.store');
+    Route::get('/addresses/create', 'WEB\Site\AddressController@create')->name('addresses.create');
+    Route::get('/adresses/{id}/edit', 'WEB\Site\AddressController@edit')->name('addresses.edit');
+    Route::patch('/addresses/{id}', 'WEB\Site\AddressController@update')->name('addresses.update');
+    Route::delete('/delete/address/{id}', 'WEB\Site\AddressController@destroy')->name('addresses.destroy');
     
     Route::get('/search-product' , 'WEB\Site\ProductController@SearchProduct')->name('search'); 
     
