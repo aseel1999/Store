@@ -56,7 +56,7 @@
                                     <li><del>{{ $product->price }}KWD</del></li>
                                     @endif
                                 </ul>
-                                <a  type="submit" class="btn-site"onclick="AddCart()"data-id={{ $product->id}} data-quantity='1' ><span>Add to Cart</span></a>
+                                <a  type="submit" class="btn-site"onclick="AddCart({{ $product->id}},1 )" id={{ $product->id}} data-quantity='1' ><span>Add to Cart</span></a>
                             </div>
                         </div>
                     </div>
@@ -86,19 +86,18 @@
         new WOW().init();
     </script>
     <script type="text/javascript">
-        function AddCart(){
+        function AddCart(id,quantity){
             
-        var product_id=$(this).attr("data-id");
-        
-        var quantity=$(this).attr("data-quantity");
-        
+            var token = $('meta[name="csrf-token"]').attr('content');
+
         $.ajax({
-            headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                   },
+          
            type: "POST",
            dataType : 'json',
-           data:{ product_id:product_id,quantity:quantity},
+           data:{   product_id:id,
+                    quantity:quantity,
+                    _token: token
+            },
            url: "/cart/data/store/",
            success:function(data){
               alert('success');

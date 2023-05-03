@@ -34,6 +34,7 @@ class CartController extends Controller
        
     }
     public function storeCart(Request $request){
+        
        
         if (!$request->session()->has('sessionUser') || $request->session()->get('sessionUser') === '') {
             $session_id = str_random(15) . "" . rand(1000000, 9999999) . "" . time() . "_" . rand(1000000, 9999999);
@@ -57,12 +58,12 @@ class CartController extends Controller
 //$has_extra=Product::where('id',$Product->id)->where('has_extra',1)->first();
 
         if (!is_null($Product)) {
-            if($Product->has_extra && !$request->color_id || !$request->size_id){
-                $error = \Illuminate\Validation\ValidationException::withMessages([
-                    'error' => ['you must provide size and color '],
-                 ]);
-                 throw $error;               
-            }
+            // if($Product->has_extra && !$request->color_id || !$request->size_id){
+            //     $error = \Illuminate\Validation\ValidationException::withMessages([
+            //         'error' => ['you must provide size and color '],
+            //      ]);
+            //      throw $error;               
+            // }
             if (!$check) {
                 if ($Product->has_offer) {
                     $cart = new Cart();
@@ -85,8 +86,10 @@ class CartController extends Controller
                          $cart->fcm_token = $request->session()->get('sessionUser');
                         $cart->price= $Product->price;
                         $cart->quantity= $request->quantity;
-                    $cart->size_id=$request->size_id;
-                    $cart->color_id=$request->color_id;
+                        if($Product->has_extra){
+                            $cart->size_id=$request->size_id;
+                            $cart->color_id=$request->color_id;
+                        }
                         if (Auth::check()) {
                             $cart->user_id = $user->id;
                         }
@@ -130,12 +133,12 @@ class CartController extends Controller
 //$has_extra=Product::where('id',$Product->id)->where('has_extra',1)->first();
 
         if (!is_null($Product)) {
-            if($Product->has_extra && !$request->color_id || !$request->size_id){
-                $error = \Illuminate\Validation\ValidationException::withMessages([
-                    'error' => ['you must provide size and color '],
-                 ]);
-                 throw $error;               
-            }
+            // if($Product->has_extra && !$request->color_id || !$request->size_id){
+            //     $error = \Illuminate\Validation\ValidationException::withMessages([
+            //         'error' => ['you must provide size and color '],
+            //      ]);
+            //      throw $error;               
+            // }
             if (!$check) {
                 if ($Product->has_offer) {
                     $cart = new Cart();
