@@ -38,7 +38,7 @@ class HomeController extends Controller
     public function index()
     {
        $categories=Category::get();
-       $products=Product::latest()->limit(1)->get();
+       $products=Product::first()->limit(1)->get();
         
         return view('website.home',[
             'categories'=>$categories,

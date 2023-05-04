@@ -16,4 +16,10 @@ class ProductColorSize extends Model
          'product_id'
      );
    }
+   public function size(){
+    return $this->belongsto(Size::class ,'size_id','id');
+}
+public function color(){
+    return $this->belongsto(Color::class ,'color_id','id');
+}
 }

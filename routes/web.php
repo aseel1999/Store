@@ -47,7 +47,7 @@ Route::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')-
     Route::get('/get/total' , 'WEB\Site\CartController@getTotal');
     Route::get('/city/{id}' , 'WEB\Site\OrderController@getCity');
     Route::post('/address/{address}' , 'WEB\Site\OrderController@postAddressCity')->name('address_city');
-    Route::get('/sizes/{color_id}/{product_id}', 'WEB\Site\ProductController@getsizes');
+    Route::get('/sizes/{color_id}/{product_id}', 'WEB\Site\ProductController@getsizes')->name('get.sizes');
    Route::get('/mycart' , 'WEB\Site\CartController@MyCart')->name('mycart');
    Route::get('/total' , 'WEB\Site\CartController@total');
     Route::delete('/cart-remove/{id}' , 'WEB\Site\CartController@CartRemove');

@@ -52,48 +52,49 @@
                                 <div>
 
                                     <input data-image="" type="radio" class="color"id="color-{{ @$color->id}}" name="color_id" 
-                                    value="{{ $color->id }}"selected>
+                                    value="{{ $color->id }}" data-route="{{ route('get.sizes', [$color->id,@$item->id]) }}"selected>
                                     <label for="color-{{ @$color->id}}"><span style="background:{{ @$color->name_color}}"></span></label>
                                 </div>
-                                <div class="pdp-ro">
-                                    <strong>Size</strong>
-                                    <div class="size-pro">
-                                @foreach($item->sizesForColor($color->id) as  $size)
-                               
-                                <div>
-                                    <input data-image="" type="radio"class="size" id="size-{{ @$size->id }}" name="size_id" value="{{ $size->id }}" selected>
-                                    <label for="size-{{ @$size->id }}">
-                                      <span>{{ $size->name_size }}</span>
-                                    </label>
-                                </div> 
-                                @endforeach 
-                            </div> 
-                        </div> 
-                            
                                 @endforeach
                             </div>
                         </div>
-                         {{-- <div class="pdp-ro">
+                                {{-- <div class="pdp-ro">
+                                    <strong>Size</strong>
+                                    <div class="size-pro">
+                                      @foreach($item->sizesForColor($color->id) as  $size)
+                               
+                                      <div>
+                                        <input data-image="" type="radio"class="size" id="size-{{ @$size->id }}" name="size_id" value="{{ $size->id }}" selected>
+                                           <label for="size-{{ @$size->id }}">
+                                             <span>{{ $size->name_size }}</span>
+                                            </label>
+                                     </div> 
+                                      @endforeach 
+                                    </div>  
+
+                                </div>  --}}
+                            
+                               
+                           
+                          <div class="pdp-ro">
                             <strong>Size</strong>
                             <div class="size-pro">
-                                
-                               @foreach($sizes as $size)
-                                <div>
-                                    <input data-image="" type="radio"class="size" id="size-{{ @$size->id }}" name="size_id" value="{{ $size->id }}" selected>
+                                <div id="size">
+                                    {{-- <input data-image="" type="radio"class="size" id="size-{{ @$size->id }}" name="size_id" value="{{ $size->id }}" selected>
                                     <label for="size-{{ @$size->id }}">
                                       <span>{{ $size->name_size }}</span>
-                                    </label>
+                                    </label> --}}
                                 </div> 
-                                @endforeach
+                               
                             </div>
-                        </div>   --}}
-                    </div>
+                        </div>   
+                    {{-- </div> --}}
                     <div class="opt-produ">
                         <div class="add-cart">
                             <a href="#" onclick="addToCart()" type="submit" class="button button-add-to-cart"><span><i class="icon-cart"></i>Add to cart</span></a>
                         </div>
                         <div class="quantity">
-                            <div class="btn button-count dec jsQuantityDecrease disabled" minimum="1"><i class="fa fa-minus" aria-hidden="true"></i></div>
+                            <div class="btn button-count dec jsQuantityDecrease" minimum="1"><i class="fa fa-minus" aria-hidden="true"></i></div>
                             <input type="number" name="quantity" class="count-quat" id="countIncrease" value="1">
                             <div class="btn button-count inc jsQuantityIncrease"><i class="fa fa-plus" aria-hidden="true"></i></div>
                         </div>
@@ -156,9 +157,19 @@
 
     $(".jsQuantityIncrease").click(function() {
     count++;
-    alert(count);
+    // alert(count);
     $("#countIncrease").val(count);
 });
+
+
+$(".jsQuantityDecrease").click(function() {
+    if (count > 0) {
+          count--;
+        //   alert(count);
+          $("#countIncrease").val(count);
+             }
+
+  });
 }); 
 </script>
  <script type="text/javascript">
@@ -213,5 +224,70 @@ $.ajax({
 } 
 
 </script>
- 
+<script type="text/javascript">
+
+    $(document).ready(function() {
+        $( 'input[name="color_id"]' ).click(function() {
+            const color_id = $(this).val();
+            const product_id=$('#product_id').val();
+            const route = $(this).data("route");
+            const token = $('meta[name="csrf-token"]').attr('content');
+            let sizeCode='';
+            const formData = new FormData();
+            formData.append("_token", token);
+            formData.append("color_id", color_id);
+            formData.append("product_id", product_id);
+
+        $.ajax({
+                type: "GET",
+                dataType: 'json',
+                data: formData,
+                processData: false,
+                contentType: false,
+                url: route,
+                success:function(response){
+                    if (response.success) {
+                        $.each(response.data.sizes , function(i, size){
+                            console.log(size.name_size);
+			                sizeCode+=`<input data-image="" type="radio"class="size" id="size-${size.id}" name="size_id" value="${size.id}" selected>
+                                    <label for="size-${size.id}">
+                                      <span>${size.name_size}</span>
+                                    </label>`;
+
+             });
+             $("#size").html(sizeCode);
+             
+                    }
+                    
+             const Toast = Swal.mixin({
+               toast: true,
+               position: 'top-end',
+               showConfirmButton: false,
+               timer: 3000 
+         })
+         if ($.isEmptyObject(response.error)) {
+                 
+                 Toast.fire({
+                 type: 'success',
+                 icon: 'success', 
+                 title: response.success,
+                 })
+
+         }else{
+            
+        Toast.fire({
+                 type: 'error',
+                 icon: 'error', 
+                 title: response.error, 
+                 })
+             }
+             
+                   }
+               })
+            });
+        });
+
+        
+
+</script>
 

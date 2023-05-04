@@ -48,8 +48,10 @@ class ProductController extends Controller
     }
     public function getsizes($color_id,$product_id)
     {  
+
         $sizes = ProductColorSize::with('size')->where('color_id', $color_id)->where('product_id',$product_id)
     ->get();
+    
         return response()->json(['message'=> 'ok', 'data'=>$sizes]);
     }
     
