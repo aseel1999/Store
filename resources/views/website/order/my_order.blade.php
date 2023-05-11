@@ -13,19 +13,22 @@
                         }
                         @else
                             <p>{{ @$order->user_name}}</p>
-                            <p>{{ @$orde->user_email}}</p>
+                            <p>{{ @$order->user_email}}</p>
+
                         
                         @endif
                     </div>
-                    @if(Auth::id())
+                    
                     <ul class="menu-profile">
                         <li class="active"><a href="{{ route('myorders') }}">My Orders</a></li>
+                        @if(Auth::id())
                         <li><a href="{{(url(app()->getLocale().'/addresses'))}} ">Address</a></li>
                         <li><a href="{{ route('users.edit',Auth::id()) }}">Edit Account</a></li>
                         <li ><a href="{{ route('users.update_password') }}">Change Password</a></li>
                         <li><a href="index.html">Logout</a></li>
+                        @endif
                     </ul>
-                    @endif
+                    
                 </div>
             </aside>
             <div class="col-lg-8">
@@ -38,7 +41,6 @@
                             <tr>
                                 <th>Date</th>
                                 <th>Order ID</th>
-                            {{--  ؟حساب عدد العناصر الموجود في الطلب    <th>Items</th> --}}
                                 <th>Amount</th>
                                 <th>Status</th>
                             </tr>
@@ -47,12 +49,11 @@
                             @forelse($orders as $order)
                             <tr>
                                 <td>{{ $order->order_date }}</td>
-                                <td>{{ $order->num_order }}</td>
-                                <td class="text-center">{{ $order->items }}</td>
-                                <td>{{ $order->total }}</td>
+                                <td>{{ $order->id }}</td>
+                                <td>{{ $order->total }}KWD</td>
                                 <td>
                                     <div class="status-order">
-                                        <p>{{ $order->status }}</p>
+                                        <p>{{ $order->status_text }}</p>
                                         <a href="{{ route('orderdetails',$order->id) }}" class="btn-site"><span>View</span></a>
                                     </div>
                                 </td>

@@ -24,11 +24,12 @@
                     @foreach($categories as $category)
                     <div class="item">
                         <div class="item_categoris">
-                            <a href="#">
+                            <a href="#" data-id="{{ $category->id }}"id="category-{{ $category->id }}">
                                 <figure><img src="{{ $category->image }}" alt=""></figure>
                                 <p>{{ $category->name }}</p>
                             </a>
                         </div>
+                       
                     </div>
                     @endforeach
                 </div>
@@ -43,7 +44,7 @@
                     <p>Lorem Ipsum Is Simply Dummy Text Of The Printing.</p>
                 </div>
                 <div class="row">
-                    @foreach($products as $product)
+                    {{-- @foreach($products as $product)
                     <div class="col-lg-4 col-6">
                         <div class="item-prod wow fadeInUp">
                             <figure><img src="{{ $product->image }}" alt="Image Product"></figure>
@@ -60,10 +61,10 @@
                             </div>
                         </div>
                     </div>
-                    @endforeach
+                    @endforeach --}}
                 </div>
                 <div class="view-all">
-                    <a href=""><i class="fa-solid fa-spinner"></i></a>
+                    <a href="{{ route('all.products',$category->id) }}"><i class="fa-solid fa-spinner"></i></a>
                 </div>
             </div>
         </section>
@@ -87,9 +88,7 @@
     </script>
     <script type="text/javascript">
         function AddCart(id,quantity){
-            
             var token = $('meta[name="csrf-token"]').attr('content');
-
         $.ajax({
           
            type: "POST",
@@ -134,6 +133,58 @@
         
         } 
         
+        </script>
+        <script>
+    $(document).ready(function() {
+        $('.item').click(function() {
+             
+           //function products(){
+            var token = $('meta[name="csrf-token"]').attr('content');
+            // var id=$(".item_categoris a").data("id");
+            var id=1;
+            
+            
+            alert(id);
+            let product_html='';
+           
+              $.ajax({
+                type: "GET",
+                 dataType : 'json',
+                  data:{   
+                    _token: token,
+                    id:id
+                    },
+                  url: "/category/products/"+id,
+                  success:function(response){
+                        $.each(response.products , function(i, product){
+
+                            product_html+=`<div class="col-lg-4 col-6">
+                                    <div class="item-prod wow fadeInUp">
+                                       <figure><img src="${product.image}" alt="Image Product"></figure>
+                                            <div class="txt-prod">
+                                             <h5 >${product.name}</h5>
+                                              <p>${product.brand.brand_name}</p>
+                                               <ul>${product.has_offer
+                                                  ? `<li><strong>${product.offer_price}KWD </strong></li>
+                                                  <li><del>${product.price}KWD </del></li>`
+                                                  :`<li><strong>${product.price}KWD</strong></li>`
+                                                   }
+                                               </ul>
+                                              <a  type="submit" class="btn-site"onclick="AddCart(${product.id},1 )" id=${product.id} data-quantity='1' ><span>Add to Cart</span></a>
+                                             </div>
+                                     </div>
+                    </div> `;
+                  
+
+                         });
+                         $(".row").html(product_html);
+               
+           } 
+        }) 
+        
+        //} 
+    });
+});
         </script>
         
 

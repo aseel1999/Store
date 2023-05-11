@@ -54,21 +54,21 @@
                             </div>
                             <div class="form-group selectBt">
                                 <label>Accommodation Type*</label>
-                                <select class="form-control" name="accomendation_type"id="accomendation_type">
-                                    <option
-                                                    value="1" {{@$item->accomendation_type == '1'?'selected':''}}>
+                                <select class="form-control type_selected" name="accomendation_type"id="accomendation_type_id">
+                                    <option id="type_selected"
+                                                    value="1" {{@$item->accomendation_type == '1'?'selected':''}} data-id="1">
                                                    House
                                                 </option>
-                                                <option
-                                                value="2" {{@$item->accomendation_type == '2'?'selected':''}}>
+                                                <option id="type_selected"
+                                                value="2" {{@$item->accomendation_type == '2'?'selected':''}}data-id="2">
                                                 House Srt
                                             </option>
-                                            <option
-                                            value="3" {{@$item->accomendation_type == '3'?'selected':''}}>
+                                            <option id="type_selected"
+                                            value="3" {{@$item->accomendation_type == '3'?'selected':''}} data-id="3">
                                             GFD House
                                         </option>
-                                        <option
-                                        value="4" {{@$item->accomendation_type == '4'?'selected':''}}>
+                                        <option id="type_selected"
+                                        value="4" {{@$item->accomendation_type == '4'?'selected':''}}data-id="4">
                                        Level House
                                     </option>
                                 </select>
@@ -113,8 +113,9 @@
                     <p>Have a Promo Code? Use it here</p>
                     <form class="form-promo" action="#">
                         <div class="form-group">
-                            <input type="text" class="form-control" id="name"  placeholder="Enter Here">
+                            <input type="text" class="form-control" id="name"   placeholder="Enter Here">
                             <button class="btn-site" onclick="applyCoupon()"><span>Apply</span></button>
+                            {{-- <button class="btn-site"  id="copoun_ids"><span>Apply</span></button> --}}
                         </div>
                     </form>
                    
@@ -122,15 +123,21 @@
               
                 <div class="payment-method wow fadeInUp">
                     <h5>Payment Method</h5>
-                    <ul class="form-check">
+                    <ul class="form-check payment_method1">
+                        @foreach ($payments as $payment)
                         <li>
+                            <input class="form-check-input"  id="payment_method1" data-id="{{ $payment->id }}" type="radio" name="payment_id" value="{{ @$payment->id }}" checked="">
+                            <label class="form-check-label" for="payment_method1">{{ $payment->name_payment }}</label>
+                        </li>
+                        @endforeach
+                        {{-- <li>
                             <input class="form-check-input"  id="payment_method1"type="radio" name="payment_id" value={{ @$item->payment_id }} checked="">
                             <label class="form-check-label" for="payment_method1">{{ __('cp.online') }}</label>
                         </li> 
                         <li>
                             <input class="form-check-input" id="payment_method2"type="radio" name="payment_id" value={{ @$item->payment_id }} checked="">
                             <label class="form-check-label" for="payment_method2">{{ __('cp.cache_on_pickup') }}</label>
-                        </li>
+                        </li> --}}
                     </ul>
                 </div>
                 <div class="tot-cart wow fadeInUp" id="couponCalField">
@@ -141,9 +148,9 @@
                     <div class="d-flex justify-content-between d-total">
                         <p>Discount</p>
                         @if (session()->has('amount'))
-                        <p name="discount"id="discount"></p>
+                        <p name="discount"id="discount" data-value="0"></p>
                         @else
-                        <p name="discount" id="discount">0 KWD</p>
+                        <p name="discount" id="discount" data-value="0">0 KWD</p>
                         @endif
                     </div>
                     <div class="d-flex justify-content-between d-total">
@@ -153,6 +160,7 @@
                     <div class="d-flex justify-content-between d-total total-crt">
                         <strong>Total:</strong>
                         <strong name="final_total"id="final_total">KWD</strong>
+                        
                     </div>
                     <div class="proceed-checkout">
                        <a href= "#" onclick="PlaceOrder()" class="btn-site"><span>Place Order</span></a>
@@ -165,9 +173,12 @@
 </section>
 @endsection
 
+
 @section('js')
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
 <script>
     function applyCoupon(){
+       
        var name = $('#name').val();
        
                $.ajax({
@@ -179,7 +190,11 @@
                    data: {name:name},
                    url: "/coupon-apply",
                    success:function(data){
+                    var name=data.promo_code.name;
+                     $('#name').text(name +' KWD');
+                    $('#name').data("name", name);
                     var delivery=parseFloat($('#Delivery').html());
+                    $(".proceed-checkout a").data("coupon-id", data.promo_code.id);
                     var type=data.promo_code.discount_type;
                    
                             if(type === 1){
@@ -187,13 +202,16 @@
                             $('#total').text(totalPrice);
                             var discount=parseFloat(data.promo_code.amount);
                             $('#discount').text(discount +' KWD');
-                            
+                            $('#discount').data("value", discount);
+                           
                            
                            }
                         else{
                               totalPrice="{{ $total }}";
                             $('#total').text(totalPrice+'KWD');
-                               $('#discount').text( discount+'KWD');
+                            var discount=parseFloat(data.promo_code.amount);
+                            $('#discount').text(discount +' KWD');
+                            $('#discount').data("value", discount);
                                
                                
                           }
@@ -233,7 +251,7 @@
      
 
    function PlaceOrder(){
-    var final_total=$('#final_total').val();
+    var total=$('#final_total').data("total");
     var user_name= $('#user_name').val();
     var user_email=$('#user_email').val();
     var user_phone=$('#user_phone').val();
@@ -241,15 +259,13 @@
     var block=$('#block').val();
     var house_number=$('#house_number').val();
     var delivery_mobile=$('#delivery_mobile').val();
-    var promo_code_name=$('#name').val();
-    var payment = $("input[name='payment_id']:checked").val();
-    var accomendation_type=$("input[name='accomendation_type']:selected").val();
+    var promo_code_name=$('#name').text();
+    var payment = $("#payment_method1").val();
+    var accomendation_type=$('#type_selected').val();
     var city=$('#city_id_selected').val();
     var country=$('#country_id').val();
-    var discount=$('#discount').val();
-
-
-
+    var discount=$('#discount').data("value");
+    const coupon_id = $(".proceed-checkout a").data("coupon-id");
 
     $.ajax({
                 headers: {
@@ -257,7 +273,7 @@
            },
                    type: "POST",
                    dataType: 'json',
-                   data: {total:final_total,user_name:user_name,
+                   data: {total:total,user_name:user_name,
                     user_email:user_email,user_phone:user_phone,
                     street:street,block:block,house_number:house_number,
                     delivery_mobile:delivery_mobile,
@@ -265,7 +281,11 @@
                 payment_id:payment,city_id:city,country_id:country,discount:discount},
                    url: "/checkout/store",
                    success:function(data){
-                    console.log(data);
+                    console.log("couponId:", coupon_id);
+                    if (coupon_id) {
+                        changeUsedTimeCoupon(coupon_id);
+                    }
+                    
                        
              const Toast = Swal.mixin({
                toast: true,
@@ -299,9 +319,11 @@
 <script type="text/javascript">
 
     $( document ).ready(function() {
-        $( ".city_id_selected" ).click(function() {
+        $( "#city_id_change" ).change(function() {
             
-        var id= $('#city_id_selected').val();
+        var id= $(this).val();
+
+        console.log("id: ", id);
         
 
        $.ajax({
@@ -313,13 +335,62 @@
                    data: {id:id},
                    url: "/city/{id}",
                    success:function(response){
+                    console.log(response.price);
                     $('#Delivery').empty();
                     $('#Delivery').text(response.price+'KWD');
                        totalPrice="{{ $total }}"
                        var discount = parseFloat($('#discount').html());
                        $All_total=parseFloat(totalPrice)+response.price -discount;
                        $('#final_total').text($All_total+'KWD');
+                       $('#final_total').data("total", $All_total);
 
+             const Toast = Swal.mixin({
+               toast: true,
+               position: 'top-end',
+               showConfirmButton: false,
+               timer: 3000 
+         })
+         if ($.isEmptyObject(data.error)) {
+                 
+                 Toast.fire({
+                 type: 'success',
+                 icon: 'success', 
+                title: data.success, 
+                 })
+
+         }else{
+            
+        Toast.fire({
+                 type: 'error',
+                 icon: 'error', 
+                 title: data.error, 
+                 })
+             }
+             
+                   }
+               })
+            });
+        });
+
+</script>
+<script>
+    function changeUsedTimeCoupon(id) {
+        const token = $('meta[name="csrf-token"]').attr('content');
+        const formData = new FormData();
+         formData.append("_token", token);
+    
+    $.ajax({
+                type: "POST",
+                dataType: 'json',
+                data: formData,
+                processData: false,
+                contentType: false,
+                url: '/increase/promo_codes/'+id,
+                success:function(response){
+                    if (response.success) {
+                        
+                    }
+                    
              const Toast = Swal.mixin({
                toast: true,
                position: 'top-end',
@@ -345,9 +416,77 @@
              
                    }
                })
-            });
-        });
+            }
 
+ 
 </script>
+<script>
+    $(document).on("click","copoun_ids" ,function(){
+    // $(document).ready(function() {
+       
+            var name = $('#name').val();
+            $.ajax({
+                headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+           },
+                   type: "POST",
+                   dataType: 'json',
+                   data: {name:name},
+                   url: "/coupon-apply",
+                   success:function(data){
+                    var name=data.promo_code.name;
+                     $('#name').text(name +' KWD');
+                    $('#name').data("name", name);
+                    var delivery=parseFloat($('#Delivery').html());
+                    $(".proceed-checkout a").data("coupon-id", data.promo_code.id);
+                    var type=data.promo_code.discount_type;
+                   
+                            if(type === 1){
+                            totalPrice="{{ $total }}";                                                                                                                                                                                                                                                                                                                                                                                                                                
+                            $('#total').text(totalPrice);
+                            var discount=parseFloat(data.promo_code.amount);
+                            $('#discount').text(discount +' KWD');
+                            $('#discount').data("value", discount);
+                            
+                           
+                           }else {
+                            totalPrice="{{ $total }}";
+                            $('#total').text(totalPrice+'KWD');
+                            var discount=parseFloat(data.promo_code.amount);
+                            $('#discount').text(discount +' KWD');
+                            $('#discount').data("value", discount);
+                                
+                        }
+
+                        const Toast = Swal.mixin({
+                            toast: true,
+                            position: 'top-end',
+                            showConfirmButton: false,
+                            timer: 3000 
+                        })
+                        if ($.isEmptyObject(data.error)) {
+                                
+                                Toast.fire({
+                                type: 'success',
+                                icon: 'success', 
+                                title: data.success, 
+                                })
+
+                        }else{
+                            
+                            Toast.fire({
+                                    type: 'error',
+                                    icon: 'error', 
+                                    title: data.error, 
+                                    })
+                                
+                        }
+            
+                    }    
+               })
+        //} 
+    });
+// });
+        </script>
 
 @endsection

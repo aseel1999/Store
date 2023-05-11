@@ -119,8 +119,9 @@ class UsersController extends Controller
 
     public function edit_password()
     {
-        $user= User::findOrFail(auth()->user()->id);
-        return view('website.password', ['user' => $user]);
+
+       
+        return view('website.email');
     }
    
 
@@ -129,18 +130,19 @@ class UsersController extends Controller
     {
         
         $request->validate([
+            'email'=>'required',
             'password'=>'required',
              'new_password' => 'required|confirmed',
              
         ]);
 
-        if(!Hash::check($request->password,auth::user()->password))
-         {
-            return back()->with('error','Old password does not match');
-         }
+        // if(!Hash::check($request->password,auth::user()->password))
+        //  {
+        //     return back()->with('error','Old password does not match');
+        //  }
 
          
-         User::whereId(auth()->user()->id)->update([
+         User::where('email',$request->email)->update([
            'new_password' => Hash::make($request->new_password)
          ]);
 

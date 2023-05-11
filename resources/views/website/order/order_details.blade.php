@@ -11,7 +11,7 @@
                     </div>
                     <div>
                         <p>Order Date</p>
-                        <strong>{{ $order->date }}</strong>
+                        <strong>{{ $order->order_date }}</strong>
                     </div>
                     <div>
                         <p>Status</p>
@@ -34,7 +34,7 @@
                             <div class="d-flex">
                                 <figure><img src="{{ $orderdetail->product->image }}" alt="" /></figure>
                                 <div>
-                                    <p>{{ $orderdetail->product->name }} ….</p>
+                                    <p>Name:{{ $orderdetail->product->name }} ….</p>
                                     <b>QTY : {{ $orderdetail->quantity }}</b>
                                 </div>
                             </div>
@@ -44,15 +44,21 @@
                     </div>
                 </div>
             </div>
+           
             <div class="col-lg-4">
+                
                 <div class="cont-address wow fadeInUp ">
                     <h4>Delivery Address</h4>
                     @if(Auth::id())
                     <strong>{{ @$address->address_name }}</strong>
                     <strong>{{ @$address->building }}</strong>
                     <p>{{  @$address->city->city_name}}</p>
+                    @else
+                    <strong>{{ @$order->country->country_name }}</strong>
+                    <strong>{{ @$order->city->city_name }}</strong>
                     @endif
                 </div>
+               
                 <div class="tot--cart wow fadeInUp">
                     <h5>Payment Details</h5>
                     <div class="d-flex justify-content-between d-total">
@@ -65,7 +71,13 @@
                     </div>
                     <div class="d-flex justify-content-between d-total">
                         <p>Delivery Charges</p>
-                        <p>{{ @$address->city->price }}KWD</p>
+                        @if(Auth::id())
+                        <p> {{ $address->city->price }}KWD</p>
+                        @else
+                        <p> {{ $order->city->price }}KWD</p>
+                        @endif
+                        
+                        
                     </div>
                     <div class="d-flex justify-content-between d-total total-crt">
                         <strong>Total:</strong>

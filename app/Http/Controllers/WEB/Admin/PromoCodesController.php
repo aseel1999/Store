@@ -115,13 +115,12 @@ class PromoCodesController extends Controller
     public function update(Request $request, $id)
     {
         $item = PromoCode::query()->where('id',$id)->first();
-
         $roles = [
             'name' => 'required|unique:promo_codes,name,' . $item->id,
             'amount' => 'required',
             'max_usage' => 'nullable',
             'end_date' => 'required|date_format:Y-m-d|after:today',
-//            'user_id'=>'nullable',
+//            
             'discount_type'=>'required',
             'status'=>'required',
 
@@ -145,7 +144,7 @@ class PromoCodesController extends Controller
 
         
         $item->save();
-        activity($item->name)->causedBy(auth('admin')->user())->log(' تعديل كود الخصم ');
+       // activity($item->name)->causedBy(auth('admin')->user())->log(' تعديل كود الخصم ');
 
         return redirect()->back()->with('status', __('cp.update'));
     }

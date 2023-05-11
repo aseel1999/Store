@@ -38,9 +38,11 @@ class OrderController extends Controller
        
     }
     public function showOrders(Request $request){
+      //  return $request->session()->get('sessionUser');
        
         $orders=Order::where('fcm_token' ,'=' ,$request->session()->get('sessionUser'))->get();
         $order=Order::where('fcm_token' ,'=' ,$request->session()->get('sessionUser'))->first();
+
         return view('website.order.my_order',[
             'orders'=>$orders,
             'order'=>$order,
@@ -56,7 +58,7 @@ public function orderDetails(Request $request,$id){
         'orderdetails'=>$orderdetails,
         'order'=>$order,
         'address'=>$address,
-        'products_total'=>$products_total
+        'products_total'=>$products_total,
     ]);
 
 
@@ -93,6 +95,7 @@ public function getTotal(Request $request){
 public function getCity(){
     $id=$_GET['id'];
     $city=City::where('id',$id)->first();
+    
 if($city){
     $price=$city->price;
     return response()->json(['message'=>'selected city' ,'price' => $price]);
@@ -152,9 +155,10 @@ public function CheckoutStore(Request $request){
     $item->accomendation_type=$request->accomendation_type;
     $item->extra_directions=$request->extra_directions;
     $item->promo_code_name=$request->name;
-    $item->total=$request->final_total;
+    $item->total=$request->total;
     $item->payment_id=$request->payment_id;
     $item->discount=$request->discount;
+    
 
     $isSaved =  $item->save();
         if($isSaved)
@@ -168,27 +172,29 @@ public function CheckoutStore(Request $request){
             $color_id = $cartproduct->color_id;
             $size_id = $cartproduct->size_id;
             $quantity = $cartproduct->quantity;
-            $productColorSize = ProductColorSize::where('product_id', $product_id)
-            ->where('color_id', $color_id)
-            ->where('size_id', $size_id)
-            ->first();
-            if($productColorSize && @$productColorSize->quantity >= $quantity){
-                $productColorSize->quantity -= $quantity;
-                $productColorSize->save();
-                $order_product->order_id = $item->id;
-                $order_product->product_id = $cartproduct->product_id;
-                $order_product->quantity = $cartproduct->quantity;
-               // $order_product->total = $cartproduct->quantity * $cartproduct->price;
-                $isSaved = $order_product->save();
+            // $productColorSize = ProductColorSize::where('product_id', $product_id)
+            // ->where('color_id', $color_id)
+            // ->where('size_id', $size_id)
+            // ->first();
+            // if($productColorSize && @$productColorSize->quantity >= $quantity){
+            //     $productColorSize->quantity -= $quantity;
+            //     $productColorSize->save();
+            //     $order_product->order_id = $item->id;
+            //     $order_product->product_id = $cartproduct->product_id;
+            //     $order_product->quantity = $cartproduct->quantity;
+            //    // $order_product->total = $cartproduct->quantity * $cartproduct->price;
+            //     $isSaved = $order_product->save();
 
-            }
-            else {
-                return response()->json(
-                    ['message' => 'Product quantity is not sufficient.',
-                'productcolorSize'=>$productColorSize],
-                    Response::HTTP_BAD_REQUEST,
-                );
-            }
+            // }
+            // else {
+                
+
+            //     return response()->json(
+            //         ['message' => 'Product quantity is not sufficient.',
+            //     'productcolorSize'=>$productColorSize],
+            //         Response::HTTP_BAD_REQUEST,
+            //     );
+            // }
         }
         Cart::destroy($cartproducts);
         return response()->json(
@@ -206,7 +212,7 @@ public function CheckoutStore(Request $request){
          $item->promo_code_name=$request->name;
          $item->address_id=$request->address;
          $item->promo_code_name=$request->name;
-        $item->total=$request->final_total;
+        $item->total=$request->total;
         $item->payment_id=$request->payment_id;
         $item->discount=$request->discount;
         $isSaved =  $item->save();
@@ -225,23 +231,23 @@ public function CheckoutStore(Request $request){
             ->where('color_id', $color_id)
             ->where('size_id', $size_id)
             ->first();
-            if($productColorSize && @$productColorSize->quantity >= $quantity){
-                $productColorSize->quantity -= $quantity;
-                $productColorSize->save();
-                $order_product->order_id = $item->id;
-                $order_product->product_id = $cartproduct->product_id;
-                $order_product->quantity = $cartproduct->quantity;
-               // $order_product->total = $cartproduct->quantity * $cartproduct->price;
-                $isSaved = $order_product->save();
+            // if($productColorSize && @$productColorSize->quantity >= $quantity){
+            //     $productColorSize->quantity -= $quantity;
+            //     $productColorSize->save();
+            //     $order_product->order_id = $item->id;
+            //     $order_product->product_id = $cartproduct->product_id;
+            //     $order_product->quantity = $cartproduct->quantity;
+            //    // $order_product->total = $cartproduct->quantity * $cartproduct->price;
+            //     $isSaved = $order_product->save();
 
-            }
-            else {
-                return response()->json(
-                    ['message' => 'Product quantity is not sufficient.',
-                'productcolorSize'=>$productColorSize],
-                    Response::HTTP_BAD_REQUEST,
-                );
-            }
+            // }
+            // else {
+            //     return response()->json(
+            //         ['message' => 'Product quantity is not sufficient.',
+            //     'productcolorSize'=>$productColorSize],
+            //         Response::HTTP_BAD_REQUEST,
+            //     );
+            // }
         }
         Cart::destroy($cartproducts);
         return response()->json(

@@ -20,7 +20,7 @@
                                     <input type="password" class="form-control" name="password"  placeholder="Enter Here">
                                 </div>
                                 <div class="forgot-pass text-end">
-                                  <a href="{{ route('users.update_password') }}"><span>Forget My Password</span></a>
+                                  <a href="{{ route('forgotPasswordForm') }}"><span>Forget My Password</span></a>
                                 </div>
                                 <div class="form-group">
                                     <button class="btn-site" data-bs-toggle="modal" data-bs-target="#modalSendMs"><span>Login</span></button>

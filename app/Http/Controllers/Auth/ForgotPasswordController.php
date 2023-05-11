@@ -36,7 +36,7 @@ class ForgotPasswordController extends Controller
 
     protected function forgotPasswordForm()
     {
-        return view('website.forgot_password');
+        return view('auth.passwords.email');
     }
 
     function mainResponse($status, $message, $data, $code, $key,$validator)
@@ -108,7 +108,7 @@ class ForgotPasswordController extends Controller
             }
             $token = $this->broker()->createToken($user);
             //$url = url('/password/reset/' . $token);
-            $user->notify(new ResetPassword($token));
+            // $user->notify(new ResetPassword($token));
             $message = (app()->getLocale() == 'ar') ? 'تم إرسال رابط تعيين كلمة المرور للبريد الإلكتروني المدخل' : 'Reset password link have been sent to your email address';
 
             return mainResponse(true, $message, null, 200, 'items',$validator);
@@ -139,7 +139,7 @@ class ForgotPasswordController extends Controller
         }
 
         $token = $this->broker()->createToken($user);
-        $user->notify(new ResetPassword($token));
+        // $user->notify(new ResetPassword($token));
         $message = __('website.ResetPasswordEmailSent');
 
         if ($user) {

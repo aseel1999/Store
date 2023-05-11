@@ -88,7 +88,16 @@
                                         </div>
                                     </div>
                                 </div>
-
+                                <div class="row">
+                                  <div class="form-group row mt-4">
+                                    <label>{{__('cp.has_extra')}} </label>
+                                    
+                                    <div class="col-9">
+                                        <input type="checkbox"  id="has_extra" name="has_extra"/>
+                                        <span>{{__('cp.has_extra')}}</span>
+                                    </div>
+                                  </div> 
+                              </div>
                                 <div class="row">
                                     @foreach($locales as $locale)
                                         <div class="col-md-6">

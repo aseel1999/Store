@@ -1,4 +1,4 @@
-@extends('layout.adminLayout')
+@extends('layout.siteLayout')
 @section('title') {{ucwords(__('cp.contacts'))}}
 @endsection
 @section('css')

@@ -29,11 +29,12 @@
         </div>
         <ul class="main_menu clearfix">
             <li class="lang-site">
-                <a href="{{ route('home')}}" class="page-scroll">
+                <a href="{{App::isLocale('en') ? LaravelLocalization::getLocalizedURL('ar') : LaravelLocalization::getNonLocalizedURL('en/en/home')}}" class="page-scroll">{{App::isLocale('en') ? 'العربية' : 'الانجليزية'}}
                     <i class="fa-solid fa-globe"></i>
-                    العربية
                 </a>
             </li>
+
+               
            @if(!Auth::id()){
             <li>
                 <a class="page-scroll" href="{{ route('showSign')}}">

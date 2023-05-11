@@ -15,14 +15,17 @@
                         </div>
                        
                     </div>
+                    
                     <div class="slider slider-nav clearfix">
+                        
                         <div class="sp-nav">
                             @foreach($products as $product)
                             <img src="{{ $product->image }}" alt=""class="img-responsive">
                             @endforeach
                         </div>
-                        
+                       
                     </div>
+                  
                 </div>
             </div>
             @php
@@ -55,24 +58,11 @@
                                     value="{{ $color->id }}" data-route="{{ route('get.sizes', [$color->id,@$item->id]) }}"selected>
                                     <label for="color-{{ @$color->id}}"><span style="background:{{ @$color->name_color}}"></span></label>
                                 </div>
+                                
                                 @endforeach
                             </div>
                         </div>
-                                {{-- <div class="pdp-ro">
-                                    <strong>Size</strong>
-                                    <div class="size-pro">
-                                      @foreach($item->sizesForColor($color->id) as  $size)
                                
-                                      <div>
-                                        <input data-image="" type="radio"class="size" id="size-{{ @$size->id }}" name="size_id" value="{{ $size->id }}" selected>
-                                           <label for="size-{{ @$size->id }}">
-                                             <span>{{ $size->name_size }}</span>
-                                            </label>
-                                     </div> 
-                                      @endforeach 
-                                    </div>  
-
-                                </div>  --}}
                             
                                
                            
@@ -80,18 +70,15 @@
                             <strong>Size</strong>
                             <div class="size-pro">
                                 <div id="size">
-                                    {{-- <input data-image="" type="radio"class="size" id="size-{{ @$size->id }}" name="size_id" value="{{ $size->id }}" selected>
-                                    <label for="size-{{ @$size->id }}">
-                                      <span>{{ $size->name_size }}</span>
-                                    </label> --}}
+                                    
                                 </div> 
                                
                             </div>
                         </div>   
-                    {{-- </div> --}}
+                  
                     <div class="opt-produ">
                         <div class="add-cart">
-                            <a href="#" onclick="addToCart()" type="submit" class="button button-add-to-cart"><span><i class="icon-cart"></i>Add to cart</span></a>
+                            <a class="button button-add-to-cart"><span><i class="icon-cart"></i>Add to cart</span></a>
                         </div>
                         <div class="quantity">
                             <div class="btn button-count dec jsQuantityDecrease" minimum="1"><i class="fa fa-minus" aria-hidden="true"></i></div>
@@ -112,6 +99,7 @@
     </div>
 </section>
 @endsection
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
 <script>
         
     new WOW().init();
@@ -150,7 +138,6 @@
         nextArrow: '<button class="slide-arrow next-arrow"><i class="fa fa-angle-right"></i></button>'
     });
 </script>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
  <script>
     $(document).ready(function(){
     var count = 1;
@@ -173,66 +160,123 @@ $(".jsQuantityDecrease").click(function() {
 }); 
 </script>
  <script type="text/javascript">
-function addToCart(){
-var product_id=$('#product_id').val();
-var size = $('#size-{{ @$size->id }}').val();
-var color = $('#color-{{ @$color->id }}').val();
-var quantity = $('#countIncrease').val();
+// function addToCart(){
+// var product_id=$('#product_id').val();
+// var size = $('#size-{{ @$size->id }}').val();
+// var color = $('#color-{{ @$color->id }}').val();
+// var quantity = $('#countIncrease').val();
 
-
-$.ajax({
-    headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-           },
-   type: "POST",
-   dataType : 'json',
-   data:{ product_id:product_id,size_id:size,color_id:color,quantity:quantity},
-   url: "/cart/data/store/",
-   success:function(data){
-      alert('success');
+// From where you 
+// $.ajax({
+//     headers: {
+//             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+//            },
+//    type: "POST",
+//    dataType : 'json',
+//    data:{ product_id:product_id,size_id:size,color_id:color,quantity:quantity},
+//    url: "/cart/data/store/",
+//    success:function(data){
+//       alert('success');
       
-       // console.log(data)
+//        // console.log(data)
 
-       // Start Message 
+//        // Start Message 
 
-       const Toast = Swal.mixin({
-             toast: true,
-             position: 'top-end',
-             icon: 'success', 
-             showConfirmButton: false,
-             timer: 3000 
-       })
-       if ($.isEmptyObject(data.error)) {
+//        const Toast = Swal.mixin({
+//              toast: true,
+//              position: 'top-end',
+//              icon: 'success', 
+//              showConfirmButton: false,
+//              timer: 3000 
+//        })
+//        if ($.isEmptyObject(data.error)) {
                
-               Toast.fire({
-               type: 'success',
-               title: data.success, 
-               })
+//                Toast.fire({
+//                type: 'success',
+//                title: data.success, 
+//                })
 
-       }else{
+//        }else{
           
-      Toast.fire({
-               type: 'error',
-               title: data.error, 
-               })
-           }
+//       Toast.fire({
+//                type: 'error',
+//                title: data.error, 
+//                })
+//            }
 
-         // End Message  
-   } 
-}) 
+//          // End Message  
+//    } 
+// }) 
 
-} 
+// } 
 
 </script>
 <script type="text/javascript">
 
     $(document).ready(function() {
+        $(".button-add-to-cart").on("click", function(e) {
+            e.preventDefault();
+            var product_id=$('#product_id').val();
+            const color = $(this).data("color");
+            const size = $(this).data("size");
+            var quantity = $('#countIncrease').val();
+            $.ajax({
+                       headers: {
+                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                           },
+                       type: "POST",
+                       dataType : 'json',
+                       data:{ product_id:product_id,size_id:size,color_id:color,quantity:quantity},
+                      url: "/cart/data/store/",
+                      success:function(data){
+                           alert('success');
+      
+                         
+
+                   const Toast = Swal.mixin({
+                             toast: true,
+                            position: 'top-end',
+                            icon: 'success', 
+                             showConfirmButton: false,
+                             timer: 3000 
+                            })
+                   if ($.isEmptyObject(data.error)) {
+               
+                       Toast.fire({
+                                  type: 'success',
+                                  title: data.success, 
+                                   })
+
+                            }else{
+          
+                          Toast.fire({
+                               type: 'error',
+                               title: data.error, 
+                                 })
+                            }
+
+         // End Message  
+                    } 
+                 }) 
+
+
+            
+        });
+
+        $(document).click('input[name="size_id"]', function(e) {
+            const size_id = $(e.target).val();
+
+            $(".button-add-to-cart").data("size", size_id);
+        });
+        
         $( 'input[name="color_id"]' ).click(function() {
             const color_id = $(this).val();
             const product_id=$('#product_id').val();
             const route = $(this).data("route");
             const token = $('meta[name="csrf-token"]').attr('content');
             let sizeCode='';
+
+            $(".button-add-to-cart").data("color", color_id);
             const formData = new FormData();
             formData.append("_token", token);
             formData.append("color_id", color_id);
@@ -246,48 +290,18 @@ $.ajax({
                 contentType: false,
                 url: route,
                 success:function(response){
-                    if (response.success) {
-                        $.each(response.data.sizes , function(i, size){
-                            console.log(size.name_size);
+                        $.each(response.data , function(i, size){
 			                sizeCode+=`<input data-image="" type="radio"class="size" id="size-${size.id}" name="size_id" value="${size.id}" selected>
                                     <label for="size-${size.id}">
-                                      <span>${size.name_size}</span>
+                                      <span>${size.size.name_size}</span>
                                     </label>`;
 
-             });
+                         });
              $("#size").html(sizeCode);
-             
-                    }
-                    
-             const Toast = Swal.mixin({
-               toast: true,
-               position: 'top-end',
-               showConfirmButton: false,
-               timer: 3000 
-         })
-         if ($.isEmptyObject(response.error)) {
-                 
-                 Toast.fire({
-                 type: 'success',
-                 icon: 'success', 
-                 title: response.success,
-                 })
-
-         }else{
-            
-        Toast.fire({
-                 type: 'error',
-                 icon: 'error', 
-                 title: response.error, 
-                 })
-             }
-             
                    }
                })
             });
         });
-
         
-
 </script>
 

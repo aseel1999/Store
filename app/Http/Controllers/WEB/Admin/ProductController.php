@@ -103,7 +103,8 @@ class ProductController extends Controller
            'brand_id'=>'required',
             'category_id'=>'required',
             'price'=>'required',
-            'colors'=>'required',
+            // 'has_extra'=>'required',
+            // 'colors'=>'required',
         ];
         $locales = Language::all()->pluck('lang');
         foreach ($locales as $locale) {
@@ -198,6 +199,7 @@ class ProductController extends Controller
             'category_id'=>'required',
             'brand_id'=>'required',
             'price'=>'required',
+            // 'has_extra'=>'required',
             //'colors'=>'nullable',
             //'sizes'=>'required',
         ];

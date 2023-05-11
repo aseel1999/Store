@@ -26,14 +26,18 @@ Route::group([
     ]
 ], function () {
    
-    
-    Route::get('forgot/password', 'Auth\ForgotPasswordController@forgotPasswordForm')->name('forgotPasswordForm');
-    Route::post('sendResetLinkEmail', 'Auth\ForgotPasswordController@sendResetLinkEmail')->name('sendResetLinkEmail');
-    Route::post('password/email', 'Auth\ForgotPasswordController@sendResetLinkEmail')->name('password.email');
-    Route::post('password/reset', 'Auth\ResetPasswordController@reset')->name('password.new');
-    Route::get('password/reset/{token}', 'Auth\ResetPasswordController@showResetForm')->name('password.reset');
+    Route::get('/contact-us','WEB\Site\HomeController@contact')->name('contact');
+    Route::post('/contact-us-store','WEB\Site\HomeController@contactUs')->name('contactUs');
+    Route::get('/privacy', 'WEB\Site\HomeController@privacy')->name('privacy');
+    Route::get('/policy', 'WEB\Site\HomeController@policy')->name('policy');
+    Route::get('/terms', 'WEB\Site\HomeController@terms')->name('terms');
+    Route::get('/about', 'WEB\Site\HomeController@about')->name('about');
+    Route::get('/category/products/{id}', 'WEB\Site\HomeController@categoryProducts')->name('category.products');
+    Route::get('/category/all-products/{id}', 'WEB\Site\HomeController@allCategoryProducts')->name('all.products');
     Route::get('/home', 'WEB\Site\HomeController@index')->name('home');
 Route::post('coupon-apply','WEB\Site\OrderController@CouponApply')->name('applycoupon');
+Route::post('increase/promo_codes/{promo_code}', 'WEB\Site\PromoCodesController@updateUses')->name('update.usetimes');
+
 Route::get('/coupon-calculation','WEB\Site\OrderController@CouponCalculation' );
 Route::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')->name('product.details');
    // Route::get('/checkPayment/{order_id}', 'API\v1\CartController@checkPayment')->name('checkPayment');
@@ -56,10 +60,15 @@ Route::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')-
     Route::post('/cart-decrement/{id}' , 'WEB\Site\CartController@CartDecrement');
     Route::get('/myorder' , 'WEB\Site\OrderController@showOrders')->name('myorders');
     Route::get('/order/details/{id}','WEB\Site\OrderController@orderDetails')->name('orderdetails');
+    Route::get('forgot/password', 'Auth\ForgotPasswordController@forgotPasswordForm')->name('forgotPasswordForm');
+    Route::post('sendResetLinkEmail', 'Auth\ForgotPasswordController@sendResetLinkEmail')->name('sendResetLinkEmail');
+    Route::post('password/email', 'Auth\ForgotPasswordController@sendResetLinkEmail')->name('password.email');
+    Route::post('password/reset', 'Auth\ResetPasswordController@reset')->name('password.new');
+    Route::get('password/reset/{token}', 'Auth\ResetPasswordController@showResetForm')->name('password.reset');
+
     Route::group(['middleware' => ['auth']], function () {
        // Route::get('/mycart' , 'WEB\Site\CartController@MyCart')->name('mycart');
-        Route::get('/changeUserPassword', 'WEB\Site\UsersController@edit_password')->name('users.update_password');
-        Route::post('/updateUserPassword', 'WEB\Site\UsersController@changePassword')->name('users.edit_password');
+       
         Route::patch('/users/account/edit/{id}', 'WEB\Site\UsersController@update')->name('users.edit_account');
         Route::get('/users/account/edit/{id}', 'WEB\Site\UsersController@edit')->name('users.edit');
         
@@ -134,7 +143,7 @@ Route::get('/addresses', 'WEB\Site\AddressController@index')->name('addresses');
 
         Route::resource('/cities', 'WEB\Admin\CityController');
         Route::resource('/promo_codes', 'WEB\Admin\PromoCodesController');
-
+       
 
         Route::get('getNewOrdersCount/orders','WEB\Admin\OrderController@getNewOrdersCount');
        // Route::get('invoice/orders/{id}','WEB\Admin\OrderController@invoice')->name('invoice');

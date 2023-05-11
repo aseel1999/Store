@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layout.siteLayout')
 
 @section('content')
 <div class="container">
@@ -6,6 +6,9 @@
         <div class="col-md-8 col-md-offset-2">
             <div class="panel panel-default">
                 <div class="panel-heading">Reset Password</div>
+                 <br>
+                 <br>
+
 
                 <div class="panel-body">
                     @if (session('status'))

@@ -101,6 +101,15 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="row">
+                                    <div class="form-group row mt-4">
+                                        <div class="col-9">
+                                            <input type="checkbox"@if(old( 'has_extra',$product->has_extra ) == '1') checked="checked" @endif class="form-control" id="has_extra" name="has_extra"/>
+                                            <label for="has_extra">{{__('cp.has_extra')}} </label>
+                                            <span>{{__('cp.has_extra')}}</span>
+                                        </div>
+                                    </div> 
+                                </div>
 
                                 <div class="row">
                                     @foreach($locales as $locale)

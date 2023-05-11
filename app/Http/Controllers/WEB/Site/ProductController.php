@@ -30,6 +30,7 @@ class ProductController extends Controller
        
     }
     public function ProductDetails($id){
+       
         $products =Product::get();
         $item = Product::findOrFail($id);
         $uniqueColors = ProductColorSize::where('product_id', $item->id)
@@ -38,20 +39,19 @@ class ProductController extends Controller
                 ->map(function ($colorId) {
                     return Color::find($colorId);
                 });
-        $sizes=$item->sizesForColor(1);
+        
         
       
 
         $colors=Color::get();
         
-        return view('website.product.product_details',compact('products','item','colors','sizes','uniqueColors'));
+        return view('website.product.product_details',compact('products','item','colors','uniqueColors'));
     }
     public function getsizes($color_id,$product_id)
-    {  
-
+    {
         $sizes = ProductColorSize::with('size')->where('color_id', $color_id)->where('product_id',$product_id)
     ->get();
-    
+       
         return response()->json(['message'=> 'ok', 'data'=>$sizes]);
     }
     
@@ -61,7 +61,7 @@ class ProductController extends Controller
         $item = $request->name;
          $products = Product::whereTranslationLike('name',  '%'.$item.'%')->limit(6)->get();
  
-         return view('website.product.search_product',compact('products'));
+         return view('website.product.search_product',compact('products','item'));
  
       }
    /* public function store(Request $request){

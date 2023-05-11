@@ -26,9 +26,10 @@
                                     <figure><img src="{{ @$item->product->image }}" alt="" /></figure>
                                     <div class="txt-pdu">
                                         <h5>{{ @$item->product->name }} ….</h5>
+                                        @if($item->product->has_extra)
                                         <p>Color :{{  @$item->color->name_color}} </p>
                                         <p>Size : {{  @$item->size->name_size}} </p>
-                                        
+                                        @endif
                                     </div>
                                 </div>
                             </td>
@@ -93,7 +94,7 @@
             <div class="item-empty">
                 <p>No items in cart (Add items)</p>
                 <span>We Have Found No Items Added In Your Cart To Checkout</span>
-                <a href="#" onclick="addToCart()"class="btn-site"><span>Add Items</span></a>
+                <a href="{{ route('home') }}" class="btn-site"><span>Add Items</span></a>
             </div>
         </div>
         @endif
@@ -114,10 +115,10 @@
                 dataType: 'json',
                 url: "/cart-remove/"+id,
                 success:function(data){
-                    // // if (response.trim() === 'success') {
+                   
                         $('#cart-' + id).hide();
                         total();
-                    // }
+                
 
             const Toast = Swal.mixin({
                   toast: true,

@@ -8,9 +8,9 @@
                             <img src="{{ @$setting->app_logo }}" alt="Logo" class="img-fluid">
                         </figure>
                         <ul class="social-media">
-                            <li><a href=""><i class="fa-brands fa-facebook-f"></i></a></li>
-                            <li><a href=""><i class="fa-brands fa-twitter"></i></a></li>
-                            <li><a href=""><i class="fa-brands fa-instagram"></i></a></li>
+                            <li><a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a></li>
+                            <li><a href=""target="_blank"><i class="fa-brands fa-twitter"></i></a></li>
+                            <li><a href=""target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
                         </ul>
                     </div>
                 </div>
@@ -18,8 +18,8 @@
                     <div class="menu-ft">
                         <h5>Useful Links</h5>
                         <ul class="li-ft wow fadeInUp">
-                            <li><a href="about.html">About Us</a></li>
-                            <li><a href="contact.html">Contact Us</a></li>
+                            <li><a href="{{ route('about') }}">About Us</a></li>
+                            <li><a href="{{ route('contact') }}">Contact Us</a></li>
                         </ul>
                     </div>
                 </div>
@@ -27,9 +27,9 @@
                     <div class="menu-ft">
                         <h5>Terms</h5>
                         <ul class="li-ft wow fadeInUp">
-                            <li><a href="terms.html">Terms and Conditions</a></li>
-                            <li><a href="privacy.html">Privacy Policy</a></li>
-                            <li><a href="policy.html">Return Policy</a></li>
+                            <li><a href="{{ route('terms') }}">Terms and Conditions</a></li>
+                            <li><a href="{{ route('privacy') }}">Privacy Policy</a></li>
+                            <li><a href="{{route('policy')  }}">Return Policy</a></li>
                         </ul>
                     </div>
                 </div>

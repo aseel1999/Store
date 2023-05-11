@@ -48,24 +48,30 @@
                     <p>Have a Promo Code? Use it here</p>
                     <form class="form-promo" action="#">
                         <div class="form-group">
-                            <input type="text" class="form-control" id="name"  placeholder="Enter Here">
-                            <button class="btn-site" onclick="applyCoupon()"><span>Apply</span></button>
+                            <input type="text" class="form-control" id="name" placeholder="Enter Here">
+                            {{-- <button class="btn-site" onclick="applyCoupon()"><span>Apply</span></button> --}}
+                            <button class="btn-site"  id="copoun_ids"><span>Apply</span></button>
                         </div>
                     </form>
-                    
                 </div>
                 
                 <div class="payment-method wow fadeInUp">
                     <h5>Payment Method</h5>
                     <ul class="form-check">
-                        <li>
+                        {{-- <li>
                             <input class="form-check-input"  id="payment_method1"type="radio" name="payment_id" value="{{$order->payment_id }}"  checked="">
                             <label class="form-check-label" for="payment_method1">{{ ('cp.online') }}</label>
                         </li> 
                         <li>
                             <input class="form-check-input"  id="payment_method2"type="radio" name="payment_id" value="{{$order->payment_id }}"  checked="">
                             <label class="form-check-label" for="payment_method2">{{ ('cp.cache on pick') }}</label>
-                        </li> 
+                        </li>  --}}
+                        @foreach ($payments as $payment)
+                        <li>
+                            <input class="form-check-input"  id="payment_method1" data-id="{{ $payment->id }}" type="radio" name="payment_id" value="{{ @$payment->id }}" checked="">
+                            <label class="form-check-label" for="payment_method1">{{ $payment->name_payment }}</label>
+                        </li>
+                        @endforeach
                     </ul>
                    
                 </div>
@@ -77,21 +83,21 @@
                     <div class="d-flex justify-content-between d-total">
                         <p>Discount</p>
                         @if (session()->has('amount'))
-                        <p id="discount">KWD</p>
+                        <p name="discount"id="discount"data-value="0">KWD</p>
                         @else
-                        <p id="discount">0KWD</p>
+                        <p name="discount" id="discount"data-value="0">0KWD</p>
                         @endif
                     </div>
                     <div class="d-flex justify-content-between d-total">
                         <p>Delivery Charges</p>
-                        <p id="Delivery"> <span id="price">0</span> KWD</p
+                        <p id="Delivery"> <span id="price">0</span> KWD</p>
                     </div>
                     <div class="d-flex justify-content-between d-total total-crt">
                         <strong>Total:</strong>
                         @if (session()->has('amount'))
-                        <strong id="final_total">KWD</strong>
+                        <strong id="final_total" name="final_total">KWD</strong>
                         @else
-                        <strong id="final_total" data-total="{{ $total }}">{{ $total }}KWD</strong>
+                        <strong id="final_total" name="final_total" data-total="{{ $total }}">{{ $total }}KWD</strong>
                         @endif
                     </div>
                     <div class="proceed-checkout">
@@ -104,83 +110,89 @@
         </div>
     </div>
 </section>
-
-<script>
-    function applyCoupon(){
-       var name = $('#name').val();
-            $.ajax({
-                headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-           },
-                   type: "POST",
-                   dataType: 'json',
-                   data: {name:name},
-                   url: "/coupon-apply",
-                   success:function(data){
-                        var delivery=parseFloat($('#Delivery').html());
-                        var type=data.promo_code.discount_type;
-                        const deliveryPrice = $("#Delivery").find("#price").text();
+@endsection
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+ <script>
+    // function applyCoupon(){
+    //    var name = $('#name').val();
+    //         $.ajax({
+    //             headers: {
+    //         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+    //        },
+    //                type: "POST",
+    //                dataType: 'json',
+    //                data: {name:name},
+    //                url: "/coupon-apply",
+    //                success:function(data){
+    //                     var delivery=parseFloat($('#Delivery').html());
+    //                     var type=data.promo_code.discount_type;
+    //                     const deliveryPrice = $("#Delivery").find("#price").text();
                     
-                        totalPrice="{{ $total }}";
-                        $('#total').text(totalPrice);
-                        var discount = parseFloat(data.promo_code.amount);
-                        totalPrice = parseFloat(totalPrice) + parseFloat(deliveryPrice);
-                        if(type === 1){
-                            $('#discount').text(discount +' KWD');
-                            $('#final_total').text( totalPrice - discount +'KWD');
-                        } else {
-                            $('#discount').text(discount +' KWD');
-                            $('#final_total').text( totalPrice - ( totalPrice * (discount / 100) ) +'KWD');
+    //                     totalPrice="{{ $total }}";
+    //                     $('#total').text(totalPrice);
+    //                     var discount = parseFloat(data.promo_code.amount);
+    //                     totalPrice = parseFloat(totalPrice) + parseFloat(deliveryPrice);
+    //                     if(type === 1){
+    //                         $('#discount').text(discount +' KWD');
+    //                         $('#final_total').text( totalPrice - discount +'KWD');
+    //                     } else {
+    //                         $('#discount').text(discount +' KWD');
+    //                         $('#final_total').text( totalPrice - ( totalPrice * (discount / 100) ) +'KWD');
                                 
-                        }
+    //                     }
 
-                        const Toast = Swal.mixin({
-                            toast: true,
-                            position: 'top-end',
-                            showConfirmButton: false,
-                            timer: 3000 
-                        })
-                        if ($.isEmptyObject(data.error)) {
+    //                     const Toast = Swal.mixin({
+    //                         toast: true,
+    //                         position: 'top-end',
+    //                         showConfirmButton: false,
+    //                         timer: 3000 
+    //                     })
+    //                     if ($.isEmptyObject(data.error)) {
                                 
-                                Toast.fire({
-                                type: 'success',
-                                icon: 'success', 
-                                title: data.success, 
-                                })
+    //                             Toast.fire({
+    //                             type: 'success',
+    //                             icon: 'success', 
+    //                             title: data.success, 
+    //                             })
 
-                        }else{
+    //                     }else{
                             
-                            Toast.fire({
-                                    type: 'error',
-                                    icon: 'error', 
-                                    title: data.error, 
-                                    })
+    //                         Toast.fire({
+    //                                 type: 'error',
+    //                                 icon: 'error', 
+    //                                 title: data.error, 
+    //                                 })
                                 
-                        }
+    //                     }
             
-                    }    
-               })
-           }
+    //                 }    
+    //            })
+       //    }
            </script>
 
-<script>
+<script> 
    function PlaceOrder(){
    
-   var discount=$('#discount').val();
-    var final_total=$('#final_total').val();
+   var discount=$('#discount').data("value");;
+    var final_total=$('#final_total').data("total");
     var address= $('input[name="address"]:checked').val();
-    var payment=$('input[name="payment_id"]:checked').val();
+    var payment = $("#payment_method1").val();
     var name=$('#name').text();
+    const coupon_id = $(".proceed-checkout a").data("coupon-id");
+    
     $.ajax({
                 headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
            },
                    type: "POST",
                    dataType: 'json',
-                   data: {total:final_total,discount:discount,addresss_id:address,payment_id:payment,promo_code_name:name},
+                   data: {total:final_total,discount:discount,address_id:address,payment_id:payment,promo_code_name:name},
                    url: "/checkout/store",
                    success:function(data){
-                    console.log(data);
+                    console.log("couponId:", coupon_id);
+                    if (coupon_id) {
+                        changeUsedTimeCoupon(coupon_id);
+                    }
                        
              const Toast = Swal.mixin({
                toast: true,
@@ -218,7 +230,7 @@
             const address = $(this).val();
             const route = $(this).data("route");
             const token = $('meta[name="csrf-token"]').attr('content');
-
+            
             const formData = new FormData();
             formData.append("_token", token);
             formData.append("address", address);
@@ -277,8 +289,116 @@
         }
 
 </script>
+<script>
+    function changeUsedTimeCoupon(id) {
+        const token = $('meta[name="csrf-token"]').attr('content');
+        const formData = new FormData();
+         formData.append("_token", token);
+    
+    $.ajax({
+                type: "POST",
+                dataType: 'json',
+                data: formData,
+                processData: false,
+                contentType: false,
+                url: '/increase/promo_codes/'+id,
+                success:function(response){
+                    if (response.success) {
+                        
+                    }
+                    
+             const Toast = Swal.mixin({
+               toast: true,
+               position: 'top-end',
+               showConfirmButton: false,
+               timer: 3000 
+         })
+         if ($.isEmptyObject(data.error)) {
+                 
+                 Toast.fire({
+                 type: 'success',
+                 icon: 'success', 
+                 title: data.success, 
+                 })
+
+         }else{
+            
+        Toast.fire({
+                 type: 'error',
+                 icon: 'error', 
+                 title: data.error, 
+                 })
+             }
+             
+                   }
+               })
+            }
+
+ 
+</script>
+<script>
+    $(document).on("click","copoun_ids" ,function(){
+    // $(document).ready(function() {
+        
+            var name = $('#name').val();
+            $.ajax({
+                headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+           },
+                   type: "POST",
+                   dataType: 'json',
+                   data: {name:name},
+                   url: "/coupon-apply",
+                   success:function(data){
+                        var delivery=parseFloat($('#Delivery').html());
+                        var type=data.promo_code.discount_type;
+                        const deliveryPrice = $("#Delivery").find("#price").text();
+                    
+                        totalPrice="{{ $total }}";
+                        $('#total').text(totalPrice);
+                        var discount = parseFloat(data.promo_code.amount);
+                        totalPrice = parseFloat(totalPrice) + parseFloat(deliveryPrice);
+                        if(type === 1){
+                            $('#discount').text(discount +' KWD');
+                            $('#final_total').text( totalPrice - discount +'KWD');
+                        } else {
+                            $('#discount').text(discount +' KWD');
+                            $('#final_total').text( totalPrice - ( totalPrice * (discount / 100) ) +'KWD');
+                                
+                        }
+
+                        const Toast = Swal.mixin({
+                            toast: true,
+                            position: 'top-end',
+                            showConfirmButton: false,
+                            timer: 3000 
+                        })
+                        if ($.isEmptyObject(data.error)) {
+                                
+                                Toast.fire({
+                                type: 'success',
+                                icon: 'success', 
+                                title: data.success, 
+                                })
+
+                        }else{
+                            
+                            Toast.fire({
+                                    type: 'error',
+                                    icon: 'error', 
+                                    title: data.error, 
+                                    })
+                                
+                        }
+            
+                    }    
+               })
+        //} 
+    });
+// });
+        </script>
+        
 
 
 
 
-@endsection

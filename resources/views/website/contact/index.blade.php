@@ -1,4 +1,4 @@
-@extends('layout.contactLayout')
+@extends('layout.siteLayout')
 @section('content')
         <main class="pt-40">
             <div class="container">
@@ -35,26 +35,11 @@
                                         <button class="btn-site"><span>Submit</span></button>
                                     </div>
                                 </form>
-                                <div class="list-contact">
-                                    <div class="item-contact">
-                                        <figure><i class="fa-solid fa-phone"></i></figure>
-                                        <p>@lang('website.Phone')</p>
-                                        <strong>{{ $setting->mobile }}</strong>
-                                    </div>
-                                    <div class="item-contact">
-                                        <figure><i class="fa-solid fa-envelope"></i></figure>
-                                        <p>@lang('website.Email Address*')</p>
-                                        <strong>{{ $setting->info_email }}</strong>
-                                    </div>
-                                </div>
+                                
                             </div>
                         </div>
                     </div>
-                    <aside class="col-lg-4">
-                        <div class="cont-ad">
-                            <a href=""><img src={{$setting->ad  }} alt="" /></a>
-                        </div>
-                    </aside>
+                   
                 </div>
             </div>
         </main>

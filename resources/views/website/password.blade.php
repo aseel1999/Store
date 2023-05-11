@@ -8,15 +8,18 @@
                         <div class="aside-account wow fadeInUp">
                             <div class="txt-aside-account">
                                 <h5>@lang('website.FullName')</h5>
+                                {{-- @if
                                 <p>{{ Auth::user() ->user_name}}</p>
-                                <p>{{ Auth::user()->email}}</p>
+                                <p>{{ Auth::user()->email}}</p> --}}
                             </div>
                             <ul class="menu-profile">
                                 <li><a href="my-order.html">My Orders</a></li>
+                                @if(Auth::id())
                                 <li><a href="{{(url(app()->getLocale().'/addresses'))}} ">Address</a></li>
                                 <li><a href="{{ route('users.edit',Auth::id()) }}">Edit Account</a></li>
                                 <li class="active"><a href="{{ route('users.update_password') }}">Change Password</a></li>
                                 <li><a href="index.html">Logout</a></li>
+                                @endif
                             </ul>
                         </div>
                     </aside>
@@ -26,6 +29,18 @@
                         </div>
                         <form class="form-edit form-st wow fadeInUp"action="{{url(app()->getLocale().'/updateUserPassword')}}"method="post" role="form" id="submitForm" >
                             @csrf
+                            <input type="hidden" name="token" value="{{ $token }}">
+  
+                          <div class="form-group row">
+                              <label for="email_address" class="col-md-4 col-form-label text-md-right">E-Mail Address</label>
+                              <div class="col-md-6">
+                                  <input type="text" id="email_address" class="form-control" name="email" required autofocus>
+                                  @if ($errors->has('email'))
+                                      <span class="text-danger">{{ $errors->first('email') }}</span>
+                                  @endif
+                              </div>
+                          </div>
+                          
                             <div class="form-group">
                                 <label>Old Password*</label>
                                 <input type="password" name="password"
