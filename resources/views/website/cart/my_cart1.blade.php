@@ -3,7 +3,7 @@
 <section class="cart_page stage_padding">
     <div class="container">
         <div class="sec_head wow fadeInUp">
-            <h2>Cart</h2>
+            <h2>@lang('website.Cart')</h2>
         </div>
         @if($numOfProductsCart!==0)
         <div class="content-cart wow fadeInUp">
@@ -11,10 +11,10 @@
                 <table class="table">
                     <thead>
                         <tr>
-                            <th>Product</th>
-                            <th>Price</th>
-                            <th class="text-center">Quantity</th>
-                            <th class="text-center">Total</th>
+                            <th>@lang('website.Product')</th>
+                            <th>@lang('website.Price')</th>
+                            <th class="text-center">@lang('website.Quantity')</th>
+                            <th class="text-center">@lang('website.Total')</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -27,16 +27,16 @@
                                     <div class="txt-pdu">
                                         <h5>{{ @$item->product->name }} ….</h5>
                                         @if($item->product->has_extra)
-                                        <p>Color :{{  @$item->color->name_color}} </p>
-                                        <p>Size : {{  @$item->size->name_size}} </p>
+                                        <p>@lang('website.Color') :{{  @$item->color->name_color}} </p>
+                                        <p>@lang('website.Size') : {{  @$item->size->name_size}} </p>
                                         @endif
                                     </div>
                                 </div>
                             </td>
                             <td><strong class="price-product" id="product_price-{{ $item->id }}">@if ($item->product->has_offer)
-                                {{$item->product->offer_price}} 
+                                {{$item->product->offer_price}}@lang('website.KWD')
                                 @else
-                                {{$item->product->price}} 
+                                {{$item->product->price}}@lang('website.KWD')
                             @endif</strong></td>
                            
                             <td>
@@ -56,9 +56,9 @@
                                     
                                     <p>
                                         @if ($item->product->has_offer)
-                                {{$item->product->offer_price*$item->quantity}} 
+                                {{$item->product->offer_price*$item->quantity}}@lang('website.KWD')
                                 @else
-                                {{$item->product->price*$item->quantity}} 
+                                {{$item->product->price*$item->quantity}}@lang('website.KWD')
                                 @endif
                               
                                     </p>
@@ -79,8 +79,8 @@
             </div>
             <div class="tot-cart">
                 <div class="d-flex justify-content-between d-total">
-                    <strong>Sub Total :</strong>
-                    <strong id="sum-total">{{ $total }}KWD</strong>
+                    <strong>@lang('website.Sub Total') :</strong>
+                    <strong id="sum-total">{{ $total }}@lang('website.KWD')</strong>
                     
                     
                 </div>
@@ -92,9 +92,9 @@
         @else
         <div class="wow fadeInUp">
             <div class="item-empty">
-                <p>No items in cart (Add items)</p>
-                <span>We Have Found No Items Added In Your Cart To Checkout</span>
-                <a href="{{ route('home') }}" class="btn-site"><span>Add Items</span></a>
+                <p>@lang('website.No items in cart (Add items)')</p>
+                <span>@lang('website.We Have Found No Items Added In Your Cart To Checkout')</span>
+                <a href="{{ route('home') }}" class="btn-site"><span>@lang('website.Add Items')</span></a>
             </div>
         </div>
         @endif

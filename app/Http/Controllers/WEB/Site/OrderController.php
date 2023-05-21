@@ -24,8 +24,6 @@ use Image;
 use App\Models\Language;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-
-
 class OrderController extends Controller
 {
     public function __construct()
@@ -52,8 +50,9 @@ class OrderController extends Controller
 public function orderDetails(Request $request,$id){
     $order=Order::where('id',$id)->where('fcm_token',  $request->session()->get('sessionUser'))->first();
     $orderdetails=OrderProduct::with(['order' ,'product'])->where('order_id',$id)->orderBy('id','DESC')->get();
+   
     $address=Address::where('id',$order->address_id)->first();
-    $products_total=Cart::where('fcm_token',  $request->session()->get('sessionUser'))->sum(DB::raw('quantity * price'));
+    $products_total=OrderProduct::where('order_id',$id)->sum(DB::raw('quantity * price'));
     return view('website.order.order_details',[
         'orderdetails'=>$orderdetails,
         'order'=>$order,
@@ -168,10 +167,16 @@ public function CheckoutStore(Request $request){
         $cartproducts=Cart::where('fcm_token' ,'=' ,$request->session()->get('sessionUser'))->get();
         foreach($cartproducts as $cartproduct){
             $order_product = new OrderProduct();
-            $product_id = $cartproduct->product_id;
-            $color_id = $cartproduct->color_id;
-            $size_id = $cartproduct->size_id;
-            $quantity = $cartproduct->quantity;
+            // $product_id = $cartproduct->product_id;
+            // $color_id = $cartproduct->color_id;
+            // $size_id = $cartproduct->size_id;
+            // $quantity = $cartproduct->quantity;
+            $order_product->order_id = $item->id;
+            $order_product->product_id= $cartproduct->product->id;
+            $order_product->quantity = $cartproduct->quantity;
+            $order_product->price=$cartproduct->product->price;
+            $order_product->save();
+           
             // $productColorSize = ProductColorSize::where('product_id', $product_id)
             // ->where('color_id', $color_id)
             // ->where('size_id', $size_id)
@@ -182,7 +187,8 @@ public function CheckoutStore(Request $request){
             //     $order_product->order_id = $item->id;
             //     $order_product->product_id = $cartproduct->product_id;
             //     $order_product->quantity = $cartproduct->quantity;
-            //    // $order_product->total = $cartproduct->quantity * $cartproduct->price;
+            //          $order_product->price=$cartproduct->product->price;
+
             //     $isSaved = $order_product->save();
 
             // }
@@ -204,13 +210,14 @@ public function CheckoutStore(Request $request){
     }
    
     else{
+        
 
        $item= new Order();
         $item->user_id=$user->id;
         $item->fcm_token= $request->session()->get('sessionUser');
         $item->order_date = Carbon::now()->format('Y-m-d');
          $item->promo_code_name=$request->name;
-         $item->address_id=$request->address;
+         $item->address_id=$request->address_id;
          $item->promo_code_name=$request->name;
         $item->total=$request->total;
         $item->payment_id=$request->payment_id;
@@ -222,15 +229,17 @@ public function CheckoutStore(Request $request){
         }
         $cartproducts=Cart::where('fcm_token' ,'=' ,$request->session()->get('sessionUser'))->get();
         foreach($cartproducts as $cartproduct){
+
             $order_product = new OrderProduct();
-            $product_id = $cartproduct->product_id;
-            $color_id = $cartproduct->color_id;
-            $size_id = $cartproduct->size_id;
-            $quantity = $cartproduct->quantity;
-            $productColorSize = ProductColorSize::where('product_id', $product_id)
-            ->where('color_id', $color_id)
-            ->where('size_id', $size_id)
-            ->first();
+            $order_product->order_id = $item->id;
+            $order_product->product_id= $cartproduct->product->id;
+            $order_product->quantity = $cartproduct->quantity;
+            $order_product->price=$cartproduct->product->price;
+            $order_product->save();
+            // $productColorSize = ProductColorSize::where('product_id', $product_id)
+            // ->where('color_id', $color_id)
+            // ->where('size_id', $size_id)
+            // ->first();
             // if($productColorSize && @$productColorSize->quantity >= $quantity){
             //     $productColorSize->quantity -= $quantity;
             //     $productColorSize->save();

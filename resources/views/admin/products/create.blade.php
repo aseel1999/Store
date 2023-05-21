@@ -268,4 +268,5 @@
             readURLMultiple(this, $('.imageupload'));
         });
     </script>
+    
     @endsection

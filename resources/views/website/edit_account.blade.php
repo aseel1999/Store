@@ -6,36 +6,36 @@
             <aside class="col-lg-4">
                 <div class="aside-account wow fadeInUp">
                     <div class="txt-aside-account">
-                        <h5>Full Name</h5>
+                        <h5>{{__('website.Full Name')}}</h5>
+                        <p>{{ $user->user_name }}</p>
                         <p>{{ $user->email }}</p>
-                        <p>{{ $user->mobile }}</p>
                     </div>
                     <ul class="menu-profile">
-                        <li><a href="my-order.html">My Orders</a></li>
-                        <li><a href="my-address.html">Address</a></li>
-                        <li class="active"><a href="edit-account.html">Edit Account</a></li>
-                        <li><a href="change-password.html">Change Password</a></li>
-                        <li><a href="index.html">Logout</a></li>
+                        <li><a href="{{ route('myorders') }}">{{__('website.My Orders')}}</a></li>
+                        <li><a href="{{(url(app()->getLocale().'/addresses'))}} ">{{__('website.Addresses')}}</a></li>
+                        <li class="active"><a href="{{ route('users.edit',Auth::id()) }}">{{__('website.Edit Account')}}</a></li>
+                        <li><a href="{{ route('users.changeMyPassword') }}">{{__('website.Change Password')}}</a></li>
+                        <li><a href="{{ route('user.logout')  }}">{{__('website.Logout')}}</a></li>
                     </ul>
                 </div>
             </aside>
         <div class="col-lg-8">
           <div class="head-acco wow fadeInUp">
-             <h4>Edit Account</h4>
+             <h4>{{__('website.Edit Account')}}</h4>
            </div>
               <form id="submitForm" class="form-edit form-st wow fadeInUp"method="post" role="form" enctype="multipart/form-data">
         {{ csrf_field() }}
         {{ method_field('PATCH')}}
         <div class="form-group">
-            <label>Full Name*</label>
+            <label>{{__('website.Full Name')}}*</label>
             <input type="text" class="form-control" name="user_name" value="{{old('user_name',$user->user_name) }}"required/>
         </div>
         <div class="form-group">
-            <label>Email Address*</label>
+            <label>{{__('website.Email')}}*</label>
             <input type="email" class="form-control" name="email"value="{{old('email',$user->email) }}"required/>
         </div>
         <div class="form-group">
-            <label>Mobail Number*</label>
+            <label>{{__('website.Mobail Number')}}*</label>
             <div class="d-flex ds-mobail">
                 <input
                 onkeyup="if (/\D/g.test(this.value)) this.value = this.value.replace(/\D/g,'')"
@@ -45,7 +45,7 @@
             </div>
         </div>
         <div class="form-group">
-            <button id="submitButton" class="btn-site" ><span>Update</span></button>
+            <button id="submitButton" class="btn-site" ><span>{{__('website.Update')}}</span></button>
         </div>
       </form>
     </div>

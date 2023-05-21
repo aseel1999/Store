@@ -11,8 +11,8 @@
 
         <section class="section_home">
             <div class="owl-carousel" id="slide-home">
-                <div class="item" style="background: url({{ @$setting->slider1 }})"></div>
-                <div class="item" style="background: url({{ @$setting->slider2 }})"></div>
+                <div class="item" style="background: url({{ @$setting->slider_1 }})"></div>
+               
             </div>
         </section>
         
@@ -24,7 +24,7 @@
                     @foreach($categories as $category)
                     <div class="item">
                         <div class="item_categoris">
-                            <a href="#" data-id="{{ $category->id }}"id="category-{{ $category->id }}">
+                            <a href="#" data-category-id="{{ $category->id }}" id="category-{{ $category->id }}">
                                 <figure><img src="{{ $category->image }}" alt=""></figure>
                                 <p>{{ $category->name }}</p>
                             </a>
@@ -40,31 +40,14 @@
         <section class="section_products">
             <div class="container">
                 <div class="sec_head wow fadeInUp">
-                    <h2>Latest Products</h2>
-                    <p>Lorem Ipsum Is Simply Dummy Text Of The Printing.</p>
+                    <h2>{{__('website.Latest Products')}}</h2>
+                    <p>{{ @$setting->description_product }}.</p>
                 </div>
-                <div class="row">
-                    {{-- @foreach($products as $product)
-                    <div class="col-lg-4 col-6">
-                        <div class="item-prod wow fadeInUp">
-                            <figure><img src="{{ $product->image }}" alt="Image Product"></figure>
-                            <div class="txt-prod">
-                                
-                                <h5 >{{ $product->name }}</h5>
-                                <p>{{ @$product->brand->brand_name}}</p>
-                                <ul>@if($product->has_offer)
-                                    <li><strong>{{$product->offer_price}}KWD </strong></li>
-                                    <li><del>{{ $product->price }}KWD</del></li>
-                                    @endif
-                                </ul>
-                                <a  type="submit" class="btn-site"onclick="AddCart({{ $product->id}},1 )" id={{ $product->id}} data-quantity='1' ><span>Add to Cart</span></a>
-                            </div>
-                        </div>
-                    </div>
-                    @endforeach --}}
+                <div class="row-products">
+                    
                 </div>
                 <div class="view-all">
-                    <a href="{{ route('all.products',$category->id) }}"><i class="fa-solid fa-spinner"></i></a>
+                    <a href=""><i class="fa-solid fa-spinner"></i></a>
                 </div>
             </div>
         </section>
@@ -140,13 +123,10 @@
              
            //function products(){
             var token = $('meta[name="csrf-token"]').attr('content');
-            // var id=$(".item_categoris a").data("id");
-            var id=1;
+            var id = $(this).find('a').data('category-id');
             
-            
-            alert(id);
             let product_html='';
-           
+
               $.ajax({
                 type: "GET",
                  dataType : 'json',
@@ -156,6 +136,7 @@
                     },
                   url: "/category/products/"+id,
                   success:function(response){
+                        $('.row-products').empty();
                         $.each(response.products , function(i, product){
 
                             product_html+=`<div class="col-lg-4 col-6">
@@ -163,7 +144,11 @@
                                        <figure><img src="${product.image}" alt="Image Product"></figure>
                                             <div class="txt-prod">
                                              <h5 >${product.name}</h5>
-                                              <p>${product.brand.brand_name}</p>
+                                              ${product.brand
+        ? `<p>${product.brand.brand_name}</p>`
+        : ''
+    }
+
                                                <ul>${product.has_offer
                                                   ? `<li><strong>${product.offer_price}KWD </strong></li>
                                                   <li><del>${product.price}KWD </del></li>`
@@ -177,7 +162,8 @@
                   
 
                          });
-                         $(".row").html(product_html);
+                         $(".row-products").html(product_html);
+                         $(".view-all a").attr("href", "/category/all-products/" + id)
                
            } 
         }) 

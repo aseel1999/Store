@@ -1,99 +1,77 @@
 @extends('layout.siteLayout')
 @section('content')
-<section class="product_details_page stage_padding">
+<section class="product-details-page stage-padding">
     <div class="container">
         <div class="row">
             <div class="col-lg-6">
                 <div class="block-product-slide">
                     <div class="slider slider-for clearfix">
                         <div class="pro-slide-item">
-                            <div class="pro--Thumb slider-for__item ex1" data-src="">
-                                <input type="hidden" id="product_id"value="{{ $item->id }}" name="product_id">
+                            <div class="pro-thumb slider-for__item ex1" data-src="">
+                                <input type="hidden" id="product_id" value="{{ $item->id }}" name="product_id">
                                 <img src="{{ $item->image }}" alt="" />
                             </div>
-                           
                         </div>
-                       
                     </div>
                     
                     <div class="slider slider-nav clearfix">
-                        
                         <div class="sp-nav">
                             @foreach($products as $product)
-                            <img src="{{ $product->image }}" alt=""class="img-responsive">
+                            <img src="{{ $product->image }}" alt="" class="img-fluid">
                             @endforeach
                         </div>
-                       
                     </div>
-                  
                 </div>
             </div>
-            @php
-            
-        
-            @endphp
             <div class="col-lg-6">
                 <div class="data-product">
-                     <div class="name-product">
-                        <h5 >{{ $item->name }} <br /> circle ….</h5>
+                    <div class="name-product">
+                        <h5>{{ $item->name }} <br />  ….</h5>
                         <p>{{ @$item->brand->brand_name }}</p>
                         <ul>
-                    <div class="pdp--list">
-                        <ul>
-                            @if($item->has_offer)
-                        <li><p>{{@$item->offer_price }}KWD</p> </li>
-                        </ul>
-                        @else
-                        <li>{{ @$item->price }}KWD</li>
-                        @endif
-                    </div> 
-                        <div class="pdp-ro">
-                            <strong>Color </strong>
-                            <div class="color-choose">
-                              {{-- {{  $item->colors}}  --}}
-                                @foreach($uniqueColors as  $color)
-                                <div>
-
-                                    <input data-image="" type="radio" class="color"id="color-{{ @$color->id}}" name="color_id" 
-                                    value="{{ $color->id }}" data-route="{{ route('get.sizes', [$color->id,@$item->id]) }}"selected>
-                                    <label for="color-{{ @$color->id}}"><span style="background:{{ @$color->name_color}}"></span></label>
+                            <div class="pdp-list">
+                                <ul>
+                                    @if($item->has_offer)
+                                    <li><p>{{ @$item->offer_price }}{{__('website.KWD')}}</p></li>
+                                    @else
+                                    <li>{{ @$item->price }}{{__('website.KWD')}}</li>
+                                    @endif
+                                </ul>
+                            </div>
+                            <div class="pdp-ro">
+                                <strong>Color </strong>
+                                <div class="color-choose">
+                                    @foreach($uniqueColors as $color)
+                                    <div>
+                                        <input data-image="" type="radio" class="color" id="color-{{ @$color->id }}" name="color_id" value="{{ $color->id }}" data-route="{{ route('get.sizes', [$color->id,@$item->id]) }}" selected>
+                                        <label for="color-{{ @$color->id }}"><span style="background:{{ @$color->name_color }}"></span></label>
+                                    </div>
+                                    @endforeach
                                 </div>
-                                
-                                @endforeach
                             </div>
-                        </div>
-                               
-                            
-                               
-                           
-                          <div class="pdp-ro">
-                            <strong>Size</strong>
-                            <div class="size-pro">
-                                <div id="size">
-                                    
-                                </div> 
-                               
+                            <div class="pdp-ro">
+                                <strong>{{__('website.Size')}}</strong>
+                                <div class="size-pro">
+                                    <div id="size"></div>
+                                </div>
                             </div>
-                        </div>   
-                  
-                    <div class="opt-produ">
-                        <div class="add-cart">
-                            <a class="button button-add-to-cart"><span><i class="icon-cart"></i>Add to cart</span></a>
-                        </div>
-                        <div class="quantity">
-                            <div class="btn button-count dec jsQuantityDecrease" minimum="1"><i class="fa fa-minus" aria-hidden="true"></i></div>
-                            <input type="number" name="quantity" class="count-quat" id="countIncrease" value="1">
-                            <div class="btn button-count inc jsQuantityIncrease"><i class="fa fa-plus" aria-hidden="true"></i></div>
-                        </div>
+                            <div class="opt-produ">
+                                <div class="add-cart">
+                                    <a class="button button-add-to-cart"><span><i class="icon-cart"></i>{{__('website.Add To Cart')}}</span></a>
+                                </div>
+                                <div class="quantity">
+                                    <div class="btn button-count dec jsQuantityDecrease" minimum="1"><i class="fa fa-minus" aria-hidden="true"></i></div>
+                                    <input type="number" name="quantity" class="count-quat" id="countIncrease" value="1">
+                                    <div class="btn button-count inc jsQuantityIncrease"><i class="fa fa-plus" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="product-description">
+                                <h5>{{__('website.Product Description')}}</h5>
+                                <p>{!! $item->description !!}</p>
+                            </div>
+                        </ul>
                     </div>
-                    <div class="product-description">
-                        <h5>Product Description</h5>
-                        <p>{!! $item->description !!}</p>
-                    </div>
-                 
-
                 </div>
-            
             </div>
         </div>
     </div>
@@ -291,8 +269,8 @@ $(".jsQuantityDecrease").click(function() {
                 url: route,
                 success:function(response){
                         $.each(response.data , function(i, size){
-			                sizeCode+=`<input data-image="" type="radio"class="size" id="size-${size.id}" name="size_id" value="${size.id}" selected>
-                                    <label for="size-${size.id}">
+			                sizeCode+=`<input data-image="" type="radio"class="size" id="size-${size.size_id}" name="size_id" value="${size.size_id}" selected>
+                                    <label for="size-${size.size_id}">
                                       <span>${size.size.name_size}</span>
                                     </label>`;
 

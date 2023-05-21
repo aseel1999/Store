@@ -32,7 +32,7 @@
                                         <textarea class="form-control" name="message" placeholder="@lang('website.Message')"></textarea>
                                     </div>
                                     <div class="form-group">
-                                        <button class="btn-site"><span>Submit</span></button>
+                                        <button class="btn-site"><span>{{__('website.Submit')}}</span></button>
                                     </div>
                                 </form>
                                 

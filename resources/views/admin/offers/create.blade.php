@@ -20,7 +20,7 @@
                 <!--begin::Info-->
                 <div class="d-flex align-items-center flex-wrap mr-1">
                     <div class="d-flex align-items-baseline mr-5">
-                        <h3>{{__('cp.add_meal')}}</h3>
+                        <h3>{{__('cp.add_offer')}}</h3>
                     </div>
                 </div>
                 <!--end::Info-->
@@ -53,7 +53,7 @@
 
                                 <div class="row">
                                  
-                                        <label class="form-group">Product:</label>
+                                        <label class="form-group">{{__('cp.product')}}</label>
                                         <div class="col-lg-4 col-md-9 col-sm-12">
                                             <div class="dropdown bootstrap-select form-control dropup" >
                                                 <select class="form-control selectpicker" data-size="7" name="product_id" id="product_id" required 
@@ -64,7 +64,7 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-                                            <span class="form-text text-muted">Please select product</span>
+                                            <span class="form-text text-muted">{{__('cp.Please select product')}}</span>
                                         </div>
                           {{--           </div> --}}
                                 </div>

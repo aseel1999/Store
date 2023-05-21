@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Notifications\ResetPassword;
 use Illuminate\Support\Facades\Validator;
 use App\Models\User;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
 use Illuminate\Http\Request;
 use Psy\Util\Json;
@@ -140,10 +141,14 @@ class ForgotPasswordController extends Controller
 
         $token = $this->broker()->createToken($user);
         // $user->notify(new ResetPassword($token));
-        $message = __('website.ResetPasswordEmailSent');
+         Mail::send('emails.forgot-password', ['token' => $token], function($message) use($request){
+             $message->to($request->email);
+           $message->subject('Reset Password');
+        });
+        // $message = __('website.ResetPasswordEmailSent');
 
         if ($user) {
-                return response()->json(['status' => true, 'code' => 200,'message'=>$message]);
+                return response()->json(['status' => true, 'code' => 200,'token'=>$token]);
 
         } else {
             return redirect()->back()->withErrors([ __('site.Whoops')])->withInput();

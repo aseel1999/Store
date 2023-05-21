@@ -31,6 +31,7 @@ class HomeController extends Controller
        $categories=Category::get();
       // $products=Product::where('has_extra','0')->get();
         
+    //   dd($categories);
         return view('website.home',[
             'categories'=>$categories,
         //    'products'=>$products,
@@ -51,7 +52,7 @@ class HomeController extends Controller
     }
     public function allCategoryProducts($id){
         $category=Category::findOrFail($id);
-       $products=Product::with('brand')->where('category_id',$category->id)->where('has_extra','1')->get();
+       $products=Product::with('brand')->where('category_id',$category->id)->where('has_extra','0')->get();
        
       return view('website.product.all-products',[
         'category'=>$category,

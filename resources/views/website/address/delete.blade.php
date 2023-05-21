@@ -2,14 +2,14 @@
   <div class="modal-dialog">
       <div class="modal-content">
           <div class="modal-body ms-dele">
-              <strong>Delete Address</strong>
-              <p>Are You Sure Want To Remove Address?</p>
+              <strong>@lang('website.Delete Address')</strong>
+              <p>@lang('website.Are You Sure Want To Remove Address?')</p>
               <button type="button" class="closeModal" data-bs-dismiss="modal" aria-label="Close">
                 <i class="fa-solid fa-xmark"></i>
             </button>
               <ul class="md-log">
-                  <li><a class="btn-not"href="{{ route('addresses') }}"><span>NO</span></a></li>
-                  <li><a class="btn-site" onclick="delete_address('{{$address->id}}','{{$address->id}}',event)"><span>YES</span></a></li>
+                  <li><a class="btn-not" href="{{ route('addresses') }}"><span>@lang('website.No')</span></a></li>
+                  <li><a class="btn-site" onclick="delete_address('{{$address->id}}','{{$address->id}}',event)"><span>@lang('website.YES')</span></a></li>
               </ul>
           </div>
       </div>
@@ -29,7 +29,7 @@
                     console.log(response);
                     if (response.trim() === 'success') {
                         $('#address-' + id).hide(500);
-                        $('#modalDelete' + id).modal('toggle');
+                        $('#modalDelete' + id).find(".closeModal").trigger("click");
 
                     } else {
                         swal('Error', {icon: "error"});
@@ -39,6 +39,6 @@
 
                 }
             });
-
+            return false;
         }
 </script>

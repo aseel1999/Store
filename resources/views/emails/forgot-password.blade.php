@@ -87,7 +87,7 @@
                         <tr>
                             <td style="text-align: center;">
                                 <p style="font-size: 15px;margin-bottom: 45px;">Please click on the below button, you’ll be redirected to the password reset screen.</p>
-                                <a href="www.google.com" target="_blank" style="background:#F0483E;color:#fff;width:200px;height:40px;border-radius:15px;text-decoration:none;display: inline-block;line-height: 40px;font-weight: 700;font-size: 17px;text-transform: uppercase;">Reset Password</a>
+                                <a href="{{ route('password.reset',$token) }}" target="_blank" style="background:#F0483E;color:#fff;width:200px;height:40px;border-radius:15px;text-decoration:none;display: inline-block;line-height: 40px;font-weight: 700;font-size: 17px;text-transform: uppercase;">Reset Password</a>
                             </td>
                         </tr>
                     </table>
@@ -104,6 +104,7 @@
                                 <p style="font-size: 14px;font-weight: 600;margin: 0">Copyright © 2022 yammk. All Rights Reserved.</p>
                                 <span style="font-size: 14px; color: #AAAAAA;font-weight: 600;text-decoration: underline">Unsubscribe</span>
                             </td>
+                            
                         </tr>
                     </table>
                 </td>

@@ -9,14 +9,14 @@
             <div class="deliver-hd">
                 <i class="fa-solid fa-location-dot"></i>
                 <a href="">
-                    <span>Deliver to</span>
+                    <span>@lang('website.Deliver to')</span>
                    {{ @$setting->country }}
                 </a>
             </div>
             <div class="lang-site">
                 <a href="{{ route('home')}}" class="page-scroll">
                     <i class="fa-solid fa-globe"></i>
-                    العربية
+                    
                 </a>
             </div>
         </div>
@@ -39,7 +39,7 @@
             <li>
                 <a class="page-scroll" href="{{ route('showSign')}}">
                     <i class="fa-regular fa-user"></i>
-                    Login / Sign Up
+                    @lang('website.Login / Sign Up')
                 </a>
             </li>
         }
@@ -47,7 +47,7 @@
             <li>
                 <a class="page-scroll" href="{{ route('mycart') }}">
                     <i class="fa-solid fa-cart-shopping"></i>
-                    Cart
+                    @lang('website.Cart')
                 </a>
             </li>
         </ul>

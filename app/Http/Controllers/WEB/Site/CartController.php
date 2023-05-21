@@ -42,12 +42,11 @@ class CartController extends Controller
         }
        $validator = Validator($request->all(), [
             'product_id' =>'required|numeric|exists:products,id',
-            'size_id'=>'nullable',
+            'size_id'=>'nullable', 
             'color_id'=>'nullable',
             'quantity' => 'required|integer',
 
         ]);
-        
           $Product = Product::find($request->product_id);
 
           
@@ -55,7 +54,8 @@ class CartController extends Controller
           $check = Cart::where('product_id', $request->product_id)->where(function ($q) use ($request) {
     $q->where('fcm_token',  $request->session()->get('sessionUser'))->orWhere('user_id', Auth::id());
 })->first();
-//$has_extra=Product::where('id',$Product->id)->where('has_extra',1)->first();
+
+
 
         if (!is_null($Product)) {
             // if($Product->has_extra && !$request->color_id || !$request->size_id){
@@ -192,8 +192,7 @@ class CartController extends Controller
            
           
            $total=Cart::where('fcm_token',$request->session()->get('sessionUser'))->sum(DB::raw('quantity * price'));
-          
-            
+
             return view('website.cart.my_cart1',['carts'=>$carts,'total'=>$total ,'numOfProductsCart'=>$numOfProductsCart]);
 
        

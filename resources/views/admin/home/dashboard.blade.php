@@ -56,7 +56,7 @@
                                                             <span
                                                                 class="card-title font-weight-bolder text-dark-75 font-size-h2 mb-0 mt-6 d-block">{{$products_count}}</span>
                                                             <span
-                                                                class="font-weight-bold text-muted font-size-sm">{{__('cp.products_count')}}</span>
+                                                                class="font-weight-bold text-muted font-size-sm">{{__('cp.products')}}</span>
                                                         </div>
                                                     </div>
                                                 </div>

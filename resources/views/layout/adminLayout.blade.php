@@ -343,7 +343,7 @@
 
 
                                 @endif
-								@if(can(['brands-show' , 'brands-create' , 'brands-edit' , 'brands-delete']))
+								@if(can(['payments-show' , 'payments-create' , 'payments-edit' , 'payments-delete']))
                                     <li class="menu-item {{(explode("/", request()->url())[5] == "brands") ? "menu-item-here" : ''}}" aria-haspopup="true">
                                         <a href="{{url(getLocal().'/admin/brands')}}" class="menu-link">
 										<span class="svg-icon menu-icon">
@@ -355,6 +355,23 @@
                                         </svg>
 										</span>
                                             <span class="menu-text">{{__('cp.brands')}}</span>
+                                        </a>
+                                    </li>
+
+
+                                @endif
+								@if(can(['payments-show' , 'payments-create' , 'payments-edit' , 'payments-delete']))
+                                    <li class="menu-item {{(explode("/", request()->url())[5] == "payments") ? "menu-item-here" : ''}}" aria-haspopup="true">
+                                        <a href="{{url(getLocal().'/admin/payments')}}" class="menu-link">
+										<span class="svg-icon menu-icon">
+										<!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo1/dist/../src/media/svg/icons/Design/Border.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                <rect x="0" y="0" width="24" height="24"/>
+                                                <path d="M7,6 C6.44771525,6 6,6.44771525 6,7 L6,17 C6,17.5522847 6.44771525,18 7,18 L17,18 C17.5522847,18 18,17.5522847 18,17 L18,7 C18,6.44771525 17.5522847,6 17,6 L7,6 Z M7,4 L17,4 C18.6568542,4 20,5.34314575 20,7 L20,17 C20,18.6568542 18.6568542,20 17,20 L7,20 C5.34314575,20 4,18.6568542 4,17 L4,7 C4,5.34314575 5.34314575,4 7,4 Z" fill="#000000" fill-rule="nonzero"/>
+                                            </g>
+                                        </svg>
+										</span>
+                                            <span class="menu-text">{{__('cp.payments')}}</span>
                                         </a>
                                     </li>
 
@@ -422,22 +439,7 @@
                                         </a>
                                     </li>
                                 @endif
-								@if(can(['roles-show' , 'roles-create' , 'roles-edit' , 'roles-delete']))
-                                    <li class="menu-item {{(explode("/", request()->url())[5] == "roles") ? "menu-item-here" : ''}}"
-                                        aria-haspopup="true">
-                                        <a href="{{url(getLocal().'/admin/roles')}}" class="menu-link">
-												<span class="svg-icon menu-icon">
-																<!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo1/dist/../src/media/svg/icons/General/Bookmark.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
-                                                        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                            <rect x="0" y="0" width="24" height="24"/>
-                                                            <path d="M8,4 L16,4 C17.1045695,4 18,4.8954305 18,6 L18,17.726765 C18,18.2790497 17.5522847,18.726765 17,18.726765 C16.7498083,18.726765 16.5087052,18.6329798 16.3242754,18.4639191 L12.6757246,15.1194142 C12.2934034,14.7689531 11.7065966,14.7689531 11.3242754,15.1194142 L7.67572463,18.4639191 C7.26860564,18.8371115 6.63603827,18.8096086 6.26284586,18.4024896 C6.09378519,18.2180598 6,17.9769566 6,17.726765 L6,6 C6,4.8954305 6.8954305,4 8,4 Z" fill="#000000"/>
-                                                        </g>
-                                                    </svg>
-												</span>
-                                            <span class="menu-text">{{__('cp.roles')}}</span>
-                                        </a>
-                                    </li>
-                                @endif
+								
 								@if(can(['settings-show'  , 'settings-edit']))
 								<li class="menu-item menu-item-submenu" aria-haspopup="true"
 									data-menu-toggle="hover">
@@ -470,15 +472,7 @@
 													<span class="menu-text">{{__('cp.general_setting')}}</span>
 												</a>
 											</li>
-											<li class="menu-item" aria-haspopup="true">
-												<a href="{{url(getLocal().'/admin/system_maintenance')}}"
-												   class="menu-link">
-													<i class="menu-bullet menu-bullet-dot">
-														<span></span>
-													</i>
-													<span class="menu-text">{{__('cp.system_maintenance')}} </span>
-												</a>
-											</li>
+											
 {{--                                                <li class="menu-item" aria-haspopup="true">--}}
 {{--                                                    <a href="{{url(getLocal().'/admin/system_seo')}}" class="menu-link">--}}
 {{--                                                        <i class="menu-bullet menu-bullet-dot">--}}
@@ -532,10 +526,6 @@
                                             <a href="" class="text-muted">@yield('title')</a>
                                         </li>
                                     </ul>
-
-
-
-
 
 									<!--end::Header Nav-->
 								</div>

@@ -5,10 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Astrotomic\Translatable\Translatable;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Color extends Model
 {
-    use HasFactory,Translatable;
+    use HasFactory,Translatable,SoftDeletes;
     protected $translatedAttributes=['name_color'];
     protected $hidden = ['translations' ,'updated_at'];
     protected $table='colors';

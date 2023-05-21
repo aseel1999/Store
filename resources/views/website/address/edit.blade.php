@@ -3,7 +3,7 @@ aria-labelledby="editModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
           <div class="modal-header">
-              <h5 class="modal-title" id="editModalLabel">Edit Address</h5>
+              <h5 class="modal-title" id="editModalLabel">@lang('website.Edit Address')</h5>
               <button type="button" class="closeModal" data-bs-dismiss="modal" aria-label="Close">
                 <i class="fa-solid fa-xmark"></i>
             </button>
@@ -19,13 +19,13 @@ aria-labelledby="editModalLabel" aria-hidden="true">
                 
                 <div class="col-md-6">
                     <label for="address_name" class="form-label">{{__('cp.address_name')}}*</label>
-                    <input type="text" id="address_name" name="address_name"   value="{{old('address_name')}}"class="form-control" placeholder="Name">
+                    <input type="text" id="address_name" name="address_name"   value="{{old('address_name',$address->address_name)}}"class="form-control" placeholder="Name">
                 </div>
                 
                
                 <div class="col-md-6">
                     <label for="building" class="form-label">{{__('cp.building')}}*</label>
-                    <input type="text" id="building" name="building" value="{{old('building')}}"class="form-control" placeholder="Building">
+                    <input type="text" id="building" name="building" value="{{old('building',$address->building)}}"class="form-control" placeholder="Building">
                 </div>
                
                 <div class="col-md-6">
@@ -55,12 +55,12 @@ aria-labelledby="editModalLabel" aria-hidden="true">
                 </div>
             
               <div class="mb-3">
-                  <label for="note" class="form-label">Notes(Optional)</label>
-                  <textarea name="note"  value="{{old('note')}}"class="form-control" id="note"  ></textarea>
+                  <label for="note" class="form-label">@lang('website.Notes(Optional)')</label>
+                  <textarea name="note"  value="{{old('note',$address->note)}}"class="form-control" id="note"  ></textarea>
               </div>
             
                 <div class="mb-3 text-center">
-                    <button class="btn btn-success btn-submit">Edit Address</button>
+                    <button class="btn btn-success btn-submit">@lang('website.Edit Address')</button>
                 </div>
         
             </form>

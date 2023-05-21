@@ -9,8 +9,8 @@ use App\Models\User;
 
 use Mail; 
 
-use Illuminate\Support\Facades\DB as FacadesDB;
-use Illuminate\Support\Facades\Hash as FacadesHash;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 class ResetPasswordController extends Controller
@@ -68,10 +68,10 @@ class ResetPasswordController extends Controller
           }
   
           $user = User::where('email', $request->email)
-                      ->update(['password' => FacadesHash::make($request->password)]);
+                      ->update(['password' => Hash::make($request->password)]);
  
-          FacadesDB::table('password_resets')->where(['email'=> $request->email])->delete();
+          DB::table('password_resets')->where(['email'=> $request->email])->delete();
   
-          return redirect('/login')->with('message', 'Your password has been changed!');
+          return redirect('/user/login')->with('message', 'Your password has been changed!');
       }
 }

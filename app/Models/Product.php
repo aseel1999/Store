@@ -65,13 +65,18 @@ class Product extends Model
                 ->where('color_id', $colorId)
                   ->get();
    }
-    public function colors()
-    {
-        return $this->belongsToMany(Color::class, ProductColorSize::class,'product_id','color_id');
-    }
     public function sizes()
     {
-        return $this->belongsToMany(Size::class, ProductColorSize::class,'product_id','size_id');
+        return $this->belongsToMany(Size::class, 'product_color_sizes')
+                    ->withPivot(['quantity'])
+                    ->withTimestamps();
+    }
+
+    public function colors()
+    {
+        return $this->belongsToMany(Color::class, 'product_color_sizes')
+                    ->withPivot(['quantity'])
+                    ->withTimestamps();
     }
     public function brand(){
         return $this->belongsTo(Brand::class);
@@ -134,9 +139,25 @@ class Product extends Model
         return null;
 
     }
+
+    public function quantityForColorAndSize($color_id, $size_id)
+    {
+        $color = $this->colors()->find($color_id);
+        $size = $this->sizes()->find($size_id);
+        
+        if (!$color || !$size) {
+            return 0;
+        }
+        
+        $pivot = $color->pivot;
+        $quantity = $pivot->where('size_id', $size_id)->value('quantity');
+        
+        return $quantity ?? 0;
+    }
     
 
-    
+   
+
     
 
 

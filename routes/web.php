@@ -13,6 +13,7 @@
 
 
 use App\Models\Cart;
+use App\Http\Controllers\WEB\Admin\PaymentController;
 use App\Models\Setting;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Mail;
@@ -71,7 +72,8 @@ Route::get('/product/detail/{id}', 'WEB\Site\ProductController@ProductDetails')-
        
         Route::patch('/users/account/edit/{id}', 'WEB\Site\UsersController@update')->name('users.edit_account');
         Route::get('/users/account/edit/{id}', 'WEB\Site\UsersController@edit')->name('users.edit');
-        
+        Route::get('/changeMyPassword', 'WEB\Site\UsersController@changeMyPassword')->name('users.changeMyPassword');
+        Route::post('/updateMyPassword', 'WEB\Site\UsersController@updateMyPassword')->name('users.updateMyPassword');
     
     
     
@@ -97,7 +99,7 @@ Route::get('/addresses', 'WEB\Site\AddressController@index')->name('addresses');
         Route::get('/register', 'Auth\RegisterController@showRegister')->name('showRegister');
         Route::post('/register', 'Auth\RegisterController@store')->name('users.store');
         Route::post('/login', 'Auth\LoginController@login')->name('users.login');
-        Route::get('/logout', 'WEB\Site\UsersController@logout')->name('user.logout');
+        Route::get('/logout', 'Auth\LoginController@logout')->name('user.logout');
     });
     
     //ADMIN AUTH ///
@@ -162,10 +164,6 @@ Route::get('/addresses', 'WEB\Site\AddressController@index')->name('addresses');
         Route::resource('/colors', 'WEB\Admin\ColorController');
         Route::resource('/countries', 'WEB\Admin\CountryController');
         Route::resource('/products', 'WEB\Admin\ProductController');
-
-        
-
-
        
 
 
@@ -177,6 +175,7 @@ Route::get('/addresses', 'WEB\Site\AddressController@index')->name('addresses');
 
 
         Route::resource('/pages', 'WEB\Admin\PagesController');
+        Route::resource('/payments','WEB\Admin\PaymentsController');
 
         Route::resource('/roles', 'WEB\Admin\RolesController');
         Route::resource('/notifications', 'WEB\Admin\NotificationsController');

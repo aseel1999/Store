@@ -73,57 +73,24 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>{{__('cp.tiktok')}}</label>
-                                        <input type="url" class="form-control form-control-solid"
-                                               name="tiktok" value="{{$item->tiktok}}" required/>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>{{__('cp.youtube')}}</label>
-                                        <input type="url" class="form-control form-control-solid"
-                                               name="youtube" value="{{$item->youtube}}" required/>
-                                    </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>{{__('cp.country')}}</label>
+                                    <input type="string" class="form-control form-control-solid"
+                                           name="country" value="{{$item->country}}" required/>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>{{__('cp.linked')}}</label>
-                                        <input type="url" class="form-control form-control-solid"
-                                               name="linked" value="{{$item->linked}}" required/>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>{{__('cp.play')}}</label>
-                                        <input type="url" class="form-control form-control-solid"
-                                               name="play" value="{{$item->play}}" required/>
-                                    </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>{{__('cp.description_product')}}</label>
+                                    <input type="text" class="form-control form-control-solid"
+                                           name="description_product" value="{{$item->description_product}}"/>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>{{__('cp.paper')}}</label>
-                                        <input type="url" class="form-control form-control-solid"
-                                               name="paper" value="{{$item->paper}}" required/>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label>{{__('cp.whatsapp')}}</label>
-                                        <input type="text" class="form-control form-control-solid"
-                                               name="whatsapp" value="{{$item->whatsapp}}" required/>
-                                    </div>
-                                </div>
-                            </div>
+                        </div>
+                            
+                            
+                           
                            
                             <div class="row">
                                 <div class="col-md-6">
@@ -164,9 +131,9 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label>{{__('cp.about')}}</label>
-                                        <textarea class="form-control kt-tinymce-4"
-                                                rows="4"name="about" value={{ $item->about }} >{{$item->about}}</textarea>
+                                        <label>{{__('cp.address')}}</label>
+                                        <input type="text" class="form-control form-control-solid"
+                                               name="address" value="{{$item->address}}" required/>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -176,8 +143,10 @@
                                                name="facebook" value="{{$item->facebook}}" required/>
                                     </div>
                                 </div>
-
+                                
                             </div>
+
+                       
                         </div>
 
 
@@ -210,17 +179,17 @@
                                 <div class="col-md-6">
 
                                     <div class="fileinputForm">
-                                        <label>{{__('cp.ad')}}</label>
+                                        <label>{{__('cp.slider1')}}</label>
                                         <div class="fileinput-new thumbnail"
                                              onclick="document.getElementById('edit_image4').click()"
                                              style="cursor:pointer">
-                                            <img src="{{$item->ad}}" id="editImage4">
+                                            <img src="{{$item->slider_1}}" id="editImage4">
                                         </div>
                                         <div class="btn btn-change-img red"
                                              onclick="document.getElementById('edit_image4').click()">
                                             <i class="fas fa-pencil-alt"></i>
                                         </div>
-                                        <input type="file" class="form-control" name="ad"
+                                        <input type="file" class="form-control" name="slider_1"
                                                id="edit_image4"
                                                style="display:none">
                                     </div>
@@ -234,11 +203,11 @@
                                 <div class="col-md-6">
 
                                     <div class="fileinputForm">
-                                        <label>{{__('cp.banner_header')}}</label>
+                                        <label>{{__('cp.slider2')}}</label>
                                         <div class="fileinput-new thumbnail"
                                              onclick="document.getElementById('edit_image5').click()"
                                              style="cursor:pointer">
-                                            <img src="{{$item->banner_header}}" id="editImage5">
+                                            <img src="{{$item->slider2}}" id="editImage5">
                                         </div>
                                         <div class="btn btn-change-img red"
                                              onclick="document.getElementById('edit_image5').click()">

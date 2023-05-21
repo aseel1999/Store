@@ -117,36 +117,36 @@ class UsersController extends Controller
     }
 
 
-    public function edit_password()
+    public function changeMyPassword()
     {
 
-       
-        return view('website.email');
+       $item=User::findOrFail(auth()->user()->id);
+        return view('website.password',[
+            'item'=>$item
+        ]);
     }
    
 
 
-    public function changePassword(Request $request)
+    public function updateMyPassword(Request $request)
+    {$users_rules=array(
+        'password'=>'required|min:6',
+        'confirm_password'=>'required|same:password|min:6',
+    );
+    $users_validation=Validator::make($request->all(), $users_rules);
+
+    if($users_validation->fails())
     {
+        return redirect()->back()->withErrors($users_validation)->withInput();
+    }
+    $user = User::findOrFail(auth()->user()->id);
+    $user->password = bcrypt($request->password);
+    $user->save();
+    return redirect()->back()->with('status', __('cp.update'));
+
         
-        $request->validate([
-            'email'=>'required',
-            'password'=>'required',
-             'new_password' => 'required|confirmed',
-             
-        ]);
-
-        // if(!Hash::check($request->password,auth::user()->password))
-        //  {
-        //     return back()->with('error','Old password does not match');
-        //  }
-
          
-         User::where('email',$request->email)->update([
-           'new_password' => Hash::make($request->new_password)
-         ]);
-
-         return response()->json(['message'=>' change_password success' ]);
+        
     }
 
     public function destroy($id)
@@ -173,11 +173,6 @@ class UsersController extends Controller
         $pdf = PDF::loadView('admin.users.export_pdf', ['items'=>$items]);
         return $pdf->download('users.pdf');
     }
-    public function logout(Request $request)
-    {
-        Auth::logout();
-
-        return redirect('/user/register');
-    }
+    
 
 }

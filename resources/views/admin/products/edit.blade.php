@@ -132,11 +132,10 @@
                                             <label class="checkbox">
                                                
                                                 <input type="checkbox" id="colors"
-                                                name="colors[]" value="{{$color->id}}"
-                                                {{old('colors') && in_array($color->id, $product->colors() ) ? 'checked' : ''}}
-                                                 {{$product->colors->contains($color->id) ? 'checked' : ''}}
-                                                
-                                                /> {{$color->name_color}}
+    name="colors[]" value="{{$color->id}}"
+    {{old('colors') && $product->colors->contains($color->id) ? 'checked' : ''}}
+    {{$product->colors->contains($color->id) ? 'checked' : ''}}
+/> {{$color->name_color}}
                                                 <span></span>
                                             </label>
                                             
@@ -156,9 +155,10 @@
                                                     @endif
                                                     /> {{$size->name_size}}
                                                     <div class="col-12" >
-                                                     <input type="number" name="quantities_for_color_{{$color->id}}_size_{{$size->id}}" 
-                                                     value="{{ old("quantities_for_color_{$color->id}_size_{$size->id}") }}"
-                                                     class="col-12"  />
+                                                        <input type="number" name="quantities_for_color_{{$color->id}}_size_{{$size->id}}" 
+                                                        value="{{ old("quantities_for_color_{$color->id}_size_{$size->id}", isset($product) ? $product->quantityForColorAndSize($color->id, $size->id) : 0) }}"
+                                                        class="col-12"  
+                                                    />
                                                     </div>
                                                     <span></span>
                                                 </label>

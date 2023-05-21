@@ -25,15 +25,15 @@
                             </div>
                            </div>
                             <div class="form-group" >
-                               <label>@lang('website.Password*')</label>
-                                  <input type="password" class="form-control"  name="password"placeholder="@lang('website.Phone Number*')">
+                               <label>@lang('website.Password')*</label>
+                                  <input type="password" class="form-control"  name="password"placeholder="@lang('website.Password')*">
                               </div>
                               <div class="form-group">
                                 <label>@lang('website.Confirm Password*')</label>
                                <input type="password" class="form-control" name="confirm_password" placeholder="@lang('website.Confirm Password*')">
                                </div>
                                  <div class="form-group">
-                                     <button class="btn-site" data-bs-toggle="modal" data-bs-target="#modalSuccRegistered"><span>Signup</span></button>
+                                     <button class="btn-site" data-bs-toggle="modal" data-bs-target="#modalSuccRegistered"><span>@lang('website.Signup')</span></button>
                                 </div>
         </form>
     </div>

@@ -23,7 +23,7 @@
                 <div class="form-group{{ $errors->has('email') ? ' has-error' : '' }}">
 
 
-                    <input id="email" type="email" class="form-control" placeholder="@lang('website.email')" name="email" value="{{ $email or old('email') }}" required autofocus>
+                    <input id="email" type="email" class="form-control" placeholder="@lang('website.Email Address*')" name="email" value="{{old('email') }}" required autofocus>
 
                     @if ($errors->has('email'))
                         <span class="help-block">
@@ -38,7 +38,7 @@
 
 
 
-                    <input id="password" type="password" class="form-control" placeholder="@lang('website.email')" name="password" required>
+                    <input id="password" type="password" class="form-control" placeholder="@lang('website.Password*')" name="password" required>
 
                     @if ($errors->has('password'))
                         <span class="help-block">

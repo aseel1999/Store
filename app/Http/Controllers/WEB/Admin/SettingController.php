@@ -72,23 +72,18 @@ class SettingController extends Controller
         $roles = [
             'login_image' => 'image|mimes:jpeg,jpg,png,svg',
             'app_logo'=>'image|mimes:jpeg,jpg,png,svg',
-            'slider1'=>'image|mimes:jpeg,jpg,png,svg',
+           'slider_1'=>'image|mimes:jpeg,jpg,png,svg',
             'slider2'=>'image|mimes:jpeg,jpg,png,svg',
-            'youtube'=>'required|url',
             'facebook'=>'required|url',
-            'whatsapp'=>'required',
             'title'=>'required',
             'info_email' => 'required|email',
-            'mobile' => 'required|numeric',
             'twitter' => 'required|url',
             'paginateTotal' => 'required|numeric',
             'instagram' => 'required|url',
-            'linked'=>'required|url',
             'country'=>'required',
-            'play'=>'required|url',
             'address'=>'required',
-            'tiktok'=>'required|url',
-
+            'description_product'=>'required',
+           
         ];
 
         $this->validate($request, $roles);
@@ -100,22 +95,18 @@ class SettingController extends Controller
         $setting->instagram = trim($request->get('instagram'));
         $setting->twitter = trim($request->get('twitter'));
         $setting->facebook=trim($request->get('facebook'));
-        $setting->youtube=trim($request->get('youtube'));
         $setting->title=trim($request->get('title'));
-        $setting->whatsapp=trim($request->get('whatsapp'));
-        $setting->linked=trim($request->get('linked'));
         $setting->country=trim($request->get('country'));
-        $setting->play=trim($request->get('play'));
-        $setting->tiktok=trim($request->get('tiktok'));
         $setting->address=$request->get('address');
+        $setting->description_product=$request->get('description_product');
         if ($request->hasFile('login_image')) {
             $setting->login_image =  $this->storeImage( $request->file('login_image'), 'settings',$setting->getRawOriginal('login_image'),null,512);
         }
         if ($request->hasFile('app_logo')) {
-            $setting->app_log =  $this->storeImage( $request->file('app_log'), 'settings',$setting->getRawOriginal('app_log'),null,512);
+            $setting->app_logo =  $this->storeImage( $request->file('app_logo'), 'settings',$setting->getRawOriginal('app_logo'),null,512);
         }
-        if ($request->hasFile('slider1')) {
-            $setting->slider1 =  $this->storeImage( $request->file('slider1'), 'settings',$setting->getRawOriginal('slider1'),null,512);
+        if ($request->hasFile('slider_1')) {
+            $setting->slider_1 =  $this->storeImage( $request->file('slider_1'), 'settings',$setting->getRawOriginal('slider_1'),null,512);
         }
         if ($request->hasFile('slider2')) {
             $setting->slider2 =  $this->storeImage( $request->file('slider2'), 'settings',$setting->getRawOriginal('slider2'),null,512);
